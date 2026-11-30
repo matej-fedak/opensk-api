@@ -8,6 +8,11 @@
 - Added hash-locked runtime/development dependency sets, patched dependency resolution, synchronized Python declarations, focused linting and dependency auditing in CI, immutable action references, committed-range whitespace checking and checks-passed Render deployment configuration.
 - Reworked onboarding/contribution/security guidance, reconciled current developer documentation, indexed historical research, restored missing milestone notes and documented the legacy stable-looking tag without modifying it. Source rights/privacy gates remain unchanged.
 
+## 0.23.17
+
+- Rebuilt the 79 districts and 2,927 municipalities from the exact manually acquired ŠÚ SR LSUJ1/0024 and LSUJ2/0025 exports. The paired offline importer verifies original hashes, full records and ordering, and cross-dataset references before staging. No changes to public records, identifiers, ordering or routes; source and snapshot freshness metadata now reflect the ŠÚ SR acquisition.
+- Applied CC BY 4.0 to the reviewed domestic projections under the publisher's published terms, with attribution and change disclosure. The 2026-11-27 correspondence refers to those terms, not an individual grant. See [production rights evidence](docs/research/susr-geography-production-rights.md). PSC remains PortalVS-derived, unchanged and unresolved.
+
 ## 0.23.16
 
 - **`SUSR_TECHNICAL_FULL_REPLACEMENT_READY`**: the exact manually acquired ŠÚ SR LSUJ1/0024 and LSUJ2/0025 exports (81 / 2,930 rows) reproduce every field of 79 districts and 2,927 municipalities with no material PortalVS dependency. All 12 compatibility IDs, 205 display suffixes, boroughs and active military units reproduce; four foreign pseudo rows and one inactive military unit are classified and retained locally. Offline evidence only; no raw exports in Git. [Reconciliation and red team](docs/research/susr-geography-reconciliation.md).

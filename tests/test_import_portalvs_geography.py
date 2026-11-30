@@ -356,7 +356,7 @@ def test_geography_caching_after_migration(url):
     response = client.get(url)
     assert response.status_code == 200 and response.json()["metadata"]["version"] == "v1"
     assert response.headers["cache-control"] == STATIC_CACHE_CONTROL
-    assert response.headers["last-modified"] == "Fri, 16 Oct 2026 00:00:00 GMT"
+    assert response.headers["last-modified"] == "Fri, 27 Nov 2026 00:00:00 GMT"
     assert client.get(url, headers={"If-None-Match": response.headers["etag"]}).status_code == 304
     assert client.get(url, headers={"If-Modified-Since": response.headers["last-modified"]}).status_code == 304
     assert client.get(url, headers={"If-Modified-Since": "Thu, 15 Oct 2026 00:00:00 GMT"}).status_code == 200
@@ -370,10 +370,12 @@ def test_geography_caching_after_migration(url):
 def test_public_source_catalogue_is_intentionally_mixed():
     from main import app
     client = TestClient(app)
-    for kind in importer.KINDS:
+    for kind, code in (("districts", "LSUJ1 / 0024"), ("municipalities", "LSUJ2 / 0025")):
         entry = client.get("/v1/sources/" + kind).json()["data"]
-        assert entry["source"] == {"name": importer.SOURCE_NAMES[kind], "url": acquisition.URLS[kind]}
-        assert entry["lastUpdated"] == "2026-10-16" and entry["licence"]["status"] == "pending"
+        assert code in entry["source"]["name"]
+        assert entry["source"]["url"] == "https://zber.statistics.sk/metaudaje/ciselniky"
+        assert entry["lastUpdated"] == "2026-11-27"
+        assert entry["licence"] == {"name": "CC-BY-4.0", "status": "verified", "termsUrl": "https://creativecommons.org/licenses/by/4.0/"}
     psc = client.get("/v1/sources/psc").json()["data"]
     assert psc["source"]["url"] == "https://ciselniky.portalvs.sk/classifier/show/42/"
     assert psc["lastUpdated"] == "2026-06-02" and psc["licence"]["status"] == "pending"

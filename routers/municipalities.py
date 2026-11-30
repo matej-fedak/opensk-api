@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query, Response
 
-from schemas.common import GEOGRAPHY_SEED_SOURCE, MUNICIPALITIES_LAST_UPDATED, STATIC_CACHE_CONTROL, error_detail, success_response
+from schemas.common import MUNICIPALITIES_SOURCE, MUNICIPALITIES_LAST_UPDATED, STATIC_CACHE_CONTROL, error_detail, success_response
 from services.geography_service import GeographyInvalidFormatError, GeographyNotFoundError, get_municipality, list_municipalities
 from schemas.common import SuccessResponse
 from schemas.geography import Municipality
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/municipalities", tags=["municipalities"])
 @router.get(
     "",
     summary="List municipalities",
-    description="Returns the complete 2,927-record administrative municipality snapshot, optionally filtered by region and/or district (AND). Local successor-backed geography, not an address directory; Bratislava/Košice use borough records. Historical metadata source wording is retained for v1 compatibility.",
+    description="Returns the local LSUJ2 administrative municipality snapshot, optionally filtered by region and/or district (AND). Not an address directory; Bratislava/Košice use borough records.",
     **contract("list_municipalities", SuccessResponse[list[Municipality]], 400, 404, 429),
 )
 def list_municipalities_endpoint(
@@ -56,7 +56,7 @@ def list_municipalities_endpoint(
     response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
     return success_response(
         data=municipalities,
-        source=GEOGRAPHY_SEED_SOURCE,
+        source=MUNICIPALITIES_SOURCE,
         last_updated=MUNICIPALITIES_LAST_UPDATED,
     )
 
@@ -64,7 +64,7 @@ def list_municipalities_endpoint(
 @router.get(
     "/{code}",
     summary="Municipality lookup by code",
-    description="Returns one administrative municipality by its six-digit code from the local successor-backed geography snapshot. Not an address lookup; historical metadata source wording is retained for v1 compatibility.",
+    description="Returns one administrative municipality by its six-digit code from the local LSUJ2 snapshot. Not an address lookup.",
     **contract("get_municipality", SuccessResponse[Municipality], 400, 404, 429),
 )
 def get_municipality_by_code(code: str, response: Response) -> dict[str, object]:
@@ -95,6 +95,6 @@ def get_municipality_by_code(code: str, response: Response) -> dict[str, object]
     response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
     return success_response(
         data=municipality,
-        source=GEOGRAPHY_SEED_SOURCE,
+        source=MUNICIPALITIES_SOURCE,
         last_updated=MUNICIPALITIES_LAST_UPDATED,
     )

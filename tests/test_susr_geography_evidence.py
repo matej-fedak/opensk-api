@@ -14,6 +14,8 @@ import pytest
 from main import app
 from schemas.common import DISTRICTS_LAST_UPDATED, MUNICIPALITIES_LAST_UPDATED, PSC_LAST_UPDATED
 from scripts import reconcile_susr_geography as tool
+from scripts.audit_openapi_contract import digest as record_digest
+from scripts.import_susr_geography import project_pair, run_import
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,13 +23,14 @@ RESEARCH = ROOT / "docs/research"
 MANIFEST = json.loads((RESEARCH / "susr-geography-acquisition.json").read_text(encoding="utf-8"))
 
 
-def test_every_served_dataset_except_intentional_registry_evidence_is_frozen():
+def test_non_geography_datasets_are_frozen():
     expected = MANIFEST["baseline"]["productionSha256GitLf"]
+    changed = {"sources.json", "districts.json", "municipalities.json"}
     actual = {path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-              for path in (ROOT / "data").glob("*.json") if path.name != "sources.json"}
-    assert len(actual) == 14
-    assert actual == expected
-    assert DISTRICTS_LAST_UPDATED == MUNICIPALITIES_LAST_UPDATED == "2026-10-16"
+              for path in (ROOT / "data").glob("*.json") if path.name not in changed}
+    assert len(actual) == 12
+    assert actual == {name: digest for name, digest in expected.items() if name not in changed}
+    assert DISTRICTS_LAST_UPDATED == MUNICIPALITIES_LAST_UPDATED == "2026-11-27"
     assert PSC_LAST_UPDATED == "2026-06-02"
 
 
@@ -62,9 +65,12 @@ def test_manifest_pins_all_protected_datasets_and_exact_operation_inventory():
     baseline = MANIFEST["baseline"]
     protected = baseline["productionSha256GitLf"]
     assert set(protected) == {p.name for p in (ROOT / "data").glob("*.json")} - {"sources.json"}
-    for name, digest in protected.items():
-        raw = (ROOT / "data" / name).read_bytes().replace(b"\r\n", b"\n")
-        assert hashlib.sha256(raw).hexdigest() == digest, name
+    # Pin complete ordered public records against the pre-migration snapshots.
+    for kind, expected in (
+        ("districts", "2c4b83fd7d4ca87bb39a9b40ddcb225926bf5b831e248949ffb322140954a9f4"),
+        ("municipalities", "78624a9646bbfce2e066fdbf8457d1818c56d13cc625a885a818fa6b24f316cd"),
+    ):
+        assert record_digest(json.loads((ROOT / "data" / f"{kind}.json").read_bytes())[kind]) == expected
     operations = sorted([method.upper(), path, entry["operationId"]]
                         for path, item in app.openapi()["paths"].items()
                         for method, entry in item.items() if method == "get")
@@ -116,7 +122,12 @@ def test_private_real_captures_reproduce_recorded_aggregates():
     if not districts and not municipalities:
         pytest.skip("exact private LSUJ captures not supplied to this test run")
     assert districts and municipalities, "use both private LSUJ capture variables"
-    report = tool.run_reconciliation(districts_file=districts, municipalities_file=municipalities)
+    captures, observations = tool.load_capture(MANIFEST, {"0024": districts, "0025": municipalities})
+    current = {kind: json.loads((ROOT / "data" / f"{kind}.json").read_bytes()) for kind in captures}
+    pair, _ = project_pair(captures, observations, current)
+    assert pair == current
+    assert run_import(districts, municipalities)["productionWrites"] is False
+    report = tool.reconcile(captures, {kind: payload[kind] for kind, payload in current.items()})
     assert report["technicalVerdict"] == MANIFEST["technicalVerdict"]
     evidence = MANIFEST["reconciliation"]
     special = Counter()

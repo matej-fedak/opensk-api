@@ -16,13 +16,13 @@ curl "https://opensk-api.onrender.com/v1/municipalities/528595"
 
 No API key is required. Browser clients are supported through CORS. On Render, an application limiter allows 100 requests per 60 seconds per client IP; health checks are exempt. Free-tier cold starts can delay the first request.
 
-**MIT covers the code, not all source data.** Inspect [`/v1/sources`](https://opensk-api.onrender.com/v1/sources) and the [compliance review](docs/source-compliance.md) before reusing a dataset. PortalVS-derived districts, municipalities and PSC still have unresolved redistribution rights; public promotion remains gated. A source-owner redirect or an unanswered clarification request is not permission.
+**MIT covers the code, not all source data.** Districts and municipalities are independently materialized from official ŠÚ SR classifiers under CC BY 4.0 with attribution and modification notices. PortalVS-derived PSC remains restricted and unresolved. Inspect [`/v1/sources`](https://opensk-api.onrender.com/v1/sources) and the [compliance review](docs/source-compliance.md) before reuse.
 
 ## What you can use
 
 | API group | Scope and key limitation |
 | --- | --- |
-| `/v1/regions`, `/v1/districts`, `/v1/municipalities` | 8 regions, 79 districts and 2,927 municipality records. Current district/municipality bytes remain PortalVS-derived. |
+| `/v1/regions`, `/v1/districts`, `/v1/municipalities` | 8 Eurostat-backed regions, 79 ŠÚ SR LSUJ1 districts and 2,927 ŠÚ SR LSUJ2 municipality records. Local snapshots, not a live register. |
 | `/v1/psc` | Partial historical postal-code lookup, search and stats; not address validation. One code can have multiple administrative matches. |
 | `/v1/banks`, `/v1/iban/validate/{iban}` | NBS domestic bank snapshot v226, effective 2026-10-08. IBAN validation checks Slovak structure and checksum, not account existence; responses are `no-store`. |
 | `/v1/holidays/{year}`, `/v1/business-days/*` | Statutory calendar verified for 2024–2030. State-holiday and day-of-rest flags distinguish working holidays. |

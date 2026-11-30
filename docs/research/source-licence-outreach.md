@@ -1,8 +1,15 @@
 # Source Licence Outreach Package
 
+**0.23.17 geography resolution:** The maintainer supplied the 2026-11-27 16:25
+ŠÚ SR response referring to the publisher's Conditions of Use. It supersedes
+the awaiting-reply geography checkpoint below, not the independent Slovenská
+pošta `SENT_AWAITING_REPLY` state. The [production decision](susr-geography-production-rights.md)
+is based on the published terms and exact-capture review, not a bespoke grant.
+No additional correspondence was sent by the agent.
+
 This document retains outreach packages for human maintainer review and dispatch. The agent does not send emails. It pairs each open licence question with a verified contact, the retained evidence discovered during the 0.23.0 research review, and request text where applicable.
 
-**Dispatch/reply status, updated 2026-11-27:** the human maintainer sent all four original packages manually on **2026-10-11**, then follow-ups for PortalVS, telecom and elections on **2026-10-28**. NBS banks replied **2026-10-14**, ŠÚ SR elections **2026-10-30**, and PortalVS/telecom **2026-11-02**. Separate Slovenská pošta PSC and ŠÚ SR geography requests were manually sent **2026-11-05**. The ŠÚ SR geography reply received **2026-11-20** confirms technical source identity but declines questions 2–6; a follow-up was manually sent **2026-11-27** as a reply in that thread. Dates are maintainer-confirmed, day precision; specialist routing is not established. Current states:
+**Historical dispatch/reply checkpoint before the later geography reply was supplied:** the human maintainer sent all four original packages manually on **2026-10-11**, then follow-ups for PortalVS, telecom and elections on **2026-10-28**. NBS banks replied **2026-10-14**, ŠÚ SR elections **2026-10-30**, and PortalVS/telecom **2026-11-02**. Separate Slovenská pošta PSC and ŠÚ SR geography requests were manually sent **2026-11-05**. The ŠÚ SR geography reply received **2026-11-20** confirms technical source identity but declines questions 2–6; a follow-up was manually sent **2026-11-27** as a reply in that thread. Dates are maintainer-confirmed, day precision; specialist routing is not established. States at that checkpoint:
 
 | Package | State |
 | --- | --- |
@@ -25,7 +32,7 @@ Related documents:
 
 State: `REPLY_RECEIVED_REDIRECTED_TO_SOURCE_OWNER` — human maintainer states the message was sent manually on 2026-10-11 (To `helpdesk@portalvs.sk`, CC `portalvs@portalvs.sk`), followed up manually on 2026-10-28, and an institutional reply was received on **2026-11-02**. The reply directs the questions to the classifiers' listed “Zdroj”: municipalities → Štatistický úrad SR; PSC → Slovenská pošta. For districts, where PortalVS does not list a source, it identifies Štatistický úrad Slovenskej republiky as the main/legally authoritative classifier source and Register adries / Ministry of Interior as a common technical implementation route. This resolves **SOURCE_OWNERSHIP_DIRECTION**, not PortalVS redistribution rights; redirect/silence is not permission. The draft below is the prepared text, not a retained copy of the sent message. Reply evidence and the separated origin/intermediary/rights model: `source-ownership-resolution.md`.
 
-Datasets affected: districts, municipalities, PSC. Current production remains PortalVS-derived unless and until a separate authoritative-source replacement passes all evidence, acquisition and compatibility gates. PSC remains frozen under `NO_GO_SUCCESSOR_PSC`; identifying Slovenská pošta does not establish reuse or mapping semantics.
+Original affected datasets: districts, municipalities and PSC. Only independently rebuilt districts and municipalities exited PortalVS in 0.23.17. PSC remains frozen under `NO_GO_SUCCESSOR_PSC`; identifying Slovenská pošta does not establish reuse or mapping semantics.
 
 ### Verified 2026-10-07 findings (direct verification)
 

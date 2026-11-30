@@ -8,11 +8,11 @@ Principles (council consensus): local materialized JSON only, no upstream calls 
 
 Data:
 
-- Milestone 1 "Ask & Evidence": NBS banks, ŠÚ SR elections and telecom reuse scopes resolved by their separate replies. PortalVS's 2026-11-02 redirect grants no redistribution. The maintainer manually sent geography and Slovenská pošta PSC requests **2026-11-05**. ŠÚ SR replied **2026-11-20**, confirming LSUJ1/0024 and LSUJ2/0025 but declining questions 2–6. Follow-up manually sent **2026-11-27** as a reply: `SENT_AWAITING_REPLY`, competent-unit routing unverified; no permission inferred. PSC still awaits its separate reply.
+- Milestone 1 "Ask & Evidence": NBS banks, ŠÚ SR elections and telecom reuse scopes resolved by their separate replies. PortalVS's 2026-11-02 redirect grants no redistribution. ŠÚ SR confirmed the geography source on 2026-11-20 and directed the maintainer to published terms on 2026-11-27, not an individual grant. The 2026-11-05 Slovenská pošta PSC request remains `SENT_AWAITING_REPLY`.
 - Banks refreshed in **0.23.8** to v226 / effective 2026-10-08, downloaded 2026-10-15T16:23:00Z. All 30 domestic rows/columns reconciled; direct bank/IBAN provenance and attribution delivered. Monitor future versions manually, not another licence outreach. SIPS-derived fields remain distinct from HTML `Akt. úč.`; `docs/research/nbs-bank-reuse-clarification.md`.
-- Geography remains the **0.23.10 PortalVS-derived production snapshot**, including 12 compatibility IDs, 205 display suffixes and two reviewed corrections. The **0.23.15** `NO_GO_SUSR_GEOGRAPHY_REPLACEMENT` record is historical; its candidate-level reuse interpretation is superseded. Current general terms support CC BY 4.0 but exact-classifier applicability remains pending; no production source/freshness upgrade. PSC is frozen (`NO_GO_SUCCESSOR_PSC`).
+- Geography exited PortalVS in **0.23.17**: 79 districts and 2,927 municipalities are now built independently from official LSUJ1/LSUJ2 under the reviewed CC BY 4.0 terms. PSC is still PortalVS-derived and frozen (`NO_GO_SUCCESSOR_PSC`).
 - **0.23.11 PSC Administrative Mapping Evidence Spike** confirms `MAPPING_PARTIAL`, `CONTRACT_CLARIFICATION_REQUIRED`, `NO_SOURCE_READY`, overall **NO_GO_SUCCESSOR_PSC**. REGPJ reconciles all 2,927 administrative IDs but has no certified as-of/validity or street hierarchy; 127 ZSJ codes have multiple administrative parents. Of 42 target rows: one snapshot-qualified parent, one ambiguous, 40 unmatched; none of 63 incomplete street-only PSCs becomes complete. Postal-part/REGPJ paths conflict for Orechová Potôň-Lúky. **All production JSON remains unchanged. Park PSC**, no promised 0.23.12 migration. `docs/research/psc-administrative-mapping.md`.
-- **0.23.16 — ŠÚ SR Geography Reconciliation & Rights Escalation:** `SUSR_TECHNICAL_FULL_REPLACEMENT_READY` for the manually acquired captures. Full 79/2,927, zero mismatches, five source-only rows classified and no material PortalVS dependency for reproduction. **`CLASSIFIER_SPECIFIC_APPLICABILITY_PENDING` / `RIGHTS_CONFIRMATION_PENDING`** remain. Production source, freshness, geography and PSC unchanged. [Evidence and red team](research/susr-geography-reconciliation.md). No production migration is queued; developer pilot can continue independently.
+- The [0.23.17 rights decision](research/susr-geography-production-rights.md) supersedes the pending state in the historical 0.23.16 comparison. Preserve geography IDs and review newly acquired exports before any refresh. Developer pilot can continue independently.
 - **0.23.14 — Slovak Elections Production Surface delivered:** **NRSR2023_PRODUCTION**, 2,927 native units (2,926 domestic + Cudzina), national controls and 25 political-subject results/150 mandates. Direct ŠÚ SR reply received 2026-10-30 confirms CC BY 4.0 storage/transformation/API/commercial reuse with attribution, change disclosure and non-endorsement. **MANUAL_OFFICIAL_DOWNLOAD_ONLY**: five files freshly manually supplied 2026-10-31, approximate-minute acquisition time explicitly recorded; no automated website downloads. No municipality-party cells, candidates, precinct results or PortalVS dependency; small-area inference caveat retained. **JSON_CONTINUE** measured: 1.99 MB JSON, ~77 ms validated cold load. Exactly three new GET operations, 39 → 42; old IDs, `/v1`, metadata `v1` unchanged. Evidence/refresh: `docs/elections.md`; reply: `docs/research/elections-reuse-clarification.md`.
 
 Trust & provenance:
@@ -37,7 +37,7 @@ Data:
 Trust & provenance:
 
 - No repeated reply-alignment milestone is queued. Recheck a domain only when new verifiable source/terms evidence arrives; preserve the 0.23.15 boundary between direct permission, source-owner redirection and technical public access.
-- Geography: next trigger is classifier-specific rights confirmation, then consideration of a separately approved small migration. Re-verify any new export before using it. No automatic migration.
+- Geography: no automatic refresh. Re-verify rights, record equivalence and the reference graph for any new export.
 
 Developer adoption:
 
@@ -72,6 +72,8 @@ Architecture:
 - VAT/DPH build-first; CRZ as procurement drop-in; procurement automation before TED wording retention; personal-data endpoints; scraping any human-facing portal. Details: `docs/research/roadmap-council-notes.md`.
 
 ## Completed (recent milestones)
+
+- 0.23.17: **ŠÚ SR geography source migration**. Rebuilt 79 districts and 2,927 municipalities under the reviewed CC BY 4.0 scope; no public record/order differences or route changes. PSC rights and snapshot remain separate and unresolved.
 
 - 0.23.16: **ŠÚ SR Geography Reconciliation & Rights Escalation**. Both exact manual exports verified and compared offline: **81 / 2,930 source rows**, **79 / 2,927 exact matches**, four foreign pseudo rows and one retired military unit retained in diagnostics. All 12 compatibility IDs and 205 display suffixes reproduced. **`SUSR_TECHNICAL_FULL_REPLACEMENT_READY`**; separately **`RIGHTS_CONFIRMATION_PENDING`**. No production promotion or contract change.
 

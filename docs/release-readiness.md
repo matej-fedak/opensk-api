@@ -12,7 +12,7 @@ OpenSK API should not be released as `1.0.0` today because source/licence redist
 
 | Blocker | Reason | Affected endpoint/dataset | Severity | Proposed resolution | Work type |
 | --- | --- | --- | --- | --- | --- |
-| Resolve high-risk PortalVS redistribution uncertainty for PSC, districts, and municipalities, or exclude them from the stable contract | These are candidate 1.0 routes, but PortalVS redistribution is treated as restricted until retained evidence says otherwise. | `/v1/psc*`, `/v1/districts*`, `/v1/municipalities*` | high | Obtain written/retained terms for caching, transformation, redistribution, commercial downstream use, and attribution; if unresolved, exclude affected routes from 1.0. | legal/source, documentation, possible code |
+| Resolve PortalVS redistribution uncertainty for PSC, or exclude it from the stable contract | PSC remains restricted. The 0.23.17 [ŠÚ SR geography migration](research/susr-geography-production-rights.md) removed this blocker for districts and municipalities only. | `/v1/psc*` | high | Obtain rights for caching, transformation, redistribution and commercial use or exclude PSC from 1.0. | legal/source, documentation, possible code |
 | Keep company dataset explicitly seed-backed | Current company lookup remains seed-backed; 0.14.0 did not approve RPO production import. | `/v1/companies/{ico}`, `/v1/ico/{ico}`; `data/companies.json` | medium | Include as `INCLUDE_AS_SEED_BACKED`; no national RPO completeness implication. | product, documentation |
 | Decide whether explicit TED_PARTIAL procurement remains in 1.0 | 0.19.0 adds a small TED-backed Slovak-buyer snapshot, not national ÚVO coverage. It is only appropriate for 1.0 if partial scope and attribution are explicit. | `/v1/procurement-notices*`; `data/procurement_notices.json` | medium | Keep with explicit partial coverage and exact TED attribution wording, or defer from 1.0 until ÚVO national coverage/licensing is resolved. | product, legal/source, documentation |
 | Retain exact source/licence evidence for all datasets included in 1.0 | Several sources still need evidence; bank reuse is resolved by the 2026-10-14 NBS clarification (refresh/mapping maintenance separate). | Regions, holidays, phone areas, vehicle registration codes, school facility counts, procurement notices | high | Store exact evidence quotes/links and update `data/sources.json`, `docs/source-compliance.md`, and evidence docs without removing warnings unless evidence supports it. | legal/source, documentation |
@@ -102,7 +102,7 @@ This checklist documents a future explicit release operation; it is not an instr
 
 ## Proposed Follow-Up Issues
 
-- Resolve 1.0 source and redistribution evidence for included datasets, especially PortalVS-backed PSC/districts/municipalities.
+- Resolve 1.0 source and redistribution evidence for included datasets, especially PortalVS-backed PSC.
 - Keep PSC/districts/municipalities as `INCLUDE_AFTER_COMPLIANCE_FIX` or exclude before the final 1.0 PR.
 - Keep company/IČO as `INCLUDE_AS_SEED_BACKED`; alias permanence is currently resolved in favor of retaining `/v1/ico/{ico}`.
 - Freeze candidate v1 API contract and resolve response-shape decisions.
