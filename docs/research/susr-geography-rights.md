@@ -1,6 +1,9 @@
 # ŠÚ SR geography rights: general terms versus exact classifiers
 
-## Current decision
+> **Historical 0.23.16 checkpoint.** The [0.23.17 production rights review](susr-geography-production-rights.md)
+> records the later-disclosed November 27 reply and the applicability decision for the reviewed projections.
+
+## Decision at the checkpoint
 
 - General terms: **`GENERAL_SUSR_TERMS_SUPPORT_CC_BY_4_0`**.
 - Exact `0024`/`LSUJ1` and `0025`/`LSUJ2` applicability:

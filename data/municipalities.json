@@ -1,13 +1,22 @@
 {
   "metadata": {
-    "source": "PortalVS / IS Číselníky — Slovenské obce",
-    "license": "Source/licence verification pending; PortalVS terms may restrict reuse.",
-    "sourceUrl": "https://ciselniky2.portalvs.sk/api/town.json?validity=valid",
-    "downloadedAt": "2026-10-16T08:04:45Z",
-    "sourceBytes": 1105510,
-    "sourceSha256": "5e13f5162f560d9d4409d91aad26569e7fe21f8342b78fc25179a0574630ad94",
-    "lastUpdated": "2026-10-16",
-    "complete": true
+    "source": "Štatistický úrad Slovenskej republiky — LSUJ2 / 0025",
+    "datasetName": "Lokálna štatistická územná jednotka 2 – obec",
+    "classifierCode": "0025",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://zber.statistics.sk/metaudaje/ciselniky",
+    "sourceFileUrl": null,
+    "sourceVersion": null,
+    "sourceRowMetadataDate": "2019-12-27",
+    "acquiredOn": "2026-11-27",
+    "acquisitionTimePrecision": "day",
+    "sourceBytes": 564546,
+    "sourceSha256": "ef5be6d9dccfdc24e2c0cf50790818344fe3118b3cf2763be5bae430b1a664bf",
+    "lastUpdated": "2026-11-27",
+    "complete": true,
+    "transformation": "OpenSK normalized CSV to JSON, selected active domestic municipalities, derived parent links and disambiguated duplicate display names.",
+    "notice": "OpenSK is not operated or endorsed by ŠÚ SR."
   },
   "municipalities": [
     {

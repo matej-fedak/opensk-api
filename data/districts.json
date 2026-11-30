@@ -1,13 +1,22 @@
 {
   "metadata": {
-    "source": "PortalVS / IS Číselníky — Slovenské okresy",
-    "license": "Source/licence verification pending; PortalVS terms may restrict reuse.",
-    "sourceUrl": "https://ciselniky2.portalvs.sk/api/county.json?validity=valid",
-    "downloadedAt": "2026-10-16T08:04:45Z",
-    "sourceBytes": 30459,
-    "sourceSha256": "308d1b35a2bbd7a82fa99966a8cac4d044fd62aa19ae249db36d864179d36194",
-    "lastUpdated": "2026-10-16",
-    "complete": true
+    "source": "Štatistický úrad Slovenskej republiky — LSUJ1 / 0024",
+    "datasetName": "Lokálna štatistická územná jednotka 1 – okres",
+    "classifierCode": "0024",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://zber.statistics.sk/metaudaje/ciselniky",
+    "sourceFileUrl": null,
+    "sourceVersion": null,
+    "sourceRowMetadataDate": "2019-12-27",
+    "acquiredOn": "2026-11-27",
+    "acquisitionTimePrecision": "day",
+    "sourceBytes": 16123,
+    "sourceSha256": "8de949f0b3a5cf3981a4459bbf40c6ae93d3c890376e689054c8aa177f70a3fe",
+    "lastUpdated": "2026-11-27",
+    "complete": true,
+    "transformation": "OpenSK normalized CSV to JSON, selected active domestic districts, shortened titles, converted compatibility IDs and derived region links.",
+    "notice": "OpenSK is not operated or endorsed by ŠÚ SR."
   },
   "districts": [
     {

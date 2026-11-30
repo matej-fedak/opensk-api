@@ -106,8 +106,10 @@ _UPDATE_CADENCE: dict[str, str] = {
 
 _LIMITATIONS: dict[str, list[str]] = {
     "regions": [],
-    "districts": ["Current production remains PortalVS-derived; the 2026-11-02 PortalVS reply redirects to ŠÚ SR as district authority and does not grant PortalVS redistribution rights."],
-    "municipalities": ["Current production remains PortalVS-derived; the 2026-11-02 PortalVS reply identifies ŠÚ SR as source owner and does not grant PortalVS redistribution rights."],
+    "districts": ["Manual snapshot, not live. OpenSK normalized CSV to JSON, shortened district titles, converted compatibility IDs and derived region links; inactive and foreign pseudo rows are not served.",
+                  "OpenSK is not operated or endorsed by ŠÚ SR. MIT covers the code, not the source data."],
+    "municipalities": ["Manual snapshot, not live. OpenSK normalized CSV to JSON, derived parent links and disambiguated duplicate names; inactive and foreign pseudo rows are not served.",
+                       "Bratislava and Košice use borough records. OpenSK is not operated or endorsed by ŠÚ SR. MIT covers code, not source data."],
     "psc": [
         "Not national coverage.",
         "PortalVS identified Slovenská pošta as source owner on 2026-11-02, but neither that redirect nor the existing PortalVS copy grants reuse/redistribution rights.",
@@ -174,6 +176,8 @@ _LIMITATIONS: dict[str, list[str]] = {
 }
 
 _LICENCE_NAMES: dict[str, str] = {
+    "districts": "CC-BY-4.0",
+    "municipalities": "CC-BY-4.0",
     "banks": "NBS Terms of Use (attribution; transformation clarified by NBS)",
     "elections": "CC BY 4.0 (direct ŠÚ SR publisher reply, 2026-10-30)",
     "phoneAreas": "Direct institutional reuse clarification (regulator reply, 2026-11-02); no formal licence named",

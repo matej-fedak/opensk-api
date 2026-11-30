@@ -419,3 +419,85 @@ def test_unrepresented_active_domestic_row_blocks_verdict_and_remains_in_report(
     assert result["technicalVerdict"] is None
     assert result["reconciliationStatus"] == "SPECIAL_RECORD_REVIEW_REQUIRED"
     assert any(item["classification"] == "MISSING_FROM_OPEN_SK" for item in result["datasets"]["municipalities"]["sourceOnlyRows"])
+
+
+@pytest.fixture
+def staged_catalogue(tmp_path, monkeypatch):
+    from scripts import import_susr_geography as production
+
+    sources, baseline = catalogue_example()
+    entries = []
+    paths = []
+    for code, (acronym, name, kind) in tool.CLASSIFIERS.items():
+        path = write_csv(tmp_path / f"synthetic-{code}.csv", sources[kind]["rows"],
+                         delimiter=",", headers=tool.CATALOGUE_HEADERS)
+        rows, observed = tool.observe_csv(path, delimiter=",")
+        entry = dict(observed, classifierCode=code, acronym=acronym, officialName=name,
+                     sourcePage=tool.SOURCE_PAGE, downloadUrl=None, manuallyAcquired=True,
+                     manuallyAcquiredAt="2026-11-27", timePrecision="day", sourceVersion=None,
+                     transformationProfile=tool.catalogue_profile(kind), **tool.catalogue_metadata(rows))
+        entries.append(entry)
+        paths.append(path)
+    data = tmp_path / "data"
+    data.mkdir()
+    for kind, rows in baseline.items():
+        (data / f"{kind}.json").write_text(json.dumps({kind: rows}), encoding="utf-8")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps(dict(profile="susr-geography-manual-acquisition-v1", acquisitionStatus="MANUAL_FILES_SUPPLIED",
+                                       sourceProfileStatus="REVIEWED_MANUAL_FILES", files=entries)), encoding="utf-8")
+    monkeypatch.setattr(production, "ROOT", tmp_path)
+    monkeypatch.setattr(production, "MANIFEST", manifest)
+    monkeypatch.setattr(production, "REVIEWED_HASHES", {entry["classifierCode"]: entry["sha256"] for entry in entries})
+    monkeypatch.setattr(production, "validate_datasets_before_write", lambda context: None)
+    monkeypatch.setattr(production, "all_reference_errors", lambda context: [])
+    return production, paths, data
+
+
+def test_production_dry_run_and_stage_are_deterministic_and_do_not_write_datasets(staged_catalogue):
+    production, paths, data = staged_catalogue
+    before = {p.name: p.read_bytes() for p in data.glob("*.json")}
+    assert production.run_import(*paths)["dryRun"] is True
+    assert not (data / "generated").exists()
+    assert production.run_import(*paths) == production.run_import(*paths)
+    report = production.run_import(*paths, stage=True)
+    assert report["productionWrites"] is False
+    output = data / "generated/susr-geography"
+    assert {p.name for p in output.iterdir()} == set(before)
+    assert {p.name: p.read_bytes() for p in data.glob("*.json")} == before
+    payload = json.loads((output / "districts.json").read_bytes())
+    assert payload["metadata"]["license"] == "CC-BY-4.0"
+    assert payload["metadata"]["sourceVersion"] is None
+    assert [row["code"] for row in payload["districts"]] == ["SK0101", "SK03110"]
+    with pytest.raises(ValueError, match="stage already exists"):
+        production.run_import(*paths, stage=True)
+
+
+def test_production_reference_failure_stops_before_staging(staged_catalogue, monkeypatch):
+    production, paths, data = staged_catalogue
+    monkeypatch.setattr(production, "all_reference_errors", lambda context: ["synthetic orphan"])
+    with pytest.raises(ValueError, match="synthetic orphan"):
+        production.run_import(*paths, stage=True)
+    assert not (data / "generated").exists()
+
+
+def test_unapproved_capture_fails_before_staging(staged_catalogue, monkeypatch):
+    production, paths, data = staged_catalogue
+    monkeypatch.setattr(production, "REVIEWED_HASHES", {})
+    with pytest.raises(ValueError, match="not covered"):
+        production.run_import(*paths, stage=True)
+    assert not (data / "generated").exists()
+
+
+def test_copy_failure_leaves_no_partial_pair(staged_catalogue, monkeypatch):
+    production, paths, data = staged_catalogue
+    write_bytes = Path.write_bytes
+
+    def fail_second(path, raw):
+        if path.parent.name == "pair" and path.name == "municipalities.json":
+            raise OSError("synthetic stage failure")
+        return write_bytes(path, raw)
+
+    monkeypatch.setattr(Path, "write_bytes", fail_second)
+    with pytest.raises(OSError, match="synthetic stage failure"):
+        production.run_import(*paths, stage=True)
+    assert list((data / "generated").iterdir()) == []
