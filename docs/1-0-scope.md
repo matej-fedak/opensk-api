@@ -1,6 +1,6 @@
 # Candidate 1.0 Scope
 
-Scope alignment: project **0.23.15**, including all **42 GET operations** in the current candidate contract. This is an inclusion decision, not evidence that release gates are closed.
+Scope alignment: project **0.23.17**, including all **42 GET operations** in the current candidate contract. This is an inclusion decision, not evidence that all release gates are closed.
 
 This document freezes the intended first stable `1.0.0` scope candidate. It does not release `1.0.0`; it defines what must be stabilized or excluded before that release.
 
@@ -25,8 +25,8 @@ These domains may be stable if limitations remain explicit and source rights are
 
 | Domain | Routes | Scope decision | Limitation |
 | --- | --- | --- | --- |
-| Districts | `/v1/districts`, `/v1/districts/{code}` | `INCLUDE_AFTER_COMPLIANCE_FIX` | Complete data, but PortalVS redistribution terms must be resolved. |
-| Municipalities | `/v1/municipalities`, `/v1/municipalities/{code}` | `INCLUDE_AFTER_COMPLIANCE_FIX` | Complete runtime dataset, but PortalVS redistribution terms must be resolved. |
+| Districts | `/v1/districts`, `/v1/districts/{code}` | Include with CC BY 4.0 conditions | Local LSUJ1 snapshot; keep attribution, modifications and compatibility IDs. |
+| Municipalities | `/v1/municipalities`, `/v1/municipalities/{code}` | Include with CC BY 4.0 conditions | Local LSUJ2 snapshot; keep attribution and modifications; not an address directory. |
 | PSC | `/v1/psc`, `/v1/psc/{psc}`, `/v1/psc/search`, `/v1/psc/stats` | `INCLUDE_AFTER_COMPLIANCE_FIX` | Partial coverage and PortalVS classifier 42 rights must be resolved. |
 | Public holidays | `/v1/holidays/{year}` | Include as bounded statutory calendar | 112 dates generated offline from Act 241/1993, verified 2024–2030 only; preserve `isStateHoliday`/`isDayOfRest` and date-exact exceptions. NBS corroborates, not the permission basis; future law can change the calendar. |
 | Company/IČO | `/v1/companies/{ico}`, `/v1/ico/{ico}` | `INCLUDE_AS_SEED_BACKED` | Compatibility applies to endpoint semantics only, not national RPO completeness. |
@@ -56,10 +56,6 @@ These roadmap domains are explicitly outside the first stable release. They do n
 
 If PortalVS source rights are not resolved before final `1.0.0`, these routes must be excluded from the stable contract or explicitly marked experimental/pre-1.0 before release:
 
-- `/v1/districts`
-- `/v1/districts/{code}`
-- `/v1/municipalities`
-- `/v1/municipalities/{code}`
 - `/v1/psc`
 - `/v1/psc/{psc}`
 - `/v1/psc/search`
@@ -69,8 +65,8 @@ If PortalVS source rights are not resolved before final `1.0.0`, these routes mu
 
 Only included candidate endpoints create must-fix blockers:
 
-- Resolve or exclude PortalVS-backed districts, municipalities, and PSC.
-- PortalVS's 2026-11-02 redirect is not permission. The [0.23.16 geography reconciliation](research/susr-geography-reconciliation.md) established technical readiness; classifier-specific reuse remains `RIGHTS_CONFIRMATION_PENDING` and the 2026-11-27 escalation awaits a reply. The separate Slovenská pošta PSC request sent 2026-11-05 also awaits a reply. Production provenance remains PortalVS-derived.
+- Resolve or exclude PortalVS-backed PSC; the separate Slovenská pošta request sent 2026-11-05 still awaits a reply. PortalVS's redirect was not permission.
+- District and municipality redistribution is no longer blocked by PortalVS: the 0.23.17 snapshots are independently generated under the [reviewed ŠÚ SR terms](research/susr-geography-production-rights.md).
 - Retain exact source licence and attribution evidence for included Yellow datasets.
 - Keep company/IČO docs clearly seed-backed with no national coverage implication.
 - Preserve explicit limitations for PSC partial coverage, vehicle historical/reference scope, school aggregate-only scope, and TED_PARTIAL procurement scope.

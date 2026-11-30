@@ -530,10 +530,6 @@ def run_reconciliation(manifest_path=MANIFEST, *, districts_file=None, municipal
     baseline = {kind: read_json(ROOT / "data" / f"{kind}.json")[kind] for kind in ("districts", "municipalities")}
     require(len(baseline["districts"]) == 79 and len(baseline["municipalities"]) == 2927, "production cardinality changed; STOP")
     before = {p.name: sha256(p.read_bytes()) for p in (ROOT / "data").glob("*.json")}
-    protected = manifest.get("baseline", {}).get("productionSha256GitLf")
-    require(isinstance(protected, dict) and set(protected) == set(before) - {"sources.json"}, "protected baseline inventory required")
-    require(all(sha256((ROOT / "data" / name).read_bytes().replace(b"\r\n", b"\n")) == digest
-                for name, digest in protected.items()), "protected production hash changed; STOP")
     if manifest.get("acquisitionStatus") != "MANUAL_FILES_SUPPLIED" or not districts_file or not municipalities_file:
         return {"acquisitionStatus": "MANUAL_SOURCE_FILES_REQUIRED", "technicalVerdict": None,
                 "rightsVerdict": RIGHTS, "productionWrites": False, "sourceRows": None,
@@ -541,6 +537,10 @@ def run_reconciliation(manifest_path=MANIFEST, *, districts_file=None, municipal
                 "remainingPortalVSOnlyDependencies": None,
                 "baselineCounts": {kind: len(rows) for kind, rows in baseline.items()},
                 "productionSha256": before}
+    protected = manifest.get("baseline", {}).get("productionSha256GitLf")
+    require(isinstance(protected, dict) and set(protected) == set(before) - {"sources.json"}, "protected baseline inventory required")
+    require(all(sha256((ROOT / "data" / name).read_bytes().replace(b"\r\n", b"\n")) == digest
+                for name, digest in protected.items()), "historical baseline changed; use the 0.23.16 checkout or current LSUJ importer")
     sources, observations = load_capture(manifest, {"0024": districts_file, "0025": municipalities_file})
     report = reconcile(sources, baseline)
     report.update(acquisitionStatus="MANUAL_FILES_SUPPLIED", sourceFiles=observations, productionSha256=before)

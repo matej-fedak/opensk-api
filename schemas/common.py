@@ -17,10 +17,10 @@ EU_FUNDS_LAST_UPDATED = "2026-10-15"
 # NRSR2023 manual production acquisition/verification date, not election/publication day.
 ELECTIONS_NRSR2023_LAST_UPDATED = "2026-10-31"
 REGIONS_LAST_UPDATED = "2026-05-27"
-# Successor geography freshness is the UTC OpenSK acquisition date, not validFrom.
-DISTRICTS_LAST_UPDATED = "2026-10-16"
-MUNICIPALITIES_LAST_UPDATED = "2026-10-16"
-SOURCES_LAST_UPDATED = "2026-11-05"
+# LSUJ acquisition day as reported by the maintainer, not a publication or validity date.
+DISTRICTS_LAST_UPDATED = "2026-11-27"
+MUNICIPALITIES_LAST_UPDATED = "2026-11-27"
+SOURCES_LAST_UPDATED = "2026-11-27"
 PSC_LIST_SOURCE = "OpenSK API static PSC dataset"
 PSC_SEARCH_SOURCE = "OpenSK API static PSC dataset"
 PSC_STATS_SOURCE = "OpenSK API static PSC dataset"
@@ -30,7 +30,8 @@ SEARCH_CACHE_CONTROL = "public, max-age=900"
 META_CACHE_CONTROL = "public, max-age=3600"
 NO_STORE_CACHE_CONTROL = "no-store"
 GEOGRAPHY_SOURCE = "OpenSK API static geography dataset"
-GEOGRAPHY_SEED_SOURCE = "OpenSK API static geography seed dataset"
+DISTRICTS_SOURCE = "Štatistický úrad Slovenskej republiky — LSUJ1 / 0024 (CC BY 4.0; normalized by OpenSK; /v1/sources/districts)"
+MUNICIPALITIES_SOURCE = "Štatistický úrad Slovenskej republiky — LSUJ2 / 0025 (CC BY 4.0; normalized by OpenSK; /v1/sources/municipalities)"
 
 
 class Metadata(TypedDict):

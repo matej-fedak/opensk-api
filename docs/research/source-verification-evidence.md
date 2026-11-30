@@ -1,5 +1,16 @@
 # Source Verification Evidence
 
+## 0.23.17 LSUJ1/LSUJ2 production decision
+
+- The maintainer provided a later ŠÚ SR reply dated 2026-11-27 16:25 (zone not
+  supplied), referring the request to published terms for statistical files.
+  It is not a bespoke licence or an endorsement.
+- The [production rights review](susr-geography-production-rights.md) retains
+  the official wording and documents CC BY 4.0 applicability to the two
+  reviewed projections. Production now uses only the independently built LSUJ
+  data; the historical pending checkpoints below are preserved. No new
+  correspondence was sent, and no ŠÚ SR terms are applied to PSC.
+
 This log records evidence checked for source and licence decisions. It is intentionally conservative and does not create legal certainty by itself.
 
 ## 2026-11-27 manual capture and completed technical comparison

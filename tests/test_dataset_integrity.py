@@ -301,7 +301,7 @@ def test_district_region_codes_reference_existing_regions() -> None:
     assert len(districts) == 79
     assert len({district["code"] for district in districts}) == 79
     assert all(district["regionCode"] in regions for district in districts)
-    assert report.warnings
+    assert not report.warnings
 
 
 def test_municipality_references_are_valid() -> None:
@@ -309,7 +309,7 @@ def test_municipality_references_are_valid() -> None:
 
     assert report.ok
     assert report.record_count == 2927
-    assert report.warnings
+    assert not report.warnings
 
 
 def test_municipalities_have_complete_district_mappings() -> None:
