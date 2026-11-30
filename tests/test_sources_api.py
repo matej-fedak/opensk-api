@@ -84,8 +84,8 @@ EXPECTED_COVERAGE = {
 
 EXPECTED_LICENCE_STATUS = {
     "regions": "identified",
-    "districts": "pending",
-    "municipalities": "pending",
+    "districts": "verified",
+    "municipalities": "verified",
     "psc": "pending",
     "banks": "verified",
     "holidays": "identified",
@@ -182,9 +182,8 @@ def test_licence_status_mapping_is_deterministic_for_all_domains() -> None:
 
 def test_unresolved_licences_stay_unresolved_in_public_projection() -> None:
     entries = {entry["id"]: entry for entry in _list_entries()}
-    for source_id in ("districts", "municipalities", "psc"):
-        assert entries[source_id]["licence"]["status"] == "pending"
-        assert entries[source_id]["licence"]["termsUrl"] is None
+    assert entries["psc"]["licence"]["status"] == "pending"
+    assert entries["psc"]["licence"]["termsUrl"] is None
 
 
 def test_source_detail_returns_single_entry() -> None:

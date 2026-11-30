@@ -85,27 +85,27 @@
   },
   "/v1/districts": {
     "url": "/v1/districts?regionCode=SK010",
-    "bodySha256": "049da0be3b170b5556dc8c7a89b56b6f5949fe4531358e4c5bace7e4c0c2a54b",
+    "bodySha256": "845d7a8cbe7a5b7d6c0f067154897d7b85b2037f6c7c49c5fe9887ad089d076e",
     "cacheControl": "public, max-age=86400",
-    "lastModified": "Fri, 16 Oct 2026 00:00:00 GMT"
+    "lastModified": "Fri, 27 Nov 2026 00:00:00 GMT"
   },
   "/v1/districts/{code}": {
     "url": "/v1/districts/SK0101",
-    "bodySha256": "25874c55ea5082ffc8d294608e031dde0f45febae13cb36239435cbdcaeffc6d",
+    "bodySha256": "a1bcfe48d287f24079fe9fd21bdec51942109ff74e2340d56ad87803c7f3b79c",
     "cacheControl": "public, max-age=86400",
-    "lastModified": "Fri, 16 Oct 2026 00:00:00 GMT"
+    "lastModified": "Fri, 27 Nov 2026 00:00:00 GMT"
   },
   "/v1/municipalities": {
     "url": "/v1/municipalities?districtCode=SK0101",
-    "bodySha256": "a16da696d476d2f738abe715c3391a82db5f886211f4364e1f6dc5b0ddcfc749",
+    "bodySha256": "382b1d7ccb5d23915d586eb7d3070ade99e6c958c65e21585b262c2a7a08a304",
     "cacheControl": "public, max-age=86400",
-    "lastModified": "Fri, 16 Oct 2026 00:00:00 GMT"
+    "lastModified": "Fri, 27 Nov 2026 00:00:00 GMT"
   },
   "/v1/municipalities/{code}": {
     "url": "/v1/municipalities/528595",
-    "bodySha256": "4e015b883f778e44ee17c3ee714831a1a82a794195a618d88acaf0534fdca450",
+    "bodySha256": "74b5c4316e31b2708848319b3ce1411cc984a9e6ffbb9509e662da6dab2291c8",
     "cacheControl": "public, max-age=86400",
-    "lastModified": "Fri, 16 Oct 2026 00:00:00 GMT"
+    "lastModified": "Fri, 27 Nov 2026 00:00:00 GMT"
   },
   "/v1/phone-areas": {
     "url": "/v1/phone-areas?limit=1",
@@ -181,15 +181,15 @@
   },
   "/v1/sources": {
     "url": "/v1/sources?status=historical",
-    "bodySha256": "0edba8cb063d1afe3dbd7cce2749dd00745ad4f2d26a95fee18867ae275233aa",
+    "bodySha256": "95f5a98886163651b70792afef86c49dd8875085f64cb162997e10359d6d3c8f",
     "cacheControl": "public, max-age=86400",
-    "lastModified": "Thu, 05 Nov 2026 00:00:00 GMT"
+    "lastModified": "Fri, 27 Nov 2026 00:00:00 GMT"
   },
   "/v1/sources/{source_id}": {
     "url": "/v1/sources/psc",
-    "bodySha256": "1a8fa9c8f996f24a506f96c7536b69dce62dcbe1040518c7fb1a127c84ba5eea",
+    "bodySha256": "e68921c325b53a068766c66350f559173b4bf750b783e4a37d9cb0baa37d2eb1",
     "cacheControl": "public, max-age=86400",
-    "lastModified": "Thu, 05 Nov 2026 00:00:00 GMT"
+    "lastModified": "Fri, 27 Nov 2026 00:00:00 GMT"
   },
   "/v1/business-days/check": {
     "url": "/v1/business-days/check?date=2026-10-08",

@@ -53,8 +53,9 @@ def test_participation_fields_read_sips_not_akt_uc(sips, expected) -> None:
 def test_bank_reply_does_not_resolve_holidays_or_other_outreach() -> None:
     client = TestClient(app)
     assert client.get("/v1/sources/holidays").json()["data"]["licence"]["status"] == "identified"
-    for source in ("districts", "municipalities", "psc"):
-        assert client.get(f"/v1/sources/{source}").json()["data"]["licence"]["status"] == "pending"
+    assert client.get("/v1/sources/psc").json()["data"]["licence"]["status"] == "pending"
+    for source in ("districts", "municipalities"):
+        assert client.get(f"/v1/sources/{source}").json()["data"]["licence"]["name"] == "CC-BY-4.0"
     # Elections and phone areas were independently cleared by their own replies,
     # not by the bank reply or by PortalVS's source-owner redirect.
     assert client.get("/v1/sources/elections").json()["data"]["licence"]["status"] == "verified"

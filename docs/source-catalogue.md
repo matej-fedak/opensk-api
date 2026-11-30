@@ -1,18 +1,11 @@
 # Public Source Catalogue (`/v1/sources`)
 
-Since **0.23.10**, `/v1/sources/districts` and `/v1/sources/municipalities`
-identify **ciselniky2** county/town as current production sources, with
-`lastUpdated: 2026-10-16` meaning UTC OpenSK acquisition date (no trustworthy
-dataset publication date is provided). `/v1/sources/psc` intentionally retains
-historical **legacy classifier 42**, partial coverage and its old freshness.
-This mixed provenance is truthful, not a catalogue inconsistency. All three
-remain licence **pending**. In 0.23.15 their limitations record PortalVS's
-2026-11-02 source-owner redirect without treating it as redistribution rights;
-district/municipality replacement remains blocked by missing exact manual ŠÚ SR
-source files and deterministic reconciliation. The maintainer manually sent
-both the ŠÚ SR classifier and Slovenská pošta PSC clarification requests on
-2026-11-05; both are `SENT_AWAITING_REPLY`, with no permission inferred. PSC
-additionally retains `NO_GO_SUCCESSOR_PSC`.
+Since **0.23.17**, `/v1/sources/districts` and `/v1/sources/municipalities`
+identify the independently generated ŠÚ SR LSUJ1/LSUJ2 snapshots, with verified
+CC BY 4.0 reuse for the [reviewed projections](research/susr-geography-production-rights.md).
+`lastUpdated: 2026-11-27` is the documented manual acquisition day, not the
+publication date. `/v1/sources/psc` retains historical **legacy classifier 42**,
+its own freshness and pending licence. PSC remains `NO_GO_SUCCESSOR_PSC`.
 
 Since 0.23.8, `banks` is aligned with NBS v226 / effective 2026-10-08 / downloaded
 2026-10-15T16:23:00Z. Rights remain NBS Terms of Use + the 2026-10-14 clarification,

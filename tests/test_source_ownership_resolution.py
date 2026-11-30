@@ -66,25 +66,25 @@ def test_telecom_resolution_does_not_refresh_or_rehash_production() -> None:
         assert hashlib.sha256(raw).hexdigest() == digest
 
 
-def test_portalvs_redirect_does_not_upgrade_current_geography_or_psc() -> None:
+def test_only_independently_rebuilt_geography_gets_reuse_upgrade() -> None:
     registry = _registry()
-    for source_id in ("districts", "municipalities"):
+    for source_id, confirmed_classifier, matched in (
+        ("districts", "LSUJ1 / 0024", "79/79"),
+        ("municipalities", "LSUJ2 / 0025", "2927/2927"),
+    ):
         internal = registry[source_id]
-        assert internal["licenceStatus"] == "pending verification"
-        assert internal["termsUrl"] == "pending"
-        assert internal["sourceUrl"].startswith("https://ciselniky2.portalvs.sk/")
-        assert "REPLY_RECEIVED_REDIRECTED_TO_SOURCE_OWNER" in internal["notes"]
-        assert "NO_GO_SUSR_GEOGRAPHY_REPLACEMENT" in internal["notes"]
-        assert "MANUAL_SOURCE_FILES_REQUIRED" in internal["nextAction"]
-        assert "SENT_AWAITING_REPLY" in internal["nextAction"]
-        assert "maintainer manually sent" in internal["nextAction"]
-        assert "on 2026-11-05" in internal["nextAction"]
-        assert "reply pending and no permission inferred" in internal["nextAction"]
-        assert "does not replace the manual source-file/reconciliation gate" in internal["nextAction"]
+        assert internal["licenceStatus"].startswith("verified for the reviewed")
+        assert internal["termsUrl"] == "https://creativecommons.org/licenses/by/4.0/"
+        assert internal["sourceUrl"] == "https://zber.statistics.sk/metaudaje/ciselniky"
+        assert confirmed_classifier in internal["sourceName"]
+        assert matched in internal["notes"] and "No PortalVS-derived fields" in internal["notes"]
+        assert "not an individual grant" in internal["notes"]
+        assert internal["lastChecked"] == "2026-11-27"
         public = client.get(f"/v1/sources/{source_id}").json()["data"]
-        assert public["licence"]["status"] == "pending"
-        assert public["lastUpdated"] == "2026-10-16"
-        assert "does not grant PortalVS redistribution rights" in public["limitations"][0]
+        assert public["licence"]["status"] == "verified"
+        assert public["lastUpdated"] == "2026-11-27"
+        assert "normalized" in public["attribution"]
+        assert "not operated or endorsed" in " ".join(public["limitations"])
 
     psc = registry["psc"]
     assert psc["licenceStatus"] == "pending verification"
@@ -105,6 +105,9 @@ def test_portalvs_redirect_does_not_upgrade_current_geography_or_psc() -> None:
 
 def test_geography_verdict_is_single_and_acquisition_gate_is_explicit() -> None:
     text = (RESEARCH / "source-ownership-resolution.md").read_text(encoding="utf-8")
+    banner, text = text.split("<!-- BEGIN PRESERVED 0.23.15 RECORD -->", 1)
+    assert "Historical 0.23.15 record" in banner
+    assert "CLASSIFIER_SPECIFIC_APPLICABILITY_PENDING" in banner
     assert "NO_GO_SUSR_GEOGRAPHY_REPLACEMENT" in text
     assert "SUSR_GEOGRAPHY_FULL_REPLACEMENT" not in text
     assert "SUSR_GEOGRAPHY_PARTIAL_REPLACEMENT" not in text
@@ -152,16 +155,22 @@ def test_both_source_owner_dispatches_are_consistent_across_current_docs() -> No
         assert "2026-11-05" in text, path
         assert "Slovenská pošta" in text, path
         assert "ŠÚ SR" in text, path
-        assert "NO_GO_SUSR_GEOGRAPHY_REPLACEMENT" in text, path
-        assert "MANUAL_SOURCE_FILES_REQUIRED" in text, path
+        if path.parent == RESEARCH:  # retained pre-capture checkpoints
+            assert "NO_GO_SUSR_GEOGRAPHY_REPLACEMENT" in text, path
+            assert "MANUAL_SOURCE_FILES_REQUIRED" in text, path
+        else:
+            assert "0.23.17" in text and "susr-geography-production-rights.md" in text, path
         assert "NO_GO_SUCCESSOR_PSC" in text, path
-        # Preserve the evidence boundary, not execution-diary phrasing in guides.
-        assert "maintainer" in text.lower() and "manually sent" in text.lower(), path
-        assert "permission is inferred" in text or "permission inferred" in text, path
+        if path.parent == RESEARCH:
+            assert "maintainer" in text.lower() and "manually sent" in text.lower(), path
+            assert "permission is inferred" in text or "permission inferred" in text, path
 
 
 def test_geography_outbound_scope_does_not_reopen_research_or_add_a_gate() -> None:
-    text = " ".join((RESEARCH / "source-ownership-resolution.md").read_text(encoding="utf-8").split())
+    # These are explicitly historical 0.23.15 dispatch assertions, not current
+    # claims that no geography reply has arrived or that exact-file reuse cleared.
+    text = (RESEARCH / "source-ownership-resolution.md").read_text(encoding="utf-8")
+    text = " ".join(text.split("<!-- BEGIN PRESERVED 0.23.15 RECORD -->", 1)[1].split())
     for scope in (
         "exact authoritative municipality and district classifiers",
         "CC BY 4.0 applicability", "local storage", "CSV/XML → JSON",

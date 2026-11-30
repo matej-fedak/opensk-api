@@ -476,8 +476,8 @@
       }
     ],
     "metadata": {
-      "source": "OpenSK API static geography dataset",
-      "lastUpdated": "2026-10-16",
+      "source": "Štatistický úrad Slovenskej republiky — LSUJ1 / 0024 (CC BY 4.0; normalized by OpenSK; /v1/sources/districts)",
+      "lastUpdated": "2026-11-27",
       "version": "v1"
     },
     "error": null
@@ -490,8 +490,8 @@
       "country": "SK"
     },
     "metadata": {
-      "source": "OpenSK API static geography dataset",
-      "lastUpdated": "2026-10-16",
+      "source": "Štatistický úrad Slovenskej republiky — LSUJ1 / 0024 (CC BY 4.0; normalized by OpenSK; /v1/sources/districts)",
+      "lastUpdated": "2026-11-27",
       "version": "v1"
     },
     "error": null
@@ -507,8 +507,8 @@
       }
     ],
     "metadata": {
-      "source": "OpenSK API static geography seed dataset",
-      "lastUpdated": "2026-10-16",
+      "source": "Štatistický úrad Slovenskej republiky — LSUJ2 / 0025 (CC BY 4.0; normalized by OpenSK; /v1/sources/municipalities)",
+      "lastUpdated": "2026-11-27",
       "version": "v1"
     },
     "error": null
@@ -522,8 +522,8 @@
       "country": "SK"
     },
     "metadata": {
-      "source": "OpenSK API static geography seed dataset",
-      "lastUpdated": "2026-10-16",
+      "source": "Štatistický úrad Slovenskej republiky — LSUJ2 / 0025 (CC BY 4.0; normalized by OpenSK; /v1/sources/municipalities)",
+      "lastUpdated": "2026-11-27",
       "version": "v1"
     },
     "error": null
@@ -1005,7 +1005,7 @@
     ],
     "metadata": {
       "source": "OpenSK API curated source catalogue",
-      "lastUpdated": "2026-11-05",
+      "lastUpdated": "2026-11-27",
       "version": "v1"
     },
     "error": null
@@ -1037,7 +1037,7 @@
     },
     "metadata": {
       "source": "OpenSK API curated source catalogue",
-      "lastUpdated": "2026-11-05",
+      "lastUpdated": "2026-11-27",
       "version": "v1"
     },
     "error": null

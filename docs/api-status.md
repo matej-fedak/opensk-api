@@ -14,8 +14,8 @@ The candidate `1.0.0` scope is defined in `docs/1-0-scope.md`. Some existing rou
 | `GET /v1/health` | Health check | service metadata | Local service response. |
 | `GET /v1/iban/validate/{iban}` | IBAN validation | validation endpoint | Local checksum/Slovak structure checks and bank resolution, not account existence; `no-store`, no ETag or Last-Modified. |
 | `GET /v1/regions`, `GET /v1/regions/{code}` | Region list and lookup | complete | Eurostat source terms tracked. |
-| `GET /v1/districts`, `GET /v1/districts/{code}` | District list and lookup | complete imported | PortalVS terms may restrict reuse. |
-| `GET /v1/municipalities`, `GET /v1/municipalities/{code}` | Municipality list and lookup | complete imported | PortalVS terms may restrict reuse. |
+| `GET /v1/districts`, `GET /v1/districts/{code}` | District list and lookup | complete reviewed snapshot | ŠÚ SR LSUJ1 / 0024; CC BY 4.0 with attribution. |
+| `GET /v1/municipalities`, `GET /v1/municipalities/{code}` | Municipality list and lookup | complete reviewed snapshot | ŠÚ SR LSUJ2 / 0025; CC BY 4.0 with attribution. |
 | `GET /v1/psc`, `GET /v1/psc/{psc}` | PSC list and lookup | partial imported | Local PSC coverage is not national coverage. |
 | `GET /v1/psc/search`, `GET /v1/psc/stats` | PSC search and stats | partial imported | Static `/search` and `/stats` routes are intentionally registered before `/{psc}`. |
 | `GET /v1/banks`, `GET /v1/banks/{code}` | Bank-code list and lookup | complete domestic v226 snapshot, effective 2026-10-08 | Downloaded 2026-10-15T16:23:00Z; direct NBS attribution/version/effective/download/hash metadata. NBS terms, not MIT data licensing. |
@@ -63,7 +63,8 @@ The candidate `1.0.0` scope is defined in `docs/1-0-scope.md`. Some existing rou
 | --- | --- | --- |
 | `/`, `/v1/health`, `/v1/iban/validate/{iban}` | stable candidate | Final deployment verification. |
 | Regions, banks, phone areas | stable candidate after evidence | Retain exact source/reuse evidence. Telecom requested-scope reuse is resolved; 3 unmatched phone-area geography links remain disclosed. |
-| Districts, municipalities, PSC | `INCLUDE_AFTER_COMPLIANCE_FIX` | Replace current PortalVS-derived production through a fully evidenced authoritative-source migration, obtain applicable redistribution rights, or exclude from the stable contract. The source-owner redirect alone is insufficient. |
+| Districts, municipalities | Stable candidate with conditions | Independently rebuilt ŠÚ SR snapshots under CC BY 4.0; retain attribution and change notices. |
+| PSC | `INCLUDE_AFTER_COMPLIANCE_FIX` | Resolve PortalVS snapshot reuse rights or exclude from the stable contract. |
 | Holidays, companies/IČO, vehicle registration codes, school facility counts, procurement notices | limited stable candidate | Keep limitations explicit and retain source evidence. |
 | Source catalogue, business days, ECB reference rates | stable candidate with constraints | Curated provenance only; business days bounded to 2024–2030, not settlement dates; ECB local snapshots/informational rates with exact-date no-fallback semantics and source notices. |
 | ITMS21+ project references, NRSR2023 aggregates | limited stable candidate | Preserve title-free positive-legal-entity/whole-project exclusions, generic MIRRI CC BY, no currency invention; selected historical election/native-unit scope, CC BY 4.0 notices, manual official downloads and inference caveat. See [candidate scope](1-0-scope.md). |
@@ -71,7 +72,7 @@ The candidate `1.0.0` scope is defined in `docs/1-0-scope.md`. Some existing rou
 
 ## Notes
 
-- **0.23.15 source ownership resolution:** telecom requested-scope reuse is verified by direct reply; PortalVS is `REPLY_RECEIVED_REDIRECTED_TO_SOURCE_OWNER`, not reuse approval. Exact ŠÚ SR `CL000024`/`CL000025` terms are verified but `NO_GO_SUSR_GEOGRAPHY_REPLACEMENT` / `MANUAL_SOURCE_FILES_REQUIRED` preserves all geography bytes. The maintainer manually sent the ŠÚ SR municipality/district and Slovenská pošta PSC clarification requests on 2026-11-05; both are `SENT_AWAITING_REPLY`, with no permission inferred. PSC remains frozen under `NO_GO_SUCCESSOR_PSC`. Exactly **42 GET operations**, all operation IDs, `/v1` and metadata `v1` unchanged.
+- **0.23.17 geography:** the two manually acquired ŠÚ SR classifiers reproduce and now supply all 79 districts and 2,927 municipalities. Records and ordering are unchanged; provenance and freshness metadata are updated. PSC is frozen under `NO_GO_SUCCESSOR_PSC`. Exactly **42 GET operations**, operation IDs, `/v1` and metadata `v1` unchanged. [Rights evidence](research/susr-geography-production-rights.md).
 - 0.23.10 rematerialized **districts + municipalities only** from a fresh 2026-10-16 successor county/town acquisition. 79 / 2,927 records, all IDs/relationships preserved; only municipality names `504173` and `504742` received reviewed suffix corrections. PSC bytes/provenance/freshness/grouping remain unchanged and legacy-backed (`NO_GO_SUCCESSOR_PSC`). Geography `lastUpdated`/Last-Modified is acquisition date, with unchanged static Cache-Control and conditional ETags.
 - No endpoint fetches live upstream data at request time.
 - 0.23.7 promotes title-free ITMS21+ project references with exactly two routes: **39 GET operations** total, source `euFunds` production/partial/verified. Exact filters: programmeCode, callCode, beneficiaryIco, inImplementation, completed, nuts; default/max limit 50/200. Decimal-string `contractedTotal` does not claim currency or payments. Static caching and standard 400/404 envelopes; excluded and unknown codes are indistinguishable. No ITMS2014+ or rich domains.
