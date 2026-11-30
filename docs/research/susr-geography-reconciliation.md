@@ -1,5 +1,10 @@
 # 0.23.16 — ŠÚ SR Geography Reconciliation & Rights Escalation
 
+> Historical pre-migration checkpoint. The [0.23.17 production rights decision](susr-geography-production-rights.md)
+> supersedes the pending state below for the reviewed projections. Run the historical
+> comparison on the 0.23.16 checkout; on current production use the
+> [paired importer](../import-pipeline.md#current-šú-sr-geography-workflow-02317).
+
 **Technical verdict: `SUSR_TECHNICAL_FULL_REPLACEMENT_READY`.** Both manually
 acquired captures reproduce every field of all **79 districts and 2,927
 municipalities**, with zero material PortalVS dependency for rebuilding that

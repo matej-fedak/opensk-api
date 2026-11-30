@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query, Response
 
-from schemas.common import DISTRICTS_LAST_UPDATED, GEOGRAPHY_SOURCE, STATIC_CACHE_CONTROL, error_detail, success_response
+from schemas.common import DISTRICTS_LAST_UPDATED, DISTRICTS_SOURCE, STATIC_CACHE_CONTROL, error_detail, success_response
 from services.geography_service import GeographyInvalidFormatError, GeographyNotFoundError, get_district, list_districts
 from schemas.common import SuccessResponse
 from schemas.geography import District
@@ -47,7 +47,7 @@ def list_districts_endpoint(
     response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
     return success_response(
         data=districts,
-        source=GEOGRAPHY_SOURCE,
+        source=DISTRICTS_SOURCE,
         last_updated=DISTRICTS_LAST_UPDATED,
     )
 
@@ -86,6 +86,6 @@ def get_district_by_code(code: str, response: Response) -> dict[str, object]:
     response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
     return success_response(
         data=district,
-        source=GEOGRAPHY_SOURCE,
+        source=DISTRICTS_SOURCE,
         last_updated=DISTRICTS_LAST_UPDATED,
     )
