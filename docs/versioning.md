@@ -18,4 +18,4 @@ Do not delete, move or overwrite the tag. Prefer keeping matching app SemVer and
 - Verify source reuse, privacy, coverage, response shapes and operational checks before describing a release as stable.
 - Record historical facts as dated records; link current guidance rather than duplicating changing version numbers across policy pages.
 
-See [candidate stable scope](1-0-scope.md), [release readiness](release-readiness.md) and the [historical readiness audit](1-0-readiness-audit.md).
+See [candidate stable scope](1-0-scope.md) and [release readiness](release-readiness.md).

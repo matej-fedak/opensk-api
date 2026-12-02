@@ -6,14 +6,13 @@ OpenSK API is pre-1.0. The authoritative project version is in [`version.py`](..
 
 The legacy local annotated `v1.0.0` tag points to an application reporting `1.0.0-rc.6`. Preserve it regardless of current remote visibility; see the [versioning policy](versioning.md).
 
-**`READY_FOR_DEVELOPER_PILOT`** on a maintainer-approved local/reviewed candidate, **`NO_GO_STABLE_RELEASE`** for the current host. The repository candidate passed `PORTALVS_PRODUCTION_DEPENDENCY_EXIT_VERIFIED`; the public host was still serving legacy PSC at audit time. See the [0.23.20 audit](research/stable-release-readiness-02320.md) for reproduction and platform evidence.
+The public 0.23.20 cutover passed all 47 HTTP smoke checks and the PSC contract checks. The [merged commit passed Linux CI](https://github.com/matej-fedak/opensk-api/actions/runs/46958950285). The public API does not expose a build SHA; verify it in Render. The next step is the [developer pilot](developer-adoption.md), not a stable release tag.
 
 ## Readiness matrix
 
 | Classification | Evidence / affected scope | Severity | Blocks stable? | Resolution / owner |
 | --- | --- | --- | --- | --- |
-| Stable release blocker: public deployment still on restricted PSC | Live root `0.23.17`; `/v1/sources/psc` identified PortalVS classifier 42 | High | Yes | Maintainer: prioritize replacing that deployment with the reviewed migration, or arrange temporary withdrawal if delayed. Verify root/OpenAPI, PSC source and fields after authorized deployment. No rollback to legacy PSC. |
-| Pre-release operational action: candidate not committed or Linux-verified | GitHub `verify` passed for `main`, not this candidate; no migration PR or remote branch was found | High | Yes, release gate | Maintainer: review/stage the migration and consolidation, obtain required `verify` for the exact candidate and review diffs before merge. |
+| Pre-release operational action: Linux verification | CI passed for merged 0.23.20; each new candidate needs its own `verify` result | High | Yes, release gate | Maintainer: verify the exact candidate before merge. |
 | Pre-release operational action: hosting settings and release identity | Render Blueprint exists; deployed SHA, dashboard settings and edge/proxy log retention unverified | High | Yes, release gate | Maintainer/hosting provider: compare actual settings, review sensitive URL log handling, verify exact deployed SHA and smoke from final `main`. |
 | Pre-release action: PSC consumer transition | [Intentional contract revision](research/register-adries-psc-production-migration.md#api-changes-and-migration-guidance) | Medium | Yes, before a stable promise; not before legacy exit | Maintainer: publish migration guidance to existing consumers and use the pilot to test representative clients. Fix actual blockers, not cosmetic differences. |
 | Maintainer decision: scope and stable label | [42-operation candidate scope](1-0-scope.md); legacy annotated tag | Medium | Sign-off required | Maintainer: accept limited scope, including non-authoritative company seed fields, and choose an unambiguous SemVer/tag without moving old refs. |
@@ -82,7 +81,7 @@ The legacy local annotated `v1.0.0` tag points to an application reporting `1.0.
 
 ## Proposed 1.0 Release Procedure
 
-1. Review the migration and 0.23.20 consolidation, obtain candidate Linux CI, then coordinate authorized replacement of legacy PSC on the host. Run the developer pilot and address any material findings. Confirm [scope](1-0-scope.md) without extending it.
+1. Run the developer pilot and address any material findings. Confirm [scope](1-0-scope.md) without extending it.
 2. Resolve legacy tag ambiguity and select an unused release version/tag. Update `version.py`, changelog, lockfiles if needed and release documentation in the final release PR.
 3. Review and merge that PR through required CI. Record the exact resulting commit SHA; start from clean `main`.
 4. Install hash-locked development dependencies in a fresh environment and run all required verification above, including a local smoke test against that exact versioned commit.
@@ -96,8 +95,8 @@ Direct-array responses and `/v1/ico/{ico}` are intentionally retained. This chec
 
 ## 0.23.20 PSC deployment gate
 
-1. Before approving the merge, confirm the required Linux `verify` result for the PR head, notify affected PSC consumers, and confirm whether merging to `main` triggers a Render deployment. Merge only with maintainer approval; do not bypass the required check.
-2. Verify Render's branch, build/start commands, health check, checks-passed trigger and proxy access-log handling against the configuration above. Confirm the deployment event's commit SHA matches the reviewed merged `main` commit; a version response proves the version, not the commit SHA. Wait for healthy service and then run the checks below from the merged `0.23.20` checkout (Bash, Python and curl):
+1. This cutover was verified publicly in 0.23.20. Reuse these checks for future deployments; set the expected project version to the version being deployed. Notify affected consumers before a contract change. Merge only with maintainer approval and required CI; merging to `main` may trigger Render deployment.
+2. Verify Render's branch, build/start commands, health check, checks-passed trigger and proxy access-log handling against the configuration above. Confirm the deployment event's commit SHA matches the reviewed merged `main` commit; a version response proves the version, not the commit SHA. Wait for healthy service and run the checks from the merged checkout (Bash, Python and curl):
 
    ```bash
    export BASE_URL=https://opensk-api.onrender.com
@@ -108,6 +107,7 @@ Direct-array responses and `/v1/ico/{ico}` are intentionally retained. This chec
    import os
    from urllib.error import HTTPError
    from urllib.request import urlopen
+   from version import PROJECT_VERSION
 
    def get(path):
        try:
@@ -117,7 +117,7 @@ Direct-array responses and `/v1/ico/{ico}` are intentionally retained. This chec
            return error.code, json.load(error)
 
    status, spec = get("/openapi.json")
-   assert status == 200 and spec["info"]["version"] == "0.23.20"
+   assert status == 200 and spec["info"]["version"] == PROJECT_VERSION
    assert sum("get" in item for item in spec["paths"].values()) == 42
    status, body = get("/v1/sources/psc")
    source = body["data"]
@@ -137,7 +137,7 @@ Direct-array responses and `/v1/ico/{ico}` are intentionally retained. This chec
    status, body = get("/v1/psc/stats")
    assert status == 200 and body["data"]["coverage"] == "partial"
    assert (body["data"]["uniquePscCount"], body["data"]["recordCount"]) == (1414, 3258)
-   print("Verified Register adries PSC source and 0.23.20 contract")
+   print(f"Verified Register adries PSC source and {PROJECT_VERSION} contract")
    PY
    ```
 

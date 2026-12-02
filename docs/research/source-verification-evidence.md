@@ -36,7 +36,7 @@ operator captures are comparison-only, not production inputs or new licence gran
   records. MV SR's regional, nationwide and companion downloads declare CC0 for
   the work, original database and special database rights separately. Exact URLs,
   predicates, hashes and observed HTTP evidence are in the [acquisition manifest](register-adries-psc-acquisition.json).
-- [Feasibility decision](register-adries-psc-feasibility.md): `NO_GO_REGISTER_ADRIES_PSC` for production;
+- [Feasibility decision](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/register-adries-psc-feasibility.md): `NO_GO_REGISTER_ADRIES_PSC` for production;
   address occurrence is not delivery-post coverage. No streets or production migration.
 
 ## 0.23.17 LSUJ1/LSUJ2 production decision
@@ -231,11 +231,11 @@ inferred. Full acquisition/diff: `nbs-bank-reuse-clarification.md#0238-productio
 ## 2026-10-11 ECB Euro Reference Rates (0.23.3 SPIKE)
 
 - Verdict: **CLEAR** — ECB "Disclaimer & copyright" retains explicit free-use permission ("users of this website may make free use of the information obtained directly from it") subject to accurate reproduction, ECB attribution, explicit statement of modifications, and no framing; "for information purposes only / transaction use strongly discouraged" notice retained from the reference-rates page.
-- Full retained wording, checked URLs, feed byte/hash evidence and residual questions (sui-generis right, no published rate limits, undocumented revision policy): `docs/research/exchange-rates-source-verification.md` and `docs/research/exchange-rates-data-schema.md`. NBS verified as republication-only (excluded as canonical). Synthesis/decision: `docs/research/exchange-rates-spike.md`. Raw downloads stay in the temp dir; no raw upstream file is committed. No ECB outreach is required; an optional sui-generis draft remains `READY_FOR_USER_TO_SEND`, unsent.
+- [Exact terms and residual questions](exchange-rates-source-verification.md); production feed provenance is in [the source registry](../../data/sources.json). NBS is a republication, not the canonical source. No raw feed is committed and no ECB outreach is required.
 
 ## 2026-10-11 PortalVS Legacy/Successor Resilience (0.23.3)
 
-- Both systems live-verified; the legacy end-of-support banner (2026-10-31) is unchanged; dated transition manifests + SHA-256 snapshots for legacy classifiers 9/10/42 and successor `slovenske-obce`/`slovenske-okresy`/`psc-sk` are retained in the maintainer's temp dir only (not committed; rights pending). Verdict `SUCCESSOR_COMPATIBLE_WITH_TRANSFORM_CHANGES`; evidence and per-dataset analysis: `docs/research/portalvs-source-resilience.md`. No licence conclusion drawn.
+- Historical checkpoint only: legacy support ended 2026-10-31. Neither the technical successor analysis nor the owner redirect conferred reuse rights. [Current independent sources and scope](register-adries-psc-production-migration.md) supersede the old acquisition path.
 
 ## 2026-10-11 Outreach Dispatch Record (updated by NBS reply 2026-10-14)
 
@@ -354,4 +354,4 @@ inferred. Full acquisition/diff: `nbs-bank-reuse-clarification.md#0238-productio
 - Contact verified from `https://volby.statistics.sk/nrsr/nrsr2023/sk/kontakty.html`: information service `info@statistics.sk`; content/technical administrator `volby@statistics.sk`.
 - Confidence: high for official provenance/index/general-policy wording/contact; medium for general policy coverage of election subdomain; no affirmative automated acquisition approval. Election minutes list a separate commission/MV source and are excluded from this scope.
 - Decision: retain `RESEARCH_AND_TOOLING_ONLY` / source/licence verification pending until election-specific coverage and approved acquisition workflow are clarified. Outreach was `READY_FOR_USER_TO_SEND` at spike completion; update 2026-10-11 (0.23.3): the human maintainer states the message was sent manually on 2026-10-11 — `SENT_AWAITING_REPLY`, no reply received, no permission inferred. No raw dataset downloads or production changes by source/licence agent.
-- Independent data-track byte/response/header/hash evidence and historical samples: `docs/research/elections-data-schema.md`. The lead's final offline transformation and rights/privacy/storage synthesis are in `docs/research/elections-spike.md`; raw files remain outside Git, with no new scripted acquisition after the restriction was communicated. Technical success does not supply acquisition or redistribution permission.
+- [Hash and header evidence for the production inputs](elections-nrsr2023-acquisition.json) and [manual-only refresh procedure](../elections.md). Technical success does not supply acquisition or redistribution permission.

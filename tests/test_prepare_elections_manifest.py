@@ -58,10 +58,11 @@ def test_manifest_is_non_content_deterministic_offline_and_rehashes(sources):
     assert list(sources.glob("*.json")) == []  # dry-run, no writes
 
 
-def test_headers_and_historical_hashes_match_reviewed_research():
-    research = Path("docs/research/elections-data-schema.md").read_text(encoding="utf-8")
-    for digest in manifest.HISTORICAL_HASHES.values():
-        assert len(digest) == 64 and digest in research
+def test_headers_and_historical_hashes_match_production_manifest():
+    reviewed = json.loads(Path("docs/research/elections-nrsr2023-acquisition.json").read_bytes())
+    for row in reviewed["files"]:
+        table = Path(row["filename"]).stem.rsplit("_", 1)[-1]
+        assert row["historicalResearchSha256"] == row["sha256"] == manifest.HISTORICAL_HASHES[table]
     assert manifest.TABLES["tab03a"][1] == manifest.TABLES["tab0a"][1] == 25
     assert manifest.TABLES["tab0c"][1] == manifest.TABLES["tab02d"][1] == 2927
     assert manifest.TABLES["tab01"][1] == 1

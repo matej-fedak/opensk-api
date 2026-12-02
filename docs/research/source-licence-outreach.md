@@ -282,14 +282,14 @@ These are recorded so the compliance matrix can move from "terms page identified
    were manually sent by the maintainer on 2026-11-05: `SENT_AWAITING_REPLY` for
    each, with no reply or permission inferred. The agent sent no correspondence.
 3. After each reply, update `docs/source-compliance.md`, `docs/research/source-verification-evidence.md`, and `data/sources.json` in the same commit so they stay aligned.
-4. Retain the exact sent message text and received replies under `docs/research/` (redact personal email addresses before committing, if desired). The exact sent bodies are currently retained privately by the maintainer, not in this repository.
-5. If no reply arrives within a reasonable interval, record a follow-up date in `docs/verification-backlog.md` rather than letting the item go stale.
+4. Keep original correspondence private. Record only the non-sensitive permission summary and scope in the repository.
+5. Record any material unanswered question in [source compliance](../source-compliance.md#unresolved-questions).
 
 ## What Not To Do
 
 - Do not send any of these messages automatically from CI, scripts, or agent tooling.
 - Do not remove `Source/licence verification pending.` warnings before a reply or retained evidence exists.
-- Do not present the 31.10.2026 PortalVS deadline as an emergency removal trigger; the correct response is outreach plus a mirrored-snapshot contingency (see `docs/research/roadmap-council-notes.md`, contested item on removal order).
+- Do not use a historical PortalVS snapshot as a fallback. The [Register adries production migration](register-adries-psc-production-migration.md) supersedes that contingency.
 - Do not claim official endorsement from any of these institutions.
 
 ## 7. NRSR2023 Elections — REPLY_RECEIVED_RESOLVED
@@ -377,7 +377,7 @@ downstream use of the postal operator's own database. The reply recommends MV SR
 Register adries for redistribution and commercial use and describes it as CC0
 1.0; this is a lead, not an MV SR grant or permission for PortalVS bytes. Exact
 CC0 declarations for the acquired files were independently checked in the national
-catalogue; see the [separate decision](register-adries-psc-feasibility.md). No
+catalogue; see the [separate decision](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/register-adries-psc-feasibility.md). No
 original email/headers were available to verify sender identity, authority or
 timestamp beyond the maintainer-supplied date; no full private message is retained
 here and no new correspondence was sent.

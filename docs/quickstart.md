@@ -4,7 +4,7 @@
 
 [Try requests in Swagger](https://opensk-api.onrender.com/docs) · [OpenAPI JSON](https://opensk-api.onrender.com/openapi.json)
 
-No key or account required. These examples target the checked-in candidate. The host still reported **0.23.17** at the [0.23.20 audit](research/stable-release-readiness-02320.md); verify `GET /` before relying on the revised PSC examples (requires **0.23.19+**). For a local pilot, use [`http://127.0.0.1:8000`](../README.md#local-development) in place of the host in all examples and open `/docs` there. Free-tier cold starts can delay the first request.
+No key or account required. These examples work on the live API. For a local checkout, substitute `http://127.0.0.1:8000` and open `/docs` there. Free-tier cold starts can delay the first request.
 
 ## 1. Check the service and discover coverage
 

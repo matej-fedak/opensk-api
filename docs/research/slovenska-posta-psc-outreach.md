@@ -3,7 +3,7 @@
 **2026-12-01 update:** A substantive reply was reported by the maintainer.
 Internal postal-file snapshots are not permission for public redistribution;
 Register adries was recommended instead. See the [dated outreach record](source-licence-outreach.md)
-and [separate feasibility decision](register-adries-psc-feasibility.md). The dispatch state below is historical.
+and [separate feasibility decision](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/register-adries-psc-feasibility.md). The dispatch state below is historical.
 
 **SENT_AWAITING_REPLY (2026-11-05) · PSC_RIGHTS_PENDING · NO_GO_SUCCESSOR_PSC**
 

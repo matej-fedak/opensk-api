@@ -13,7 +13,7 @@
 - Institution-level school lookup is not exposed in 0.20.0. MŠVVaM/RIS/CVTI candidates exist, but production import is blocked until reuse, documented acquisition, stable identifier, coverage, refresh, and privacy gates pass.
 - 0.21.0 freezes the candidate 1.0 scope in `docs/1-0-scope.md`; excluded research-only domains do not block 1.0 while they remain excluded.
 - Court-decision lookup is not exposed in 0.22.0. The Ministry OpenAPI exists and includes decision metadata/ECLI fields, but production import is blocked until redistribution terms, metadata-only privacy projection, published-decision scope, and full-text exclusion are verified.
-- The PortalVS legacy classifier end-of-support notice and rejected successor decision are historical evidence, not refresh instructions. The public host still reported a legacy PSC source at the 0.23.20 audit; do not confuse it with the local candidate.
+- The PortalVS end-of-support notice and rejected successor decision are historical, not refresh instructions. The public service cut over to Register adries in 0.23.20.
 - The [0.23.19 PSC migration](research/register-adries-psc-production-migration.md) removed the remaining production PortalVS dependency. PSC is partial registered-address occurrence evidence, not a delivery directory. Districts and municipalities are local ŠÚ SR snapshots under the [reviewed CC BY 4.0 terms](research/susr-geography-production-rights.md).
 - **0.23.14 NRSR2023 production** is a selected historical aggregate snapshot, not live reporting or all Slovak elections: 2,927 election-native units including foreign 599999/Cudzina and 25 national parties. No municipality-party cells, precinct, candidate or voter records and no PortalVS enrichment. Small-area aggregates can permit contextual inference; no anonymity guarantee.
 - The ŠÚ SR **2026-10-30 reply resolves election-specific CC BY 4.0 reuse**; five official files were manually acquired and reconciled 2026-10-31. Automated website acquisition remains prohibited. Keep attribution, modifications, non-endorsement and manual-refresh provenance; any second election or scope expansion needs separate review. [Election contract](elections.md). This reply does not cover the geography classifiers or PSC.
@@ -39,7 +39,7 @@
 - Current PSC production is a CC0 occurrence projection with separately licensed geography; this does not change rights on the historical PortalVS files.
 - Some datasets are manually curated or imported from sources with incomplete attribution or redistribution clarity.
 - Procurement notice dataset uses TED attribution-backed terms, but exact legal-notice wording is still tracked as retained-evidence work before any stable release.
-- Remaining source follow-up items are tracked in `docs/verification-backlog.md`.
+- Remaining source follow-up items are tracked in [source compliance](source-compliance.md#unresolved-questions).
 - Compliance status is summarized in `docs/source-compliance.md`; unresolved evidence is tracked in `docs/research/source-verification-evidence.md`.
 - The API has no SLA and is deployed as a hobby/public-readiness project.
 - The project is not an official government endpoint and has no official endorsement.

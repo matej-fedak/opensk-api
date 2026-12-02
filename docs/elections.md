@@ -210,7 +210,7 @@ offline import → reconciliation/validation → diff review → explicit promot
 No automatic second-election adapter, generic framework, DB, Redis or SDK.
 ## Storage measurements — JSON_CONTINUE
 
-Reproduce offline: `python scripts/benchmark_elections.py --output <private-json>`.
+These measurements describe the original rollout; current verification uses the production importer and tests.
 Python 3.14.5, Windows 11, AMD64 Family 25 Model 117; five samples, median below.
 These are local measurements, not a hosted/multiworker SLA or network latency.
 

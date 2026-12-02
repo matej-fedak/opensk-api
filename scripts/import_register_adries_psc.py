@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import analyze_register_adries_psc as ra
+from scripts import register_adries_sources as ra
 
 MANIFEST = ra.RESEARCH / "register-adries-psc-acquisition.json"
 REVIEWED_MANIFEST_SHA = "4736531afa21060cd9b39bcfcd1a644b535702585e505b7d95918a86d873d664"
@@ -48,12 +48,12 @@ def generate(directory, data, manifest_path):
     files = ra.manifest_files(manifest, directory, include_nationwide=False)
     districts, towns = ra.load_geography(data)
     crosswalk = ra.companion_index(files, districts, towns, date(2026, 4, 1), date(2026, 8, 31))
-    regions, _, _, pairs, _, _, tuples = ra.scan(files, sorted(ra.REGIONS), crosswalk)
+    regions, pairs, tuples = ra.scan(files, sorted(ra.REGIONS), crosswalk)
     ra.require(all(code for _, code in tuples.values()), "unresolved administrative identity")
     ra.require(not any(stats[key] for stats in regions.values() for key in ("malformedPsc", "ambiguousPsc")),
                "unreviewed malformed or ambiguous postal cell")
-    ra.require(EXCLUDED <= pairs.keys() and len(pairs) == REVIEWED_PAIR_COUNT, "reviewed postal scope changed")
-    occurrences = ra.projection(pairs.keys() - EXCLUDED, towns)
+    ra.require(EXCLUDED <= pairs and len(pairs) == REVIEWED_PAIR_COUNT, "reviewed postal scope changed")
+    occurrences = ra.projection(pairs - EXCLUDED, towns)
     ra.validate_and_index(ra.serialize(occurrences), towns)
     inputs = [entry for entry in manifest["files"] if entry["scope"] != "nationwide"]
     acquired = max(entry["acquiredAt"][:10] for entry in inputs)

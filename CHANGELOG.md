@@ -8,6 +8,10 @@
 - Added hash-locked runtime/development dependency sets, patched dependency resolution, synchronized Python declarations, focused linting and dependency auditing in CI, immutable action references, committed-range whitespace checking and checks-passed Render deployment configuration.
 - Reworked onboarding/contribution/security guidance, reconciled current developer documentation, indexed historical research, restored missing milestone notes and documented the legacy stable-looking tag without modifying it. Source rights/privacy gates remain unchanged.
 
+## 0.23.21
+
+- Removed superseded PortalVS acquisition and migration tooling, retired research and benchmarks, and the associated historical tests. Kept reviewed production evidence in place and simplified pilot, refresh, and release guidance. No public API or production domain data changes.
+
 ## 0.23.20
 
 - Audited the Register adries and ŠÚ SR replacements from retained exact-source captures; no PortalVS or postal-operator fallback in the candidate. Hosted 0.23.17 had not yet migrated. All 42 GET operations and all 14 domain snapshots remain unchanged from the local 0.23.19 candidate.
@@ -21,7 +25,7 @@
 
 ## 0.23.18
 
-- Register adries PSC feasibility spike: verified the official distribution CC0 declarations, acquired eight regional CSVs and a separate nationwide CSV, and reconciled a diagnostic occurrence projection against the reviewed ŠÚ SR geography and frozen PSC baseline. **`NO_GO_REGISTER_ADRIES_PSC` for production replacement**: uneven source vintages/coverage, low-support pairs and no delivery-post semantics. New 2026-12-01 reply recommends Register adries but does not approve public redistribution of the postal operator's database. [Report and offline workflow](docs/research/register-adries-psc-feasibility.md).
+- Register adries PSC feasibility spike: verified the official distribution CC0 declarations, acquired eight regional CSVs and a separate nationwide CSV, and reconciled a diagnostic occurrence projection against the reviewed ŠÚ SR geography and frozen PSC baseline. **`NO_GO_REGISTER_ADRIES_PSC` for production replacement**: uneven source vintages/coverage, low-support pairs and no delivery-post semantics. New 2026-12-01 reply recommends Register adries but does not approve public redistribution of the postal operator's database. [Report and offline workflow](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/register-adries-psc-feasibility.md).
 - Research only: no production JSON, registry, freshness or operation changes. PortalVS PSC remains frozen, Red and `NO_GO_SUCCESSOR_PSC`; 42 GET operations, `/v1` and metadata `v1` unchanged.
 
 ## 0.23.17

@@ -1,12 +1,12 @@
 # Manual developer pilot
 
-**Next after migration review and CI:** ask **5–10 external developers** to try the candidate and report concrete integration friction. No pilot or outreach has taken place.
+Ask **5–10 external developers** to try OpenSK and report concrete integration problems. The public PSC cutover has been verified; the maintainer decides when to invite participants.
 
 The **maintainer** selects and contacts participants, with honest pre-1.0, snapshot and source-reuse caveats. Keep the pilot appropriately scoped and explain the [revised PSC contract](research/register-adries-psc-production-migration.md) to existing consumers. Possible contacts: slovensko.digital community, Slovak university CS/data students, civic-tech developers, and builders of Slovak geography/business/finance utilities. No messages are sent automatically.
 
 ## A short task, not a survey campaign
 
-Give participants the reviewed commit and approved base URL (or a local checkout/setup). Use `/docs` and `/openapi.json` on that base, not an unverified legacy deployment. Start with only the [quickstart](quickstart.md), without a repository walkthrough. Ask each participant to try:
+Give participants the [live API](https://opensk-api.onrender.com) or a reviewed local checkout. Use `/docs` and `/openapi.json` on that base. Start with only the [quickstart](quickstart.md), without a repository walkthrough. Ask each participant to try:
 
 1. `GET /`, then `/v1/health`. Record time from opening the quickstart to the first successful request and distinguish the project version from `v1`.
 2. `GET /v1/psc/01001?include=geography`. Iterate all `matches`, then try `99999`: explain why absence is not invalidity. Existing users should note any dependency on the retired fields/filter.

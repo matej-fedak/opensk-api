@@ -70,4 +70,4 @@ See the [readiness matrix](release-readiness.md). Preserve existing direct array
 
 ## Next Milestone
 
-Review the migration and obtain exact-candidate CI, then run the [5–10 developer pilot](developer-adoption.md) against the reviewed candidate, not the current legacy host. No dataset expansion is queued.
+Run the [5–10 developer pilot](developer-adoption.md) against the verified live occurrence contract or a reviewed local candidate. No dataset expansion is queued.
