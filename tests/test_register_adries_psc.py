@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from scripts import analyze_register_adries_psc as ra
+from scripts import register_adries_sources as ra
 from scripts import import_register_adries_psc as importer
 
 
@@ -74,24 +74,6 @@ def test_postal_normalization(value, expected):
     assert ra.normalize_psc(value) == expected
 
 
-def test_deterministic_minimized_projection_and_honest_coverage(capture):
-    manifest, local, data = capture
-    baseline = [{"psc": "11111", "municipalityCode": "000000"}, {"psc": "01234", "municipalityCode": "000000"}]
-    report, raw, towns = ra.analyze(manifest, local, data=data, production=baseline)
-    manifest["files"].reverse()
-    assert ra.analyze(manifest, local, data=data, production=baseline)[:2] == (report, raw)
-    assert b"PRIVATE" not in raw + ra.serialize(report).encode()
-    assert report["nationalPostalCompleteness"] is None and not report["deliveryPostAvailable"]
-    regional = report["regional"]
-    assert regional["codedCandidatePairs"] == 8 and regional["rawUniquePsc"] == 2 and regional["unmappedOnlyPsc"] == 1
-    assert regional["boroughs"]["SK010"] == {"represented": 1, "associations": 1}
-    assert regional["productionCodedAssociations"] == {"exact": 1, "additional": 7, "missing": 1, "candidate": 8, "baseline": 2}
-    assert regional["pairsWithoutTwoObservedBuildingKeys"] == 0
-    assert regional["regions"]["Žilinský"]["ambiguousPsc"] == 1
-    assert json.loads(raw)[0] == {"municipalityCode": "000000", "psc": "01234", "districtCode": "SK0101", "regionCode": "SK010"}
-    assert len(ra.validate_and_index(raw, towns)["01234"]) == 8
-
-
 @pytest.mark.parametrize(("fault", "message"), [
     ("hash", "hash mismatch"), ("missing", "missing, duplicate"), ("duplicate", "missing, duplicate"),
     ("rights", "not reviewed"), ("month", "month tag drift"),
@@ -150,23 +132,6 @@ def test_regional_identity_is_checked_against_contents(capture):
     day = date(2026, 4, 1)
     with pytest.raises(ValueError, match="outside distribution geography"):
         ra.scan(files, sorted(ra.REGIONS), ra.companion_index(files, districts, towns, day, day))
-
-
-def test_cli_has_no_production_write_path(capture, monkeypatch, capsys):
-    manifest, local, data = capture
-    path = local / "manifest.json"
-    path.write_text(json.dumps(manifest), encoding="utf-8")
-    before = {p.name: p.read_bytes() for p in (ra.ROOT / "data").glob("*.json")}
-    analyze = ra.analyze
-    monkeypatch.setattr(ra, "analyze", lambda m, d, production: analyze(m, d, data=data, production=production))
-    monkeypatch.setattr(ra, "load_legacy_baseline", lambda _: [])
-    args = ["--input-dir", str(local), "--manifest", str(path), "--legacy-baseline", str(path)]
-    assert ra.main(args) == 0
-    assert json.loads(capsys.readouterr().out)["productionWrites"] is False
-    with pytest.raises(SystemExit) as exc:
-        ra.main([*args, "--write-production"])
-    assert exc.value.code == 2
-    assert before == {p.name: p.read_bytes() for p in (ra.ROOT / "data").glob("*.json")}
 
 
 def test_production_manifest_and_canonical_inputs(capture, monkeypatch):

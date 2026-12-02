@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.import_portalvs_geography import all_reference_errors, serialize
+from scripts.check_referential_integrity import check_staged_geography
 from scripts.import_utils import validate_datasets_before_write
 from scripts.reconcile_susr_geography import (
     CATALOGUE_PROFILE, MANIFEST, catalogue_candidates, load_capture, require,
@@ -26,6 +26,10 @@ REVIEWED_HASHES = {
     "0024": "8de949f0b3a5cf3981a4459bbf40c6ae93d3c890376e689054c8aa177f70a3fe",
     "0025": "ef5be6d9dccfdc24e2c0cf50790818344fe3118b3cf2763be5bae430b1a664bf",
 }
+
+
+def serialize(payload):
+    return (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 TRANSFORMATIONS = {
     "districts": "OpenSK normalized CSV to JSON, selected active domestic districts, shortened titles, converted compatibility IDs and derived region links.",
     "municipalities": "OpenSK normalized CSV to JSON, selected active domestic municipalities, derived parent links and disambiguated duplicate display names.",
@@ -79,7 +83,7 @@ def run_import(districts_file, municipalities_file, *, stage=False):
         for kind, payload in pair.items():
             (context / f"{kind}.json").write_bytes(serialize(payload))
         validate_datasets_before_write(context)
-        errors = all_reference_errors(context)
+        errors = check_staged_geography(context)
         require(not errors, "cross-dataset geography references failed: " + "; ".join(errors))
     require(baseline == {path.name: path.read_bytes() for path in data.glob("*.json")}, "production changed during validation")
     if stage:

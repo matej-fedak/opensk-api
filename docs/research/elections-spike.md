@@ -83,7 +83,7 @@ All exact selected URLs have prefix **`https://volby.statistics.sk/nrsr/nrsr2023
 
 Territory + turnout alone needs **592,622 bytes**; the three core files total **6,602,448 bytes**. Party-level input is manageable and materially improves a potential municipality result widget. It remains optional, not a prerequisite for the narrower turnout preview.
 
-The [schema track](elections-data-schema.md) contains literal URLs, hashes, timestamps, HTTP freshness and sizes for all 17 measured files, including supporting controls and historical samples. CSVs contain headers/data, no retained embedded licence declaration was established; external rights evidence remains necessary.
+The [schema track](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/elections-data-schema.md) contains literal URLs, hashes, timestamps, HTTP freshness and sizes for all 17 measured files, including supporting controls and historical samples. CSVs contain headers/data, no retained embedded licence declaration was established; external rights evidence remains necessary.
 
 ## 6. Encoding and CSV format
 
@@ -189,7 +189,7 @@ Design sketch only, not registered routes or a finalized contract:
 
 Use the standard envelope with `{items,count,total,limit,offset}`, stable native-code ordering, proposed default 50/max 100 for party-bearing pages pending measurement. `total` counts filtered geographical units, not party rows. Unknown election ID: 404; invalid filters: 400; no matches: empty page. No party filter until its item semantics are justified; no candidates/precincts/search/arbitrary analytics. Identify foreign voting as a separate unit type and clarify inclusion/filter behavior.
 
-Provenance: ŠÚ SR, election/table URLs, reviewed data licence/change notices, election identity, precise coverage and snapshot revision. Historical results can be corrected: body-hash ETag plus static cache policy, no unconditional immutable claim. Omit Last-Modified unless a trustworthy representation revision can be provided; election date is not freshness. The integration review found a pre-existing `If-None-Match` precedence concern in the spike-time middleware; it is recorded as a future integration test/fix gate, **not changed in this spike**. See the [historical warning and remediation boundary](elections-integration-review.md#provenance-freshness-and-cache-constraints).
+Provenance: ŠÚ SR, election/table URLs, reviewed data licence/change notices, election identity, precise coverage and snapshot revision. Historical results can be corrected: body-hash ETag plus static cache policy, no unconditional immutable claim. Omit Last-Modified unless a trustworthy representation revision can be provided; election date is not freshness. The integration review found a pre-existing `If-None-Match` precedence concern in the spike-time middleware; it is recorded as a future integration test/fix gate, **not changed in this spike**. See the [historical warning and remediation boundary](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/elections-integration-review.md#provenance-freshness-and-cache-constraints).
 
 ## 16. Developer value
 

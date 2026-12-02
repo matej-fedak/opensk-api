@@ -28,7 +28,7 @@ LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
 MANIFEST_PROFILE = "opensk-nrsr2023-manual-acquisition-v1"
 COMMITTED_MANIFEST = importer.ROOT / "docs/research/elections-nrsr2023-acquisition.json"
 
-# Exact headers/row counts from elections-data-schema.md (2026-10-11).
+# Reviewed headers and row counts retained in the committed acquisition manifest.
 # tab03e is intentionally not an input; candidate/person tables are never opened.
 TABLES = {
     "tab0c": (importer.TERRITORY_HEADERS, 2927),
@@ -39,8 +39,8 @@ TABLES = {
                "Skratka politického subjektu", "Počet kandidátov", "Poznámka"), 25),
 }
 
-# Comparison only, not an acceptance allowlist. The research document's full
-# tab01 digest is authoritative; the abbreviated digest in the task is not used.
+# Comparison only, not an acceptance allowlist. The acquisition manifest
+# retains the full digest for each reviewed input, including tab01.
 HISTORICAL_HASHES = {
     "tab0c": "479fe57712c4a1500e466ddd2bf7b967e1aeec69fceb34326a2683f29519fa1f",
     "tab02d": "cbabf05cf3d64bd92106670363c538fbaf0b9ea3a547339b917c022c1f484a5e",
@@ -128,7 +128,7 @@ def prepare_manifest(source_dir: Path, manually_acquired_at: str, *,
         "sourcePublication": {
             "pageStatement": "2023-10-01 14:30",
             "timezone": None,
-            "evidence": "docs/research/elections-data-schema.md (2026-10-11 research)",
+            "evidence": "docs/research/elections-source-licence.md (official download page statement)",
             "note": "Page-level definitive-results publication statement, not per-file publication or acquisition time.",
         },
         "licence": "CC-BY-4.0",

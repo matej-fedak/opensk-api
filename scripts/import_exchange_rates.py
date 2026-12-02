@@ -3,7 +3,7 @@
 
 No network access: inputs are explicitly supplied local file paths previously
 downloaded from https://www.ecb.europa.eu/stats/eurofxref/ (see
-docs/research/exchange-rates-data-schema.md). Strictly validates the
+docs/research/exchange-rates-source-verification.md). Strictly validates the
 gesmes/ECB Cube XML envelope.
 
 Modes (exactly one):

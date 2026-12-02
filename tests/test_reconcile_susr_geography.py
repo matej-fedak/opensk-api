@@ -449,7 +449,7 @@ def staged_catalogue(tmp_path, monkeypatch):
     monkeypatch.setattr(production, "MANIFEST", manifest)
     monkeypatch.setattr(production, "REVIEWED_HASHES", {entry["classifierCode"]: entry["sha256"] for entry in entries})
     monkeypatch.setattr(production, "validate_datasets_before_write", lambda context: None)
-    monkeypatch.setattr(production, "all_reference_errors", lambda context: [])
+    monkeypatch.setattr(production, "check_staged_geography", lambda context: [])
     return production, paths, data
 
 
@@ -474,7 +474,7 @@ def test_production_dry_run_and_stage_are_deterministic_and_do_not_write_dataset
 
 def test_production_reference_failure_stops_before_staging(staged_catalogue, monkeypatch):
     production, paths, data = staged_catalogue
-    monkeypatch.setattr(production, "all_reference_errors", lambda context: ["synthetic orphan"])
+    monkeypatch.setattr(production, "check_staged_geography", lambda context: ["synthetic orphan"])
     with pytest.raises(ValueError, match="synthetic orphan"):
         production.run_import(*paths, stage=True)
     assert not (data / "generated").exists()

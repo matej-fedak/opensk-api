@@ -3,7 +3,7 @@
 Date checked: 2026-09-29
 
 > **Historical 0.19.0 acquisition decision.** The
-> [0.23.13 final coverage decision](existing-dataset-coverage-audit.md#finalization--2026-10-28)
+> [0.23.13 final coverage decision](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/existing-dataset-coverage-audit.md#finalization--2026-10-28)
 > and [buyer-privacy evidence](procurement-buyer-privacy.md) supersede this note's
 > field-name-only privacy rationale for expansion. Procurement stays frozen at
 > the existing 100-record `TED_PARTIAL` snapshot; the later evidence neither
@@ -178,7 +178,7 @@ Runtime behavior remains local. No API request calls TED, ÚVO, XML/PDF links, o
 
 ## Remaining blockers
 
-- **Expansion remains NO_GO** under the [final coverage decision](existing-dataset-coverage-audit.md#finalization--2026-10-28).
+- **Expansion remains NO_GO** under the [final coverage decision](https://github.com/matej-fedak/opensk-api/blob/bdc392af450989a902ea69c07b8497031f588a15/docs/research/existing-dataset-coverage-audit.md#finalization--2026-10-28).
   Reopen only with a new authoritative source-based buyer-eligibility
   discriminator and complete deterministic buyer-to-status association for
   **every buyer** on a notice. Missing/unknown/natural-person or ambiguous buyers

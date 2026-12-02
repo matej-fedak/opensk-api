@@ -16,7 +16,7 @@ curl "https://opensk-api.onrender.com/v1/municipalities/528595"
 
 No API key is required. Browser clients are supported through CORS. On Render, an application limiter allows 100 requests per 60 seconds per client IP; health checks are exempt. Free-tier cold starts can delay the first request.
 
-**MIT covers the code, not upstream datasets.** From 0.23.19, PSC uses MV SR Register adries (CC0 1.0), with administrative geography from ŠÚ SR classifiers (CC BY 4.0). It returns observed municipality associations, not delivery offices or assignment dates. The public host still reported 0.23.17 at the [readiness audit](docs/research/stable-release-readiness-02320.md); check `GET /` before trying the revised contract there. See [migration guidance](docs/research/register-adries-psc-production-migration.md) and [source compliance](docs/source-compliance.md).
+**MIT covers the code, not upstream datasets.** OpenSK is an independent community project, not an official service. Commercial reuse depends on each source's terms; check [source compliance](docs/source-compliance.md) before redistributing data. PSC is a Register adries occurrence lookup, not a delivery directory. See the [PSC migration guide](docs/research/register-adries-psc-production-migration.md) if upgrading an older client.
 
 ## What you can use
 

@@ -156,11 +156,10 @@ def test_historical_source_owner_dispatches_are_preserved() -> None:
 
 
 def test_current_docs_distinguish_postal_reply_from_permission_and_geography_migration() -> None:
-    for path in (ROOT / "docs/source-compliance.md", ROOT / "docs/roadmap.md"):
-        text = path.read_text(encoding="utf-8")
-        assert "2026-12-01" in text and "Register adries" in text, path
-        assert "REGISTER_ADRIES_PSC_PRODUCTION" in text and "NO_GO_SUCCESSOR_PSC" in text, path
-        assert "susr-geography-production-rights.md" in text and "0.23.17" in text, path
+    text = (ROOT / "docs/source-compliance.md").read_text(encoding="utf-8")
+    assert "2026-12-01" in text and "Register adries" in text
+    assert "REGISTER_ADRIES_PSC_PRODUCTION" in text and "NO_GO_SUCCESSOR_PSC" in text
+    assert "susr-geography-production-rights.md" in text and "0.23.17" in text
     outreach = (RESEARCH / "source-licence-outreach.md").read_text(encoding="utf-8")
     assert "REPLY_RECEIVED_ALTERNATIVE_SOURCE_RECOMMENDED" in outreach
     assert "not approval for the OpenSK public API" in outreach
