@@ -1,6 +1,6 @@
 ---
 name: API bug report
-about: Report a reproducible API, tooling or documentation problem
+about: Report a reproducible API or development-tooling problem
 title: ''
 labels: bug
 assignees: ''

@@ -4,7 +4,7 @@
 
 Do not publish vulnerabilities, exploitable details, real IBANs, credentials or private source captures in public issues or pull requests.
 
-Contact the maintainer privately at **matejfedak.dev@gmail.com**, the existing public maintainer contact. Use a subject such as `OpenSK API security report`. If GitHub's private reporting feature is enabled, you can also use [Report a vulnerability](https://github.com/matej-fedak/opensk-api/security/advisories/new).
+Prefer GitHub's enabled [private vulnerability reporting](https://github.com/matej-fedak/opensk-api/security/advisories/new). Alternatively, contact the maintainer privately at **matejfedak.dev@gmail.com**, the existing public maintainer contact, using a subject such as `OpenSK API security report`.
 
 Include the affected commit/version, a minimal synthetic reproduction, expected versus actual behavior, and your assessment of impact. Avoid sending personal source records unless a safe transfer has been agreed. No encryption key, guaranteed acknowledgement time or remediation SLA is currently published.
 

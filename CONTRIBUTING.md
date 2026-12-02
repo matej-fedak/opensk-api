@@ -4,6 +4,13 @@ Thank you for helping improve a consistent interface to Slovak public data. Foll
 
 ## Set up and verify
 
+New contributors can fork the repository on GitHub, then clone and enter their fork:
+
+```bash
+git clone https://github.com/YOUR_ACCOUNT/opensk-api.git
+cd opensk-api
+```
+
 Follow the [local setup](README.md#local-development) using the Python version in `.python-version`. Install `requirements-dev.txt` with `--require-hashes`, then run:
 
 ```bash
@@ -18,14 +25,16 @@ git diff --check
 
 Use synthetic inputs and pytest temporary directories. Tests must not overwrite production snapshots or delete a developer's existing generated previews. Source/coverage warnings are not permission to ignore a gate; explain accepted warnings in your PR.
 
+The ordinary test suite needs no private maintainer files. One optional exact-source test skips unless both `OPENSK_LSUJ1_CSV` and `OPENSK_LSUJ2_CSV` identify authorized, exact ŠÚ SR captures; do not request private files or substitute another download just to avoid that skip. Keep permitted private captures outside the repository and inspect staged files before committing.
+
 ## Changes and pull requests
 
 1. Check [existing issues](https://github.com/matej-fedak/opensk-api/issues) and the [roadmap](docs/roadmap.md).
 2. Branch from current `main`; keep one coherent change per PR.
 3. Preserve `/v1` operation IDs and response behavior unless a pre-1.0 contract change is intentional, documented and tested.
-4. Add regression tests for failure paths as well as successful examples. Keep runtime requests independent of upstream networks.
+4. Add regression tests for failure paths as well as successful examples. Do not introduce runtime upstream calls or scraping. Source acquisition belongs in the documented offline workflow.
 5. Update the relevant guide and the current `Unreleased` changelog entry. Mark historical research as historical instead of silently rewriting its original conclusions.
-6. Describe the problem, solution, tests and any source/privacy/compatibility implications in the PR.
+6. Complete the short PR template; describe the problem, solution, tests and any source/privacy/compatibility implications. The required GitHub `verify` check must pass before the maintainer can merge.
 
 Use descriptive commits, for example `fix: reject non-ASCII pagination values` or `docs: clarify snapshot coverage`. Do not mix broad reformatting with behavioral changes.
 
