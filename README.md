@@ -77,7 +77,7 @@ Official source → offline acquisition/import → reviewed data/*.json
 - `routers/`: request validation and HTTP contracts.
 - `services/`: local loading, lookups, filtering and utilities.
 - `schemas/`: typed responses, examples and dataset contracts.
-- `scripts/`: offline acquisition, normalization, validation and benchmarks.
+- `scripts/`: offline acquisition, normalization, validation and smoke checks.
 - `tests/`: API contracts, failure paths, privacy gates and dataset integrity.
 - `docs/`: developer guides and source/decision evidence.
 
@@ -145,7 +145,7 @@ python scripts/smoke_test.py --base-url https://opensk-api.onrender.com --expect
 
 ## Contributing and security
 
-[Contributions](CONTRIBUTING.md) are welcome, especially well-evidenced source and data improvements. Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report sensitive issues privately using [the security policy](SECURITY.md).
+[Contributions](CONTRIBUTING.md) are welcome, especially well-evidenced source and data improvements. Follow the [Code of Conduct](CODE_OF_CONDUCT.md). [Report a bug](https://github.com/matej-fedak/opensk-api/issues/new?template=bug_report.md) or [propose a dataset](https://github.com/matej-fedak/opensk-api/issues/new?template=dataset-request.md) using synthetic examples. Report sensitive issues privately using [the security policy](SECURITY.md).
 
 ## License
 
