@@ -82,10 +82,10 @@ _PUBLIC_NAMES: dict[str, str] = {
 }
 
 _UPDATE_CADENCE: dict[str, str] = {
-    "regions": "upstream release cycle",
+    "regions": "upstream release cycle; manual verification",
     "districts": "manual",
     "municipalities": "manual",
-    "psc": "unknown",
+    "psc": "quarterly catalogue cadence; manually verified offline snapshot",
     "banks": "manual",
     "holidays": "annual",
     "companies": "manual",
@@ -100,20 +100,20 @@ _UPDATE_CADENCE: dict[str, str] = {
     "courtDecisions": "unknown",
     "elections": "manual official download only; historical correction review; no automated source downloads",
     "exchangeRates": "upstream every TARGET working day; manual offline snapshot refresh",
-    "schoolFacilityCounts": "semiannual",
+    "schoolFacilityCounts": "upstream semiannual; manual snapshot refresh",
     "euFunds": "manual offline complete-list snapshot; not live",
 }
 
 _LIMITATIONS: dict[str, list[str]] = {
-    "regions": [],
+    "regions": ["Eight Slovak NUTS3 codes only; OpenSK supplies the display names. Eurostat is not responsible for the adaptation."],
     "districts": ["Manual snapshot, not live. OpenSK normalized CSV to JSON, shortened district titles, converted compatibility IDs and derived region links; inactive and foreign pseudo rows are not served.",
                   "OpenSK is not operated or endorsed by ŠÚ SR. MIT covers the code, not the source data."],
     "municipalities": ["Manual snapshot, not live. OpenSK normalized CSV to JSON, derived parent links and disambiguated duplicate names; inactive and foreign pseudo rows are not served.",
                        "Bratislava and Košice use borough records. OpenSK is not operated or endorsed by ŠÚ SR. MIT covers code, not source data."],
     "psc": [
-        "Not national coverage.",
-        "PortalVS identified Slovenská pošta as source owner on 2026-11-02, but neither that redirect nor the existing PortalVS copy grants reuse/redistribution rights.",
-        "NO_GO_SUCCESSOR_PSC: reuse, street/admin mapping, temporal semantics and any successor migration remain unresolved.",
+        "Territorial postal-code occurrences at registered addresses, not a delivery directory, live feed or address validation service.",
+        "Eight regional exports, filename month tags April/August 2026; no certified assignment date. Absence is not postal invalidity.",
+        "Aggregated by OpenSK; no address fields, delivery posts or assignment validity dates. ŠÚ SR administrative geography is CC BY 4.0, separately from the CC0 source.",
     ],
     "banks": [
         "Manually materialized NBS converter, not live; bank/IBAN response metadata exposes actual source version, effective/download dates and attribution.",
@@ -127,7 +127,7 @@ _LIMITATIONS: dict[str, list[str]] = {
         "Not a TARGET/NBS/bank settlement, employer, shop-opening or authority-hours calendar.",
     ],
     "companies": [
-        "Seed-backed sample only, not full RPO coverage.",
+        "Four seed records only, not full RPO coverage or registry-authoritative legal status. Addresses are organizational contact addresses, not certified registered seats.",
         "Personal, stakeholder, and statutory-body fields are excluded.",
     ],
     "vatRegistrations": ["Blocked by a privacy gate; no runtime dataset is served."],
@@ -137,7 +137,7 @@ _LIMITATIONS: dict[str, list[str]] = {
     "procurementNotices": [
         "Includes only Slovak-buyer notices in the current 100-record TED snapshot.",
         "Not the national UVO procurement register.",
-        "0.23.13 expansion rejected: the privately acquired 68,926-notice corpus lacks a deterministic buyer privacy discriminator and is not served.",
+        "OpenSK normalization is not the authentic notice. Expansion was rejected: the privately acquired 68,926-notice corpus lacks a deterministic buyer privacy discriminator and is not served.",
     ],
     "schoolsDirectory": ["No approved institution-level source; only aggregate counts are served elsewhere."],
     "phoneAreas": [
@@ -164,7 +164,7 @@ _LIMITATIONS: dict[str, list[str]] = {
         "Currency availability changes historically (legacy euro-area and suspended series are included).",
         "The snapshot is refreshed manually offline and can lag the latest ECB publication.",
     ],
-    "schoolFacilityCounts": ["Aggregate counts only; not an institution-level school directory."],
+    "schoolFacilityCounts": ["Aggregate counts valid as of 2025-09-15 only; not an institution-level school directory. Publisher states Creative Commons BY without a version."],
     "euFunds": [
         "ITMS21+ 2021-2027 project references only; not all EU funds in Slovakia; no ITMS2014+ history.",
         "Only positively reviewed legal-entity beneficiary projects; natural-person, ambiguous, unspecified, missing and unreviewed projects are excluded entirely.",
@@ -176,6 +176,7 @@ _LIMITATIONS: dict[str, list[str]] = {
 }
 
 _LICENCE_NAMES: dict[str, str] = {
+    "psc": "CC0-1.0 (Register adries); administrative geography CC BY 4.0",
     "districts": "CC-BY-4.0",
     "municipalities": "CC-BY-4.0",
     "banks": "NBS Terms of Use (attribution; transformation clarified by NBS)",
@@ -183,10 +184,11 @@ _LICENCE_NAMES: dict[str, str] = {
     "phoneAreas": "Direct institutional reuse clarification (regulator reply, 2026-11-02); no formal licence named",
     "exchangeRates": "ECB free-use permission (attribution required)",
     "regions": "Eurostat reuse policy",
-    "procurementNotices": "TED / Publications Office reuse terms",
+    "procurementNotices": "TED notice reuse (Commission Decision 2011/833/EU)",
     "schoolFacilityCounts": "Creative Commons BY (version not specified)",
     "vatRegistrations": "CC0 per export page; CC 4.0 international per catalogue (discrepancy on file)",
-    "holidays": "Act 241/1993 statutory rules; NBS corroboration is not a generated-dataset licence",
+    "holidays": "Independent factual projection of statutory rules (Act 185/2015 § 5)",
+    "vehicleRegistrationCodes": "Statutory legal-text exclusion (Act 185/2015 § 5(b))",
     "euFunds": "CC BY per Slovak national catalogue (version not separately identified)",
 }
 

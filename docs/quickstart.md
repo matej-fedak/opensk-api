@@ -1,14 +1,10 @@
 # OpenSK in five minutes
 
-NR SR 2023 aggregate results are available in 0.23.14. See
-[election scope and manual-only refresh](elections.md). The hosted deployment
-must include this version before the new election calls work.
-
 **Base URL:** `https://opensk-api.onrender.com` · API prefix: `/v1`
 
 [Try requests in Swagger](https://opensk-api.onrender.com/docs) · [OpenAPI JSON](https://opensk-api.onrender.com/openapi.json)
 
-No key or account required. All examples below are checked against the local application and current checked-in data. The hosted deployment may lag an unmerged PR; free-tier cold starts may take a little time.
+No key or account required. These examples target the checked-in candidate. The host still reported **0.23.17** at the [0.23.20 audit](research/stable-release-readiness-02320.md); verify `GET /` before relying on the revised PSC examples (requires **0.23.19+**). For a local pilot, use [`http://127.0.0.1:8000`](../README.md#local-development) in place of the host in all examples and open `/docs` there. Free-tier cold starts can delay the first request.
 
 ## 1. Check the service and discover coverage
 
@@ -51,7 +47,7 @@ curl "https://opensk-api.onrender.com/v1/psc?psc=01001&limit=1"
 
 Keep codes as strings to preserve leading zeros. Lookup `data` contains primary fields, `matchCount` and flat `matches`; `01001` has two matches in this snapshot. The filtered collection has `items`, page `count`, matching `total`, `limit` and `offset`. **Do not assume all endpoints use that wrapper:** older lists return arrays directly.
 
-PSC is a **partial historical local lookup**, not an address validator or a guarantee for every address in a municipality. 404 means absent locally, not legally invalid. Since 0.23.12 grouped lookup matches are flat, consistent with list/search; data/source/coverage have not migrated. [Source limitations](https://opensk-api.onrender.com/v1/sources/psc).
+From 0.23.19, a match represents at least one territorial registered-address occurrence in the reviewed regional source files, not a confirmed delivery assignment or valid street address. Iterate `matches` and join each `municipalityCode` to `/v1/municipalities/{code}`; `municipality` is its display name. Use `GET /v1/psc?municipalityCode=528595` for the inverse lookup, or `municipalityName` for administrative text. `city`, `deliveryPost`, `validFrom` and `validTo` are gone; the `deliveryPost` filter returns 400. These filters replace administrative searches only; delivery-office routing needs a separate authorized postal source. A 404 means unobserved in the snapshot, not invalid. [Migration guidance](research/register-adries-psc-production-migration.md#api-changes-and-migration-guidance).
 
 ## 3. Resolve a municipality or bank; validate a synthetic IBAN
 
@@ -78,7 +74,7 @@ Successful JSON has `data`, `metadata`, and `error: null`. `data` is an object, 
 
 - `metadata.source`: source/local dataset label; consult `/v1/sources` for provenance and reuse conditions.
 - `metadata.lastUpdated`: snapshot freshness (`YYYY-MM-DD`), not request time or a promise of upstream currentness; null where no dataset applies (root/errors). Health reports today's UTC date.
-- `metadata.version`: always **`"v1"`**. This is distinct from project SemVer **0.23.15** in `/` and OpenAPI; it does not change the `/v1` namespace.
+- `metadata.version`: always **`"v1"`**. This is distinct from project SemVer in `/` and OpenAPI; it does not change the `/v1` namespace.
 
 ## Handle errors and cache politely
 
@@ -102,4 +98,4 @@ The deployed limit is **100 requests / 60 seconds / client IP**. Read `X-RateLim
 
 ## Before relying on it
 
-OpenSK is pre-1.0. Companies are a small seed set; procurement is `TED_PARTIAL`, not national ÚVO coverage; schools are aggregate-only; vehicle codes are historical/reference abbreviations. Source reuse/compliance remains unresolved for some datasets, including PortalVS, so availability is **not permission or complete official coverage**. No SDK is promised; use the reviewed OpenAPI as integration input and [share concrete pilot feedback](developer-adoption.md).
+OpenSK is pre-1.0. Companies are a small seed set; procurement is `TED_PARTIAL`, not national ÚVO coverage; schools are aggregate-only; vehicle codes are historical/reference abbreviations. Check source-specific compliance and attribution: availability is **not permission or complete official coverage**. No SDK is promised; use the reviewed OpenAPI as integration input and [share concrete pilot feedback](developer-adoption.md).

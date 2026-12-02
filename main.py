@@ -49,7 +49,7 @@ app = FastAPI(
         {"name": "regions", "description": "Static Slovak regions dataset."},
         {"name": "districts", "description": "Slovak districts materialized from ŠÚ SR LSUJ1 / 0024."},
         {"name": "municipalities", "description": "Slovak municipalities materialized from ŠÚ SR LSUJ2 / 0025."},
-        {"name": "psc", "description": "Partial historical local PSC lookup; not an address validator or municipality-wide validity guarantee."},
+        {"name": "psc", "description": "Partial Register adries postal-code occurrences by administrative municipality; not a delivery directory or address validator."},
         {"name": "companies", "description": "Local company lookup endpoints backed by the checked-in dataset."},
         {"name": "phone-areas", "description": "Static Slovak primary telephone area lookups."},
         {"name": "vehicle-registration-codes", "description": "Static legacy Slovak vehicle registration district abbreviations; not a current plate lookup."},

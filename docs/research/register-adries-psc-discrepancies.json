@@ -1,0 +1,644 @@
+{
+  "additional": {
+    "alsoNationwide": 168,
+    "byRegion": {
+      "SK010": 53,
+      "SK021": 10,
+      "SK022": 21,
+      "SK023": 11,
+      "SK031": 20,
+      "SK032": 22,
+      "SK041": 15,
+      "SK042": 25
+    },
+    "crossRegionProbes": [
+      {
+        "assessment": "Both RA; D158 postal locality comparator, no general administrative crosswalk",
+        "municipalityCode": "560103",
+        "psc": "03242"
+      },
+      {
+        "assessment": "Both RA; unresolved postal/geographic anomaly",
+        "municipalityCode": "544051",
+        "psc": "03401"
+      },
+      {
+        "assessment": "Both RA; unresolved postal/geographic anomaly",
+        "municipalityCode": "505315",
+        "psc": "05801"
+      },
+      {
+        "assessment": "Both RA; O2845 corroborates",
+        "municipalityCode": "500267",
+        "psc": "90501"
+      },
+      {
+        "assessment": "Both RA; D134 corroborates",
+        "municipalityCode": "517305",
+        "psc": "96801"
+      }
+    ],
+    "pairs": 177,
+    "privacy": "No per-pair building support published."
+  },
+  "canonicalDecision": {
+    "generationDate": null,
+    "nationalOnlyPairs": 39,
+    "productionCodes": 1414,
+    "productionPairs": 3258,
+    "publicationDate": null,
+    "regionalOnlyPairs": 10,
+    "scopeExclusion": {
+      "classification": "SPECIAL_PURPOSE_NON_ADDRESS",
+      "evidence": "P1489; no territorial O/D/U entry",
+      "municipalityCode": "599841",
+      "psc": "04454"
+    },
+    "sharedPairs": 3249,
+    "source": "eight reviewed regional files; no nationwide union"
+  },
+  "legacyComparison": {
+    "sha256GitLf": "db9cd5c2d833cec0d199f4a7199f9c13f77346572bbd1507503ce01774b0dc24",
+    "snapshotDay": "2026-06-02",
+    "source": "historical PortalVS classifier 42"
+  },
+  "legacyMissing": [
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0312",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Čierne",
+      "municipalityCode": "509159",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "02313"
+      ],
+      "psc": "02356",
+      "regionCode": "SK031",
+      "regional": false,
+      "workbookEvidence": "O351,O1423"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0426",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Geča",
+      "municipalityCode": "521370",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "04410"
+      ],
+      "psc": "04414",
+      "regionCode": "SK042",
+      "regional": false,
+      "workbookEvidence": "O566,O301,O597"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK04210",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Spišské Tomášovce",
+      "municipalityCode": "543586",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "05201"
+      ],
+      "psc": "05313",
+      "regionCode": "SK042",
+      "regional": false,
+      "workbookEvidence": "O2276,O16,O1285"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ADMINISTRATIVE_SEMANTIC_DIFFERENCE",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK04211",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Boťany",
+      "municipalityCode": "528188",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "07643"
+      ],
+      "psc": "07642",
+      "regionCode": "SK042",
+      "regional": false,
+      "workbookEvidence": "O166,O167"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0417",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Petrovany",
+      "municipalityCode": "525014",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "08253"
+      ],
+      "psc": "08001",
+      "regionCode": "SK041",
+      "regional": false,
+      "workbookEvidence": "O1843;U"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0417",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Lipníky",
+      "municipalityCode": "559971",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "08212"
+      ],
+      "psc": "08215",
+      "regionCode": "SK041",
+      "regional": false,
+      "workbookEvidence": "O1308,O817"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "UNRESOLVED_BOROUGH",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0103",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Bratislava - mestská časť Rača",
+      "municipalityCode": "529354",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "83005",
+        "83102",
+        "83104",
+        "83106",
+        "83151",
+        "83152",
+        "83153",
+        "83154"
+      ],
+      "psc": "83000",
+      "regionCode": "SK010",
+      "regional": false,
+      "workbookEvidence": "P630;U"
+    },
+    {
+      "alsoCodeAbsent": true,
+      "classification": "UNRESOLVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0103",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Bratislava - mestská časť Nové Mesto",
+      "municipalityCode": "529346",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "83000",
+        "83007",
+        "83101",
+        "83102",
+        "83103",
+        "83104",
+        "83106",
+        "83152",
+        "84103"
+      ],
+      "psc": "83006",
+      "regionCode": "SK010",
+      "regional": false,
+      "workbookEvidence": "P683 territorial; no O/D/U hit"
+    },
+    {
+      "alsoCodeAbsent": true,
+      "classification": "UNRESOLVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0103",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Bratislava - mestská časť Rača",
+      "municipalityCode": "529354",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "83005",
+        "83102",
+        "83104",
+        "83106",
+        "83151",
+        "83152",
+        "83153",
+        "83154"
+      ],
+      "psc": "83155",
+      "regionCode": "SK010",
+      "regional": false,
+      "workbookEvidence": "no O/D/U/P hit"
+    },
+    {
+      "alsoCodeAbsent": true,
+      "classification": "TERRITORIAL_LISTING_NOT_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0104",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Bratislava - mestská časť Devínska Nová Ves",
+      "municipalityCode": "529371",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "82106",
+        "84107",
+        "84108",
+        "84110"
+      ],
+      "psc": "84009",
+      "regionCode": "SK010",
+      "regional": false,
+      "workbookEvidence": "U1182,U1841,P797; territorial"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ADMINISTRATIVE_SEMANTIC_DIFFERENCE",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0216",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Gbely",
+      "municipalityCode": "504351",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "90845"
+      ],
+      "psc": "90848",
+      "regionCode": "SK021",
+      "regional": false,
+      "workbookEvidence": "O564,O565"
+    },
+    {
+      "alsoCodeAbsent": true,
+      "classification": "UNRESOLVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0217",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Jaslovské Bohunice",
+      "municipalityCode": "507156",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "91930"
+      ],
+      "psc": "91931",
+      "regionCode": "SK021",
+      "regional": false,
+      "workbookEvidence": "O917 lists alternative; no exact hit"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0108",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Hrubá Borša",
+      "municipalityCode": "503797",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "90050"
+      ],
+      "psc": "92523",
+      "regionCode": "SK010",
+      "regional": false,
+      "workbookEvidence": "O782,O928"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0211",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Kútniky",
+      "municipalityCode": "501719",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "92901"
+      ],
+      "psc": "93035",
+      "regionCode": "SK021",
+      "regional": false,
+      "workbookEvidence": "O1218,O1524"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ADMINISTRATIVE_SEMANTIC_DIFFERENCE",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0211",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Horná Potôň",
+      "municipalityCode": "501590",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "93036"
+      ],
+      "psc": "93052",
+      "regionCode": "SK021",
+      "regional": false,
+      "workbookEvidence": "O684,O1770;U"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0232",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Hronské Kľačany",
+      "municipalityCode": "502332",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "93529"
+      ],
+      "psc": "93401",
+      "regionCode": "SK023",
+      "regional": false,
+      "workbookEvidence": "O779,O1190,D96;U"
+    },
+    {
+      "alsoCodeAbsent": true,
+      "classification": "SPECIAL_PURPOSE_NON_ADDRESS",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0232",
+      "effect": "Outside territorial occurrence scope",
+      "legacyMatch": true,
+      "municipality": "Kalná nad Hronom",
+      "municipalityCode": "502413",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "93532"
+      ],
+      "psc": "93539",
+      "regionCode": "SK023",
+      "regional": false,
+      "workbookEvidence": "P1797 special; no O/D/U hit; O953 alternative"
+    },
+    {
+      "alsoCodeAbsent": false,
+      "classification": "ALTERNATIVE_OBSERVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0321",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Staré Hory",
+      "municipalityCode": "509019",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "97602"
+      ],
+      "psc": "97401",
+      "regionCode": "SK032",
+      "regional": false,
+      "workbookEvidence": "O2299;O/U at old code"
+    },
+    {
+      "alsoCodeAbsent": true,
+      "classification": "UNRESOLVED",
+      "confidence": "high for cited observations; no exact historical cause asserted",
+      "districtCode": "SK0323",
+      "effect": "Missing observed pair, not a postal validity determination",
+      "legacyMatch": true,
+      "municipality": "Horná Lehota (okres Brezno)",
+      "municipalityCode": "508624",
+      "nationwide": false,
+      "otherObservedCodesInMunicipality": [
+        "97681"
+      ],
+      "psc": "97651",
+      "regionCode": "SK032",
+      "regional": false,
+      "workbookEvidence": "O680 alternative; no exact old code hit"
+    }
+  ],
+  "nationalOnly": [
+    {
+      "municipalityCode": "510998",
+      "psc": "02201"
+    },
+    {
+      "municipalityCode": "529346",
+      "psc": "81102"
+    },
+    {
+      "municipalityCode": "529346",
+      "psc": "81104"
+    },
+    {
+      "municipalityCode": "529320",
+      "psc": "81106"
+    },
+    {
+      "municipalityCode": "529460",
+      "psc": "81107"
+    },
+    {
+      "municipalityCode": "529320",
+      "psc": "81108"
+    },
+    {
+      "municipalityCode": "529346",
+      "psc": "82101"
+    },
+    {
+      "municipalityCode": "529389",
+      "psc": "82101"
+    },
+    {
+      "municipalityCode": "529389",
+      "psc": "82104"
+    },
+    {
+      "municipalityCode": "529443",
+      "psc": "82105"
+    },
+    {
+      "municipalityCode": "529354",
+      "psc": "82107"
+    },
+    {
+      "municipalityCode": "529338",
+      "psc": "82108"
+    },
+    {
+      "municipalityCode": "529460",
+      "psc": "82108"
+    },
+    {
+      "municipalityCode": "529354",
+      "psc": "83004"
+    },
+    {
+      "municipalityCode": "528595",
+      "psc": "83101"
+    },
+    {
+      "municipalityCode": "529354",
+      "psc": "83101"
+    },
+    {
+      "municipalityCode": "529362",
+      "psc": "83101"
+    },
+    {
+      "municipalityCode": "529494",
+      "psc": "83102"
+    },
+    {
+      "municipalityCode": "529362",
+      "psc": "83103"
+    },
+    {
+      "municipalityCode": "529346",
+      "psc": "83107"
+    },
+    {
+      "municipalityCode": "529362",
+      "psc": "83154"
+    },
+    {
+      "municipalityCode": "529371",
+      "psc": "84101"
+    },
+    {
+      "municipalityCode": "529397",
+      "psc": "84101"
+    },
+    {
+      "municipalityCode": "529401",
+      "psc": "84101"
+    },
+    {
+      "municipalityCode": "529371",
+      "psc": "84102"
+    },
+    {
+      "municipalityCode": "529354",
+      "psc": "84103"
+    },
+    {
+      "municipalityCode": "529371",
+      "psc": "84104"
+    },
+    {
+      "municipalityCode": "529389",
+      "psc": "84104"
+    },
+    {
+      "municipalityCode": "529419",
+      "psc": "84105"
+    },
+    {
+      "municipalityCode": "529371",
+      "psc": "84106"
+    },
+    {
+      "municipalityCode": "529419",
+      "psc": "84106"
+    },
+    {
+      "municipalityCode": "529460",
+      "psc": "84107"
+    },
+    {
+      "municipalityCode": "529389",
+      "psc": "84110"
+    },
+    {
+      "municipalityCode": "529435",
+      "psc": "85009"
+    },
+    {
+      "municipalityCode": "529338",
+      "psc": "85107"
+    },
+    {
+      "municipalityCode": "529320",
+      "psc": "91338"
+    },
+    {
+      "municipalityCode": "501654",
+      "psc": "93005"
+    },
+    {
+      "municipalityCode": "508497",
+      "psc": "97644"
+    },
+    {
+      "municipalityCode": "518662",
+      "psc": "98401"
+    }
+  ],
+  "postalComparison": {
+    "bytes": 732190,
+    "effectiveDate": null,
+    "filename": "PSC_2026_11_26.zip",
+    "httpStatus": 200,
+    "responseAt": "2026-12-01T21:53:31Z",
+    "role": "comparison only, no production values",
+    "sha256": "cd358a9a4ec71ab0425644da49ab13ffcf3c9f8518dd7c6c1f22554740568cd6",
+    "url": "https://www.posta.sk/files/6811e10125b182cd7cd9e3a9/postove-smerovacie-cisla-na-stiahnutie.zip"
+  },
+  "regionalOnly": [
+    {
+      "municipalityCode": "512036",
+      "psc": "02352"
+    },
+    {
+      "municipalityCode": "599841",
+      "psc": "04001"
+    },
+    {
+      "municipalityCode": "599841",
+      "psc": "04454"
+    },
+    {
+      "municipalityCode": "523682",
+      "psc": "06001"
+    },
+    {
+      "municipalityCode": "503894",
+      "psc": "82101"
+    },
+    {
+      "municipalityCode": "529354",
+      "psc": "83102"
+    },
+    {
+      "municipalityCode": "529362",
+      "psc": "83104"
+    },
+    {
+      "municipalityCode": "501891",
+      "psc": "93031"
+    },
+    {
+      "municipalityCode": "580597",
+      "psc": "93031"
+    },
+    {
+      "municipalityCode": "501344",
+      "psc": "94614"
+    }
+  ]
+}

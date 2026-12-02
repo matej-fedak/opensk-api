@@ -25,13 +25,13 @@ MANIFEST = json.loads((RESEARCH / "susr-geography-acquisition.json").read_text(e
 
 def test_non_geography_datasets_are_frozen():
     expected = MANIFEST["baseline"]["productionSha256GitLf"]
-    changed = {"sources.json", "districts.json", "municipalities.json"}
+    changed = {"sources.json", "districts.json", "municipalities.json", "psc.json"}
     actual = {path.name: hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
               for path in (ROOT / "data").glob("*.json") if path.name not in changed}
-    assert len(actual) == 12
+    assert len(actual) == 11
     assert actual == {name: digest for name, digest in expected.items() if name not in changed}
     assert DISTRICTS_LAST_UPDATED == MUNICIPALITIES_LAST_UPDATED == "2026-11-27"
-    assert PSC_LAST_UPDATED == "2026-06-02"
+    assert PSC_LAST_UPDATED == "2026-12-01"
 
 
 def test_exact_operation_inventory_namespace_and_envelope_unchanged():

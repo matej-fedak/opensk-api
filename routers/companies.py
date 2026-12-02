@@ -58,7 +58,7 @@ def _company_response(ico: str, response: Response) -> dict[str, object]:
 @router.get(
     "/companies/{ico}",
     summary="Company lookup by IČO",
-    description="Looks up one company in a small local seed set, not a complete or live Slovak business register. Nullable fields mean unknown in this snapshot. 404 means absent locally, not a legally invalid IČO; redistribution status remains pending (see /v1/sources/companies).",
+    description="Looks up one organization in a four-record local seed set, not a complete or live Slovak business register. An organizational contact address is not a certified registered seat; legacy legal-status fields are not registry-authoritative. Nullable fields mean unknown in this snapshot. 404 means absent locally, not a legally invalid IČO. See /v1/sources/companies for provenance and reuse scope.",
     **contract("get_company", SuccessResponse[Company], 400, 404, 429, 503),
 )
 def get_company(ico: str, response: Response) -> dict[str, object]:

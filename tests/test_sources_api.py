@@ -8,7 +8,7 @@ deterministic status/coverage/licence mapping for all registered domains.
 from fastapi.testclient import TestClient
 
 from main import app
-from schemas.common import SOURCES_LAST_UPDATED
+from schemas.common import PSC_LAST_UPDATED, SOURCES_LAST_UPDATED
 
 
 client = TestClient(app)
@@ -83,21 +83,21 @@ EXPECTED_COVERAGE = {
 }
 
 EXPECTED_LICENCE_STATUS = {
-    "regions": "identified",
+    "regions": "verified",
     "districts": "verified",
     "municipalities": "verified",
-    "psc": "pending",
+    "psc": "verified",
     "banks": "verified",
-    "holidays": "identified",
+    "holidays": "verified",
     "companies": "identified",
     "vatRegistrations": "identified",
     "tradeRegistrations": "blocked",
     "streets": "blocked",
     "healthcareFacilities": "blocked",
-    "procurementNotices": "identified",
+    "procurementNotices": "verified",
     "schoolsDirectory": "blocked",
     "phoneAreas": "verified",
-    "vehicleRegistrationCodes": "pending",
+    "vehicleRegistrationCodes": "verified",
     "courtDecisions": "blocked",
     "elections": "verified",
     "exchangeRates": "verified",
@@ -180,10 +180,27 @@ def test_licence_status_mapping_is_deterministic_for_all_domains() -> None:
         assert entries[source_id]["licence"]["status"] == expected, source_id
 
 
-def test_unresolved_licences_stay_unresolved_in_public_projection() -> None:
+def test_reviewed_source_bases_are_not_interchangeable() -> None:
     entries = {entry["id"]: entry for entry in _list_entries()}
-    assert entries["psc"]["licence"]["status"] == "pending"
-    assert entries["psc"]["licence"]["termsUrl"] is None
+    assert entries["psc"]["licence"]["status"] == "verified"
+    assert entries["psc"]["licence"]["termsUrl"] == "https://creativecommons.org/publicdomain/zero/1.0/"
+    assert "CC BY 4.0" in entries["psc"]["attribution"]
+    assert "Eurostat is not responsible" in entries["regions"]["attribution"]
+    assert entries["holidays"]["licence"]["termsUrl"] == entries["vehicleRegistrationCodes"]["licence"]["termsUrl"]
+    assert entries["schoolFacilityCounts"]["licence"]["name"] == "Creative Commons BY (version not specified)"
+    assert "version not separately identified" in entries["euFunds"]["licence"]["name"]
+    assert "rpo" not in entries["companies"]["source"]["url"].lower()
+    for source_id in ("districts", "municipalities", "psc"):
+        assert "portalvs" not in str(entries[source_id]).lower()
+
+
+def test_source_catalogue_freshness_is_not_psc_acquisition() -> None:
+    response = client.get("/v1/sources/psc")
+    assert response.json()["data"]["lastUpdated"] == PSC_LAST_UPDATED
+    assert response.json()["metadata"]["lastUpdated"] == SOURCES_LAST_UPDATED
+    assert response.headers["last-modified"] == client.get("/v1/sources").headers["last-modified"]
+    assert client.get("/v1/sources/psc", headers={"If-Modified-Since": "Tue, 01 Dec 2026 00:00:00 GMT"}).status_code == 200
+    assert client.get("/v1/sources/psc", headers={"If-None-Match": response.headers["etag"]}).status_code == 304
 
 
 def test_source_detail_returns_single_entry() -> None:
@@ -240,7 +257,7 @@ def test_coverage_filter() -> None:
 
 
 def test_query_filter_matches_name_source_or_id() -> None:
-    results = _list_entries(params="?q=ted")
+    results = _list_entries(params="?q=ted%20search%20api")
     assert {entry["id"] for entry in results} == {"procurementNotices"}
 
 

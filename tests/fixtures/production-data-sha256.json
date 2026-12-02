@@ -9,9 +9,9 @@
   "municipalities.json": "1874c31c197dd5ce6f49b7f32921ebc429350b970eb96e6826d70141655628a1",
   "phone_areas.json": "e9d90c9616e3480b2a6e7a248f690e1e7266d7d583252c302e94c30db26949a0",
   "procurement_notices.json": "4f99c05ec37e738d7586b08c8072d4c17ea92dad033fbe4eb05e13e6a927c35f",
-  "psc.json": "db9cd5c2d833cec0d199f4a7199f9c13f77346572bbd1507503ce01774b0dc24",
+  "psc.json": "41e265efcafbb2b248484a82edbd3b04d3d2d74ac96ff465a9b3297a263264ab",
   "regions.json": "7e7601e996909b63349e6d7862e16952fd87b642eebbb347c9df5acc1a8c6546",
   "school_facility_counts.json": "00bbfa708f769d41046b8fc51da0e82bd61a4b5c494df4c90f24b518244ba723",
-  "sources.json": "91577b1dc244eb993d4413dcc1471b51a0939b3eae5b9266461954e0c96abc35",
+  "sources.json": "ffea203c2a58ec3dc43caacf10a4ab5bacd72b99e6d01295f23f68bfee0e0c5a",
   "vehicle_registration_codes.json": "653b5d3a43c4b391f0ed7acc6ca7d57e52c4bc522e02d73674f583906d93274e"
 }

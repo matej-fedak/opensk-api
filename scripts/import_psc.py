@@ -514,6 +514,8 @@ def run_import(
         wrote_files: list[Path] = []
         if write:
             destination = output_path if output_path.suffix.lower() == ".json" else output_path / "psc.json"
+            if destination.resolve() == (ROOT / "data" / "psc.json").resolve():
+                raise ValueError("Historical PSC importer cannot write the production occurrence snapshot")
             backup_existing_file(destination)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(stage_path, destination)

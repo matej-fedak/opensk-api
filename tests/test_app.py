@@ -694,16 +694,16 @@ def test_psc_81101_returns_enveloped_response() -> None:
     assert body["data"]["psc"] == "81101"
     assert body["data"]["matchCount"] == len(body["data"]["matches"])
     assert body["data"]["matches"]
-    assert body["data"]["city"] == "Bratislava 1"
+    assert "city" not in body["data"]
     assert body["data"]["municipalityCode"] == "528595"
     assert body["data"]["districtCode"] == "SK0101"
     assert body["data"]["regionCode"] == "SK010"
     assert body["data"]["municipality"] == "Bratislava - mestská časť Staré Mesto"
-    assert body["data"]["district"] is None
+    assert body["data"]["district"] == "Bratislava I"
     assert body["data"]["region"] == "Bratislavský kraj"
     assert body["data"]["country"] == "Slovakia"
-    assert body["metadata"]["source"] == "OpenSK API static PSC dataset"
-    assert body["metadata"]["lastUpdated"] == "2026-06-02"
+    assert "Register adries" in body["metadata"]["source"]
+    assert body["metadata"]["lastUpdated"] == "2026-12-01"
     assert body["metadata"]["version"] == "v1"
     assert body["error"] is None
 
@@ -796,7 +796,7 @@ def test_psc_stats_reports_nonzero_counts() -> None:
     body = response.json()
     assert body["data"]["recordCount"] > 0
     assert body["data"]["uniquePscCount"] > 0
-    assert body["metadata"]["source"] == "OpenSK API static PSC dataset"
+    assert "Register adries" in body["metadata"]["source"]
     assert body["error"] is None
 
 
@@ -810,7 +810,7 @@ def test_psc_list_returns_paged_enveloped_response() -> None:
     assert body["data"]["limit"] == 100
     assert body["data"]["offset"] == 0
     assert body["data"]["items"][0]["psc"] == "01001"
-    assert body["metadata"]["source"] == "OpenSK API static PSC dataset"
+    assert "Register adries" in body["metadata"]["source"]
     assert body["error"] is None
 
 
@@ -837,27 +837,27 @@ def test_psc_list_filters_and_empty_results() -> None:
     district_response = client.get("/v1/psc?districtCode=SK0101")
     municipality_response = client.get("/v1/psc?municipalityCode=528595")
     delivery_response = client.get("/v1/psc?deliveryPost=Bratislava%201")
-    empty_response = client.get("/v1/psc?deliveryPost=NoSuchDeliveryPost")
+    empty_response = client.get("/v1/psc?hasGeography=false")
 
     assert region_response.status_code == 200
     assert district_response.status_code == 200
     assert municipality_response.status_code == 200
-    assert delivery_response.status_code == 200
+    assert delivery_response.status_code == 400
     assert empty_response.status_code == 200
 
 
     region_body = region_response.json()
     district_body = district_response.json()
     municipality_body = municipality_response.json()
-    delivery_body = delivery_response.json()
     empty_body = empty_response.json()
 
     assert all(item["regionCode"] == "SK010" for item in region_body["data"]["items"])
     assert district_body["data"]["items"]
     assert all(item["districtCode"] == "SK0101" for item in district_body["data"]["items"])
-    assert municipality_body["data"]["count"] == 9
+    assert municipality_body["data"]["count"] == 12
     assert all(item["municipalityCode"] == "528595" for item in municipality_body["data"]["items"])
-    assert all("Bratislava 1" in item["deliveryPost"] for item in delivery_body["data"]["items"])
+    assert delivery_response.json()["error"]["code"] == "INVALID_FORMAT"
+    assert client.get("/v1/psc?municipalityName=Stare%20Mesto&regionCode=SK010").json()["data"]["total"] == 12
     assert empty_body["data"]["items"] == []
     assert empty_body["data"]["total"] == 0
 
@@ -900,7 +900,7 @@ def test_psc_search_returns_results_and_validates_query() -> None:
     prefix_body = prefix_response.json()
 
     assert bratislava_body["data"]["items"]
-    assert any("Bratislava" in item["city"] or "Bratislava" in item["municipality"] for item in bratislava_body["data"]["items"])
+    assert all("Bratislava" in item["municipality"] for item in bratislava_body["data"]["items"])
     assert prefix_body["data"]["items"]
     assert all(item["psc"].startswith("811") for item in prefix_body["data"]["items"])
 
@@ -910,15 +910,16 @@ def test_psc_stats_returns_summary() -> None:
 
     assert response.status_code == 200
     body = response.json()
-    assert body["data"]["recordCount"] == 3101
-    assert body["data"]["uniquePscCount"] == 1420
-    assert body["data"]["multiMatchPscCount"] == 759
-    assert body["data"]["geographyCoverage"]["municipalityCode"] == {"count": 3101, "percentage": 100.0}
-    assert body["data"]["geographyCoverage"]["regionCode"] == {"count": 3101, "percentage": 100.0}
-    assert body["data"]["geographyCoverage"]["districtCode"] == {"count": 3101, "percentage": 100.0}
-    assert body["data"]["source"]["name"] == "PortalVS Číselníky classifier 42"
-    assert body["data"]["source"]["licenceStatus"] == "Source/licence verification pending."
-    assert body["metadata"]["source"] == "OpenSK API static PSC dataset"
+    assert body["data"]["recordCount"] == 3258
+    assert body["data"]["uniquePscCount"] == 1414
+    assert body["data"]["multiMatchPscCount"] == 827
+    assert body["data"]["coverage"] == "partial"
+    assert body["data"]["geographyCoverage"]["municipalityCode"] == {"count": 3258, "percentage": 100.0}
+    assert body["data"]["geographyCoverage"]["regionCode"] == {"count": 3258, "percentage": 100.0}
+    assert body["data"]["geographyCoverage"]["districtCode"] == {"count": 3258, "percentage": 100.0}
+    assert body["data"]["source"]["name"] == "Ministerstvo vnútra SR — Register adries"
+    assert "CC0-1.0" in body["data"]["source"]["licenceStatus"]
+    assert "Register adries" in body["metadata"]["source"]
     assert body["error"] is None
 
 
@@ -935,8 +936,8 @@ def test_psc_81101_with_geography_includes_nested_objects() -> None:
     assert body["data"]["geography"]["region"]["code"] == body["data"]["regionCode"]
     assert body["data"]["geography"]["municipality"]["code"] == body["data"]["municipalityCode"]
     assert body["data"]["geography"]["municipality"]["regionCode"] == body["data"]["regionCode"]
-    assert body["metadata"]["source"] == "OpenSK API static PSC dataset + static geography seed datasets"
-    assert body["metadata"]["lastUpdated"] == "2026-06-02"
+    assert "Register adries" in body["metadata"]["source"]
+    assert body["metadata"]["lastUpdated"] == "2026-12-01"
     assert body["metadata"]["version"] == "v1"
     assert body["error"] is None
 
@@ -976,8 +977,8 @@ def test_unknown_valid_psc_returns_404() -> None:
     body = response.json()
     assert body["data"] is None
     assert body["error"]["code"] == "NOT_FOUND"
-    assert body["error"]["message"] == "No PSC data available for 99999"
-    assert body["error"]["messageSk"] == "Pre PSČ 99999 nie sú dostupné údaje"
+    assert body["error"]["message"] == "PSC 99999 was not observed in the published snapshot"
+    assert body["error"]["messageSk"] == "PSČ 99999 sa v zverejnenom dátovom snímku nenachádza"
 
 
 def test_psc_seed_records_reference_existing_geography() -> None:

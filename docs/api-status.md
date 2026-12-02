@@ -52,19 +52,19 @@ The candidate `1.0.0` scope is defined in `docs/1-0-scope.md`. Some existing rou
 
 | Endpoint | Status | Notes |
 | --- | --- | --- |
-| `GET /v1/psc` | partial dataset | Local PSC dataset; PortalVS source terms are restrictive |
-| `GET /v1/psc/search` | partial dataset | Local PSC search; PortalVS source terms are restrictive |
-| `GET /v1/psc/stats` | partial dataset | Local PSC stats; PortalVS source terms are restrictive |
-| `GET /v1/psc/{psc}` | partial dataset | Local PSC lookup; PortalVS source terms are restrictive |
+| `GET /v1/psc` | partial dataset | Observed Register adries code–municipality pairs |
+| `GET /v1/psc/search` | partial dataset | Postal-code prefix or administrative municipality name |
+| `GET /v1/psc/stats` | partial dataset | Local pair and code counts |
+| `GET /v1/psc/{psc}` | partial dataset | All observed municipalities at that code; no delivery priority |
 
 ## 1.0 Scope Status
 
 | Route/domain | Scope status | Requirement before 1.0 |
 | --- | --- | --- |
 | `/`, `/v1/health`, `/v1/iban/validate/{iban}` | stable candidate | Final deployment verification. |
-| Regions, banks, phone areas | stable candidate after evidence | Retain exact source/reuse evidence. Telecom requested-scope reuse is resolved; 3 unmatched phone-area geography links remain disclosed. |
+| Regions, banks, phone areas | stable candidate with conditions | Eurostat, NBS and telecom reuse evidence retained for the reviewed projections. Three unmatched phone-area geography links remain disclosed. |
 | Districts, municipalities | Stable candidate with conditions | Independently rebuilt ŠÚ SR snapshots under CC BY 4.0; retain attribution and change notices. |
-| PSC | `INCLUDE_AFTER_COMPLIANCE_FIX` | Resolve PortalVS snapshot reuse rights or exclude from the stable contract. |
+| PSC | Include as partial occurrences | [0.23.19 migration](research/register-adries-psc-production-migration.md); not a delivery directory. |
 | Holidays, companies/IČO, vehicle registration codes, school facility counts, procurement notices | limited stable candidate | Keep limitations explicit and retain source evidence. |
 | Source catalogue, business days, ECB reference rates | stable candidate with constraints | Curated provenance only; business days bounded to 2024–2030, not settlement dates; ECB local snapshots/informational rates with exact-date no-fallback semantics and source notices. |
 | ITMS21+ project references, NRSR2023 aggregates | limited stable candidate | Preserve title-free positive-legal-entity/whole-project exclusions, generic MIRRI CC BY, no currency invention; selected historical election/native-unit scope, CC BY 4.0 notices, manual official downloads and inference caveat. See [candidate scope](1-0-scope.md). |
@@ -72,8 +72,7 @@ The candidate `1.0.0` scope is defined in `docs/1-0-scope.md`. Some existing rou
 
 ## Notes
 
-- **0.23.17 geography:** the two manually acquired ŠÚ SR classifiers reproduce and now supply all 79 districts and 2,927 municipalities. Records and ordering are unchanged; provenance and freshness metadata are updated. PSC is frozen under `NO_GO_SUCCESSOR_PSC`. Exactly **42 GET operations**, operation IDs, `/v1` and metadata `v1` unchanged. [Rights evidence](research/susr-geography-production-rights.md).
-- 0.23.10 rematerialized **districts + municipalities only** from a fresh 2026-10-16 successor county/town acquisition. 79 / 2,927 records, all IDs/relationships preserved; only municipality names `504173` and `504742` received reviewed suffix corrections. PSC bytes/provenance/freshness/grouping remain unchanged and legacy-backed (`NO_GO_SUCCESSOR_PSC`). Geography `lastUpdated`/Last-Modified is acquisition date, with unchanged static Cache-Control and conditional ETags.
+- **Current candidate:** ŠÚ SR independently supplies 79 districts and 2,927 municipalities, and Register adries supplies PSC occurrences. `NO_GO_SUCCESSOR_PSC` concerns only the rejected historical PortalVS successor. [Rights evidence](research/susr-geography-production-rights.md) and [exit verification](research/stable-release-readiness-02320.md). The hosted 0.23.17 still served legacy PSC at audit time.
 - No endpoint fetches live upstream data at request time.
 - 0.23.7 promotes title-free ITMS21+ project references with exactly two routes: **39 GET operations** total, source `euFunds` production/partial/verified. Exact filters: programmeCode, callCode, beneficiaryIco, inImplementation, completed, nuts; default/max limit 50/200. Decimal-string `contractedTotal` does not claim currency or payments. Static caching and standard 400/404 envelopes; excluded and unknown codes are indistinguishable. No ITMS2014+ or rich domains.
 - 0.23.2 adds no public elections results route or production dataset. Only the curated research entry `/v1/sources/elections` is added to the catalogue; OpenAPI remains 35 GET operations. See `docs/research/elections-spike.md`.
@@ -87,14 +86,12 @@ The candidate `1.0.0` scope is defined in `docs/1-0-scope.md`. Some existing rou
 - ŽRSR/trade-register lookup is not exposed in 0.16.0 because only a human-facing search interface was verified.
 - Streets/address lookup is not exposed in 0.17.0 because no approved anonymous reproducible source and reuse path was verified.
 - Healthcare-facility lookup is not exposed in 0.18.0 because no approved machine-readable non-scraping source with reuse rights and deterministic privacy filtering was verified.
-- Public procurement lookup is exposed in 0.19.0 as a 100-record TED_PARTIAL snapshot only. It does not claim ÚVO national coverage and excludes personal/contact/address/winner fields.
+- Public procurement lookup is a 100-record TED_PARTIAL snapshot, not national ÚVO coverage. No separate buyer address, contact, winner or tenderer fields are extracted; titles and organization labels can contain institutional location text.
 - Institution-level school lookup is not exposed in 0.20.0 because the confirmed open-data CSV is aggregate-only and the RIS/CVTI institution-level candidates still lack verified reuse, documented acquisition, stable identifier, coverage, and privacy gates.
 - Court-decision lookup is not exposed in 0.22.0 because Ministry OpenAPI output lacks verified local-caching/transformation/redistribution terms and requires a strict metadata-only privacy projection before any production snapshot.
-- Municipalities now carry district mappings verified from successor town composite codes and county evidence (classifier 9 `code_su` was the historical import). PortalVS source terms remain restrictive and redistribution verification pending.
-- PSC `districtCode` is backfilled from `municipalityCode` using local municipality mappings; no districtCode values are inferred from names or PSC patterns.
-- Districts are now complete, but PortalVS source terms remain restrictive.
+- PSC administrative parents come from coded Register adries companion joins and reviewed ŠÚ SR links; no legacy backfill or name-pattern inference.
 - Banks refreshed in 0.23.8 to NBS **v226 / effective 2026-10-08**, downloaded 2026-10-15T16:23:00Z. Two names/one BIC changed, still 30 domestic rows. Bank/IBAN metadata directly exposes source/version/effective/download/URLs/hash/attribution/transformation; checksum validation remains OpenSK/ISO, not NBS. Participation derives from CSV `Systém SIPS`, not HTML `Akt. úč.` or general operating status. Still 39 GET operations, standard metadata/version and bank data shapes retained. Audit/rights: `research/nbs-bank-reuse-clarification.md`.
-- Holidays are a bounded **112-date 2024–2030 statutory-rule calendar**, not a seed or a bank settlement calendar; future legislation requires review. PSC remains a partial historical lookup, not national postal/address validity.
+- Holidays are a bounded **112-date 2024–2030 statutory-rule calendar**, not a seed or a bank settlement calendar; future legislation requires review. PSC is partial Register adries occurrence evidence, not national postal/address validity.
 - Phone areas are imported from the official telecom regulator Excel workbook. The 2026-11-02 institutional reply resolves the exact retained reuse request; production data/freshness are unchanged and three unmatched rows remain explicit.
 - Vehicle registration codes are historical district abbreviations only; the API does not expose `GET /v1/vehicles/{spz}` and does not decode full plates.
 - School facility counts are aggregate RIS rows only; the API does not expose `/v1/schools` and does not include per-school, staff, director, pupil, email, or phone data.

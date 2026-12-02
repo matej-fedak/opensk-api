@@ -14,7 +14,7 @@ The repository stores its reference data as JSON files under `data/`. These file
 - Generated/curated JSON under `data/` is the runtime input.
 - Production requests read those JSON files only; they do not call upstream sources.
 - Import scripts should preview into `data/generated/` before promotion to `data/*.json`.
-- Regions remain verified against the Eurostat LAU 2025 correspondence table. From 0.23.17, districts/municipalities use the reviewed LSUJ1/LSUJ2 CSV captures under CC BY 4.0. Geography IDs and names remain compatible; parent relations are derived from official codes. PortalVS legacy and successor geography describe historical provenance only. PSC remains the frozen legacy classifier 42 snapshot.
+- Regions remain verified against the Eurostat LAU 2025 correspondence table. From 0.23.17, districts/municipalities use the reviewed LSUJ1/LSUJ2 CSV captures under CC BY 4.0. From 0.23.19, PSC uses Register adries. PortalVS geography and PSC provenance are historical only.
 
 ## Source Registry And Public Projection
 
@@ -388,30 +388,17 @@ This file is intentionally absent in 0.20.0. Institution-level school-directory 
 
 ### `data/psc.json`
 
-`psc.json` is keyed by postal code:
+`psc.json` stores sorted pairs, with exact-source provenance in `metadata`:
 
 ```json
 {
-  "81101": {
-    "psc": "81101",
-    "city": "Bratislava",
-    "municipality": "Bratislava - mestská časť Staré Mesto",
-    "municipalityCode": "528595",
-    "district": "Bratislava I",
-    "districtCode": "SK0101",
-    "region": "Bratislavský kraj",
-    "regionCode": "SK010",
-    "country": "Slovakia"
-  }
+  "metadata": { "profile": "register-adries-psc-occurrences-v1", "coverage": "partial" },
+  "psc": [{ "psc": "81101", "municipalityCode": "528595", "districtCode": "SK0101", "regionCode": "SK010" }]
 }
 ```
 
-- `municipalityCode` and `districtCode` can be `null` when the local link is not available.
-- Municipality rows include `districtCode`; current 0.23.10 import derives it from successor town/county evidence. Historical classifier 9 imports used `code_su`.
-- Imported PSC source rows do not provide reliable district links; checked-in PSC `districtCode` values are backfilled from `municipalityCode` using local municipality mappings.
-- PSC `districtCode` coverage is 100% for current local PSC records, with no values inferred from names or PSC patterns.
-- PSC geography links are local data, not a live lookup.
-- The PSC source may contain multiple rows for the same postal code; importer previews should report that with `matchCount` and `matches` before selecting a canonical runtime record.
+- All four fields are non-null strings. The `(psc, municipalityCode)` pair is unique; leading zeroes are preserved.
+- Runtime labels resolve from local geography; no address fields, delivery post or assignment dates are stored. Lookup groups on `psc` and repeats the first match ordered by municipality code.
 
 ### PSC List/Search Responses
 
@@ -444,36 +431,24 @@ This file is intentionally absent in 0.20.0. Institution-level school-directory 
 ```json
 {
   "data": {
-    "recordCount": 3101,
-    "uniquePscCount": 1420,
-    "multiMatchPscCount": 759,
+    "recordCount": 3258,
+    "uniquePscCount": 1414,
+    "multiMatchPscCount": 827,
+    "coverage": "partial",
     "geographyCoverage": {
-      "municipalityCode": { "count": 3101, "percentage": 100.0 },
-      "regionCode": { "count": 3101, "percentage": 100.0 },
-      "districtCode": { "count": 3101, "percentage": 100.0 }
+      "municipalityCode": { "count": 3258, "percentage": 100.0 },
+      "regionCode": { "count": 3258, "percentage": 100.0 },
+      "districtCode": { "count": 3258, "percentage": 100.0 }
     },
     "source": {
-      "name": "PortalVS Číselníky classifier 42",
-      "licenceStatus": "Source/licence verification pending."
+      "name": "Ministerstvo vnútra SR — Register adries",
+      "licenceStatus": "Verified CC0-1.0 occurrence source; geography separately attributed."
     }
   }
 }
 ```
 
-Example preview shape for an ambiguous PSC code:
-
-```json
-{
-  "data": {
-    "psc": "81101",
-    "matchCount": 2,
-    "matches": [
-      { "psc": "81101", "city": "Bratislava" },
-      { "psc": "81101", "city": "Bratislava - mestská časť Staré Mesto" }
-    ]
-  }
-}
-```
+For a grouped example see `/v1/psc/01001` in OpenAPI. Multiple matches mean the code was observed in more than one municipality, not that any match is ambiguous.
 
 ### `data/holidays.json`
 

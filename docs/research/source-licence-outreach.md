@@ -17,10 +17,10 @@ This document retains outreach packages for human maintainer review and dispatch
 | NBS banks (§2) | `REPLY_RECEIVED_RESOLVED` |
 | Telecom regulator (§4) | `REPLY_RECEIVED_RESOLVED` (2026-11-02) |
 | ŠÚ SR elections (§7) | `REPLY_RECEIVED_RESOLVED` (2026-10-30) |
-| Slovenská pošta PSC | `SENT_AWAITING_REPLY` (2026-11-05) |
+| Slovenská pošta PSC | `SENT_AWAITING_REPLY` (2026-11-05; superseded by the 2026-12-01 update in §8) |
 | ŠÚ SR municipality/district classifiers | `REPLY_RECEIVED_TECHNICAL_SOURCE_CONFIRMED_RIGHTS_ESCALATION_REQUIRED` (2026-11-20); follow-up `SENT_AWAITING_REPLY` (2026-11-27) |
 
-The agent sent no correspondence. No Slovenská pošta reply or expert-unit geography rights determination has been supplied, and no permission is inferred from dispatch or silence. The PortalVS redirect is not redistribution permission. The telecom reply resolves only its requested scope, not a formal licence or mandatory formula. No Message-ID, mail headers, delivery confirmation, exact sent/received body or competent-unit forwarding is independently archived here. Drafts are historical prepared texts, not byte-for-byte sent copies. General ŠÚ SR terms support CC BY 4.0 in their scope, but exact `0024`/`0025` applicability remains pending: [reply](susr-geography-clarification.md), [rights](susr-geography-rights.md).
+At that checkpoint, no Slovenská pošta reply or expert-unit geography rights determination had been supplied. The later geography review above and postal reply summary in §8 supersede that chronology. No permission is inferred from dispatch, silence or the PortalVS redirect. The telecom reply resolves only its requested scope, not a formal licence or mandatory formula. No Message-ID, mail headers, delivery confirmation, exact sent/received body or competent-unit forwarding is independently archived here. Drafts are historical prepared texts, not byte-for-byte sent copies.
 
 Related documents:
 
@@ -32,7 +32,7 @@ Related documents:
 
 State: `REPLY_RECEIVED_REDIRECTED_TO_SOURCE_OWNER` — human maintainer states the message was sent manually on 2026-10-11 (To `helpdesk@portalvs.sk`, CC `portalvs@portalvs.sk`), followed up manually on 2026-10-28, and an institutional reply was received on **2026-11-02**. The reply directs the questions to the classifiers' listed “Zdroj”: municipalities → Štatistický úrad SR; PSC → Slovenská pošta. For districts, where PortalVS does not list a source, it identifies Štatistický úrad Slovenskej republiky as the main/legally authoritative classifier source and Register adries / Ministry of Interior as a common technical implementation route. This resolves **SOURCE_OWNERSHIP_DIRECTION**, not PortalVS redistribution rights; redirect/silence is not permission. The draft below is the prepared text, not a retained copy of the sent message. Reply evidence and the separated origin/intermediary/rights model: `source-ownership-resolution.md`.
 
-Original affected datasets: districts, municipalities and PSC. Only independently rebuilt districts and municipalities exited PortalVS in 0.23.17. PSC remains frozen under `NO_GO_SUCCESSOR_PSC`; identifying Slovenská pošta does not establish reuse or mapping semantics.
+Original affected datasets: districts, municipalities and PSC. Independently rebuilt districts and municipalities exited PortalVS in 0.23.17. `NO_GO_SUCCESSOR_PSC` still applies to the rejected PortalVS successor, not the [0.23.19 Register adries projection](register-adries-psc-production-migration.md). Identifying Slovenská pošta did not establish reuse or mapping semantics for the old data.
 
 ### Verified 2026-10-07 findings (direct verification)
 
@@ -366,10 +366,24 @@ S pozdravom
 [Meno]
 ```
 
-## 8. Slovenská pošta PSC — SENT_AWAITING_REPLY
+## 8. Slovenská pošta PSC — alternative recommended, no public postal-database grant
 
-State: **`SENT_AWAITING_REPLY` — 2026-11-05**. The maintainer confirms manual
-dispatch of the new PSC source-owner clarification; reply is pending. The agent
+**2026-12-01 — `REPLY_RECEIVED_ALTERNATIVE_SOURCE_RECOMMENDED`.** The maintainer
+provided excerpts of a substantive response. It accepts internal local storage
+and snapshots of Slovenská pošta files, but cautions about public distribution of
+all or a substantial part, standalone sale, or a competing public database.
+That is not approval for the OpenSK public API, repository snapshot or commercial
+downstream use of the postal operator's own database. The reply recommends MV SR
+Register adries for redistribution and commercial use and describes it as CC0
+1.0; this is a lead, not an MV SR grant or permission for PortalVS bytes. Exact
+CC0 declarations for the acquired files were independently checked in the national
+catalogue; see the [separate decision](register-adries-psc-feasibility.md). No
+original email/headers were available to verify sender identity, authority or
+timestamp beyond the maintainer-supplied date; no full private message is retained
+here and no new correspondence was sent.
+
+Historical checkpoint: **`SENT_AWAITING_REPLY` — 2026-11-05**. The maintainer confirmed manual
+dispatch of the new PSC source-owner clarification. The agent
 did not send correspondence. Prepared Slovak text, official contact route and
 rights/acquisition/admin-mapping scope: `slovenska-posta-psc-outreach.md`.
 No delivery confirmation, Message-ID, receipt or reuse permission is claimed.

@@ -1,9 +1,9 @@
-from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from schemas.common import Page, SuccessResponse
 from schemas.openapi import contract
 from schemas.psc import PSCLookup, PSCMatch, PSCStats
 
-from schemas.common import API_SOURCE, PSC_GEOGRAPHY_SOURCE, PSC_LAST_UPDATED, SEARCH_CACHE_CONTROL, STATIC_CACHE_CONTROL, error_detail, success_response
+from schemas.common import PSC_SOURCE, PSC_LAST_UPDATED, SEARCH_CACHE_CONTROL, STATIC_CACHE_CONTROL, error_detail, success_response
 from services.geography_service import GeographyInvalidFormatError, validate_district_code_format, validate_municipality_code_format, validate_region_code_format
 from services.numeric_parser import parse_ascii_integer
 from services.psc_service import PSCInvalidFormatError, PSCNotFoundError, filter_psc_records, get_psc_stats, lookup_psc, search_psc_records, validate_psc_format
@@ -85,21 +85,24 @@ def _parse_bool(value: str | None, field_name: str) -> bool | None:
 @router.get(
     "",
     summary="List PSC records",
-    description="Lists flat logical matches in the partial historical local PSC snapshot. Filters combine with AND; page count differs from total. Not an address validator or proof of municipality-wide validity. Source/coverage/reuse: /v1/sources/psc. No successor PSC migration.",
+    description="Lists unique postal-code–administrative municipality pairs observed in the local Register adries snapshot. Filters combine with AND; count is page size, total is filtered pairs. No delivery-post filter or address validation. See /v1/sources/psc.",
     **contract("list_psc", SuccessResponse[Page[PSCMatch]], 400, 429),
 )
 def list_psc_endpoint(
+    request: Request,
     response: Response,
     psc: str | None = Query(default=None, description="Optional PSC filter."),
     regionCode: str | None = Query(default=None, description="Optional region code filter."),
     districtCode: str | None = Query(default=None, description="Optional district code filter."),
     municipalityCode: str | None = Query(default=None, description="Optional municipality code filter."),
-    deliveryPost: str | None = Query(default=None, description="Optional delivery post substring filter."),
     municipalityName: str | None = Query(default=None, description="Optional municipality name substring filter."),
     hasGeography: str | None = Query(default=None, description="Optional geography presence filter."),
     limit: str | None = Query(default=None, description="Optional page size."),
     offset: str | None = Query(default=None, description="Optional result offset."),
 ) -> dict[str, object]:
+    if "deliveryPost" in request.query_params:
+        raise _invalid_format("deliveryPost is no longer supported; use municipalityName or municipalityCode for administrative matches",
+                              "Filter deliveryPost už nie je podporovaný; použite municipalityName alebo municipalityCode")
     filters: dict[str, object] = {}
     normalized_psc = _parse_optional_psc(psc)
     normalized_region_code = _parse_optional_region_code(regionCode)
@@ -117,8 +120,6 @@ def list_psc_endpoint(
         filters["districtCode"] = normalized_district_code
     if normalized_municipality_code is not None:
         filters["municipalityCode"] = normalized_municipality_code
-    if deliveryPost is not None:
-        filters["deliveryPost"] = deliveryPost
     if municipalityName is not None:
         filters["municipalityName"] = municipalityName
     if normalized_has_geography is not None:
@@ -136,7 +137,7 @@ def list_psc_endpoint(
             "limit": parsed_limit,
             "offset": parsed_offset,
         },
-        source=f"{API_SOURCE} static PSC dataset",
+        source=PSC_SOURCE,
         last_updated=PSC_LAST_UPDATED,
     )
 
@@ -144,7 +145,7 @@ def list_psc_endpoint(
 @router.get(
     "/search",
     summary="Search PSC records",
-    description="Searches flat matches in the partial historical local PSC snapshot: numeric PSC prefix or normalized municipality/delivery-post text substring. Not an address validator or proof that a code covers every address in a municipality. Source limitations: /v1/sources/psc.",
+    description="Searches observed Register adries pairs by numeric PSC prefix or administrative municipality-name substring. Not an address validator or proof that a code covers every address in a municipality. See /v1/sources/psc.",
     **contract("search_psc", SuccessResponse[Page[PSCMatch]], 400, 429),
 )
 def search_psc_endpoint(
@@ -178,7 +179,7 @@ def search_psc_endpoint(
             "limit": parsed_limit,
             "offset": parsed_offset,
         },
-        source=f"{API_SOURCE} static PSC dataset",
+        source=PSC_SOURCE,
         last_updated=PSC_LAST_UPDATED,
     )
 
@@ -186,14 +187,14 @@ def search_psc_endpoint(
 @router.get(
     "/stats",
     summary="PSC dataset stats",
-    description="Reports local counts and geography-code coverage for the partial historical PSC snapshot, not national completeness, current postal validity or address-level coverage. See /v1/sources/psc; successor migration remains parked.",
+    description="Counts observed code–municipality pairs and their geography links. Coverage is partial: these are local snapshot counts, not national postal completeness or validity. See /v1/sources/psc.",
     **contract("get_psc_stats", SuccessResponse[PSCStats], 429),
 )
 def stats_psc_endpoint(response: Response) -> dict[str, object]:
     response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
     return success_response(
         data=get_psc_stats(),
-        source=f"{API_SOURCE} static PSC dataset",
+        source=PSC_SOURCE,
         last_updated=PSC_LAST_UPDATED,
     )
 
@@ -201,7 +202,7 @@ def stats_psc_endpoint(response: Response) -> dict[str, object]:
 @router.get(
     "/{psc}",
     summary="Postal code lookup",
-    description="Returns primary flat fields plus all flat administrative matches and matchCount=len(matches). Primary order prefers resolvable local municipality, then open-ended validity, then deliveryPost/name/code. Partial historical local snapshot: not an address validator or municipality-wide validity guarantee. 404 means absent from OpenSK's snapshot, not legally invalid PSC. Optional geography resolves each match locally. 0.23.12 fixes grouped lookup/count consistency with list/search; data/source/coverage unchanged. See /v1/sources/psc.",
+    description="Returns one match per observed administrative municipality, sorted by municipalityCode. Top-level fields repeat the first match for convenience; it has no postal priority. 404 means not observed in the published snapshot, not an invalid postal code. Optional geography expands each match. See /v1/sources/psc.",
     **contract("get_psc", SuccessResponse[PSCLookup], 400, 404, 429),
 )
 def get_psc(
@@ -228,18 +229,15 @@ def get_psc(
             status_code=404,
             detail=error_detail(
                 code="NOT_FOUND",
-                message=f"No PSC data available for {normalized}",
-                message_sk=f"Pre PSČ {normalized} nie sú dostupné údaje",
+                message=f"PSC {normalized} was not observed in the published snapshot",
+                message_sk=f"PSČ {normalized} sa v zverejnenom dátovom snímku nenachádza",
             ),
             headers={"Cache-Control": STATIC_CACHE_CONTROL},
         )
 
     response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
-    source = f"{API_SOURCE} static PSC dataset"
-    if include_geography:
-        source = PSC_GEOGRAPHY_SOURCE
     return success_response(
         data=psc_result,
-        source=source,
+        source=PSC_SOURCE,
         last_updated=PSC_LAST_UPDATED,
     )

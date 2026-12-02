@@ -74,7 +74,7 @@ Filterable collection endpoints use `limit` and `offset` where pagination is imp
 - Maximums are `500` for the legacy list-style endpoints and `200` for searches; those endpoints allow zero limits and offsets `0–1000000000`. ITMS21+ lists allow limits **`1–200`** and election results **`1–100`**; both allow offsets **`0–2147483647`**. Numeric validation is bounded and uses ASCII decimal digits, not arbitrary Unicode numeric characters.
 - Paginated responses use `{ "items": [], "count": 0, "total": 0, "limit": 100, "offset": 0 }`.
 
-Older small geography/bank/holiday endpoints return arrays directly and are candidates to preserve for compatibility unless changed before `1.0.0`.
+Older small geography/bank/holiday endpoints intentionally retain direct arrays in the candidate stable contract. Clients should follow each operation's schema, not assume a uniform page wrapper.
 
 ## Runtime Architecture
 
@@ -92,7 +92,7 @@ The `1.0.0` candidate stable contract is scoped in `docs/1-0-scope.md`.
 
 Stable-candidate routes include service metadata/health, the curated source catalogue, IBAN validation, regions, banks, phone areas, bounded business-day utilities and local ECB reference rates, subject to retained evidence/conditions.
 
-Limited stable-candidate routes include districts, municipalities, PSC, the bounded statutory calendar, seed-backed companies/IČO, vehicle registration codes, school facility counts, TED_PARTIAL procurement notices, title-free positively reviewed legal-entity ITMS21+ references and selected NRSR2023 aggregate results only with their documented limitations and required source-compliance fixes. Together these groups cover the current **42 GET operations**, not a promise of complete official coverage or a released 1.0 contract.
+Limited stable-candidate routes include districts, municipalities, PSC, the bounded statutory calendar, seed-backed companies/IČO, vehicle registration codes, school facility counts, TED_PARTIAL procurement notices, title-free positively reviewed legal-entity ITMS21+ references and selected NRSR2023 aggregate results, with their documented source conditions and limitations. Together these groups cover the current **42 GET operations**, not a promise of complete official coverage or a released stable contract.
 
 Research-only domains with no stable routes include VAT, ŽRSR/trade registrations, streets/Register adries, healthcare facilities, institution-level schools, court decisions, and national statistics endpoints.
 
@@ -104,6 +104,6 @@ Partial, seed-backed, historical/reference, and aggregate-only datasets may be s
 
 ## Backwards Compatibility Expectations
 
-0.23.12 corrects `/v1/psc/{psc}` for grouped PSC records: `matchCount` now counts logical flat matches and `matches` contains those flat records, consistent with list/search behavior. Primary fields come from the existing deterministic match ordering over normalized records. Optional geography resolves each match and the same primary. The underlying dataset, source provenance and coverage are unchanged. This is a pre-1.0 correctness fix, **not a data/source migration**; no successor PSC semantics are introduced. PSC remains a partial historical local lookup, not address validation or municipality-wide validity. Full [OpenAPI/compatibility audit](research/openapi-contract-audit.md).
+**PSC since 0.23.19:** one match per postal code–administrative municipality pair observed in the reviewed Register adries snapshot. `city`, `deliveryPost`, `validFrom`, and `validTo` are removed; `municipality` is the administrative name, and linked geography is non-null. Lookup matches sort by `municipalityCode`; the first match is repeated at the top level without postal priority. `matchCount` is `len(matches)`, and `include=geography` expands each match. List filters `psc`, `municipalityCode`, `districtCode`, `regionCode`, `municipalityName`, and `hasGeography` combine with AND; `hasGeography=false` returns an empty page. Requests using the removed `deliveryPost` list filter return 400 rather than silently ignoring it. Search is ASCII PSC prefix or municipality-name substring (case and diacritics ignored). List and search count pairs, stats describe this partial snapshot, and lookup 404 means unobserved, not invalid. No address/delivery validation. `lastUpdated` is acquisition day, not assignment validity. [Before/after and migration guidance](research/register-adries-psc-production-migration.md).
 
 After `1.0.0`, compatible changes include additive response fields, new optional query parameters, and new endpoints. Breaking response-shape changes, route removals, renamed fields, or changed error semantics should require a future `/v2` or a documented deprecation process.

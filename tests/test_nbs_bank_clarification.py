@@ -52,8 +52,11 @@ def test_participation_fields_read_sips_not_akt_uc(sips, expected) -> None:
 
 def test_bank_reply_does_not_resolve_holidays_or_other_outreach() -> None:
     client = TestClient(app)
-    assert client.get("/v1/sources/holidays").json()["data"]["licence"]["status"] == "identified"
-    assert client.get("/v1/sources/psc").json()["data"]["licence"]["status"] == "pending"
+    holidays = client.get("/v1/sources/holidays").json()["data"]
+    assert holidays["licence"]["status"] == "verified"
+    assert "185/2015" in holidays["licence"]["name"]  # independent statutory basis, not the bank reply
+    psc = client.get("/v1/sources/psc").json()["data"]
+    assert psc["licence"]["status"] == "verified" and "Register adries" in psc["source"]["name"]
     for source in ("districts", "municipalities"):
         assert client.get(f"/v1/sources/{source}").json()["data"]["licence"]["name"] == "CC-BY-4.0"
     # Elections and phone areas were independently cleared by their own replies,
