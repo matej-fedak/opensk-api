@@ -20,7 +20,7 @@ New capture hashes or changed records need rights and compatibility review, not 
 flag to bypass the gate. See the [production rights review](research/susr-geography-production-rights.md)
 and [historical reconciliation](research/susr-geography-reconciliation.md).
 Do not use the [historical PortalVS importer](research/portalvs-successor-geography-migration.md)
-to refresh either geography dataset. **PSC remains frozen and `NO_GO_SUCCESSOR_PSC`.**
+to refresh either geography dataset. PSC uses the independent Register adries import below.
 
 ## Storage Layers
 
@@ -28,7 +28,7 @@ to refresh either geography dataset. **PSC remains frozen and `NO_GO_SUCCESSOR_P
 - `data/generated/` stores normalized preview output from import scripts.
 - `data/*.json` remains the production runtime input for the API.
 - Regions remain on the Eurostat LAU 2025 correspondence table. LSUJ2 uses the official note IDs and composite district prefixes; LSUJ1 supplies district titles, region prefixes and compatibility-ID inputs. PortalVS classifier 9/10 and successor examples are historical only.
-- PSC imports are handled by `scripts/import_psc.py`; source/licence verification is still pending, so do not treat the input as redistributable without checking upstream terms. `scripts/backfill_psc_districts.py` backfills PSC `districtCode` from `municipalityCode` using local municipality mappings only; no values are inferred from names or PSC patterns. PSC coverage remains partial rather than national.
+- PSC production uses `scripts/import_register_adries_psc.py` only. It accepts exact reviewed regional and companion files, verifies hashes and coded geography, and never writes the production path. The historical PSC importer/backfill cannot promote. See the [production workflow](research/register-adries-psc-production-migration.md).
 - Bank imports use `scripts/import_banks.py` offline, explicit source version/effective/download/file-URL arguments and automatic original-byte SHA-256/size. Current v226 / 2026-10-08 was downloaded 2026-10-15T16:23:00Z and audited row-by-row; unknown layouts/markers fail before writing. Reuse is resolved by NBS's 2026-10-14 reply; JSON is not the original NBS file, and bank/IBAN responses directly disclose provenance/attribution/derived fields. Review the deterministic refresh diff. Runtime never calls NBS. `research/nbs-bank-reuse-clarification.md`.
 - Phone-area imports are handled by `scripts/import_phone_areas.py` from local CSV/JSON/XLSX files. The official regulator source is a legacy `.xls` workbook retained under `data/raw/`; convert the `List1` sheet to CSV before importing. Runtime routes never call the regulator. The 2026-11-02 reply resolves the requested local storage, XLS→JSON, public/commercial API redistribution and derived-join scope, but supplies no automated-acquisition permission; retain manual reviewed refresh and unchanged production until a refresh is separately justified.
 - Vehicle registration district codes are manually curated from Slov-Lex legal text into `data/vehicle_registration_codes.json`. This historical/reference dataset has no runtime upstream calls and no full-plate decoder.
@@ -66,18 +66,14 @@ Proposed offline flow:
 3. Inspect the generated diff under `data/generated/`.
 4. Run validation and referential integrity checks.
 5. Promote the generated JSON into the checked-in `data/` files only after review.
+6. Update the source registry and public catalogue revision (`SOURCES_LAST_UPDATED`) when attribution, rights or projection metadata changes. Change the dataset freshness date only when the snapshot or documented data verification date changes; don't call an acquisition timestamp a publisher effective date.
 
 ## Dry Run First
 
 Dry run is the default. Use it to preview what would be generated without writing files.
 
 ```bash
-python scripts/import_geography.py --dataset municipalities --input data/raw/portalvs-classifier-9.json --dry-run --output data/generated/municipalities.json
-```
-
-```bash
-python scripts/import_psc.py --input data/raw/psc-source.csv --output data/generated/psc.json --dry-run
-python scripts/backfill_psc_districts.py --dry-run
+python -X utf8 scripts/import_register_adries_psc.py --input-dir /path/to/private/capture
 ```
 
 ```bash
@@ -103,17 +99,12 @@ python scripts/import_vat_registrations.py data/raw/ds_dphs.zip --output data/ge
 
 ## Write Workflow
 
-For the older generic examples below, `--write` enables output. The current LSUJ
-geography importer stages a pair as described above; these legacy examples are
-not the current production geography workflow.
+For supported generic examples below, `--write` enables output. ŠÚ SR geography
+uses the paired staging workflow above. Do not use any legacy PortalVS script
+for production geography or PSC refresh.
 
 ```bash
-python scripts/import_geography.py --dataset municipalities --input data/raw/portalvs-classifier-9.csv --output data/generated/municipalities.json --write
-```
-
-```bash
-python scripts/import_psc.py --input data/raw/psc-source.csv --output data/generated/psc.json --write
-python scripts/backfill_psc_districts.py --write
+python -X utf8 scripts/import_register_adries_psc.py --input-dir /path/to/private/capture --stage
 ```
 
 ```bash
@@ -153,7 +144,7 @@ python scripts/check_referential_integrity.py
 
 1. Add a source entry to `data/sources.json`.
 2. Retain raw material only where its rights/privacy policy permits. Sensitive or restricted captures stay outside Git regardless of size; document acquisition/provenance without publishing private paths, source rows or excluded identifiers.
-3. Extend `scripts/import_geography.py` or add a dataset-specific importer such as `scripts/import_psc.py`.
+3. Use a dataset-specific importer such as `scripts/import_register_adries_psc.py`.
 4. Add/extend validation before any write step.
 5. Add tests for both dry-run and write behavior.
 

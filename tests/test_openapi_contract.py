@@ -122,8 +122,7 @@ def test_runtime_validates_and_matches_before(path, baseline):
     assert set(body) == {"data", "metadata", "error"}
     assert body["metadata"]["version"] == "v1"
     assert body["error"] is None
-    if path != "/v1/psc/{psc}":
-        assert digest(normalized_body(path, body)) == baseline["bodySha256"]
+    assert digest(normalized_body(path, body)) == baseline["bodySha256"]
     if path == "/v1/iban/validate/{iban}":
         # The historical baseline's public caching policy was unsafe for IBANs.
         assert response.headers.get("cache-control") == "no-store"

@@ -528,30 +528,13 @@ def _warn_from_source_registry(report: ValidationReport, dataset_name: str, entr
         return
 
     coverage = entry.get("coverage")
-    licence = entry.get("licence")
-    licence_status = entry.get("licenceStatus")
-    redistribution_status = entry.get("redistributionStatus")
-    risk_level = entry.get("riskLevel")
-    notes = entry.get("notes")
-    source_name = entry.get("sourceName")
-
-    joined = " ".join(
-        str(value).lower()
-        for value in (coverage, licence, licence_status, redistribution_status, risk_level, notes, source_name)
-        if isinstance(value, str)
-    )
-
-    if any(token in joined for token in ("pending", "partial", "seed", "incomplete", "unknown", "unclear", "not exhaustive")):
+    # Scope is explicit. Do not infer pending rights from historical notes or
+    # conflate a coverage limitation with the registry's compliance checks.
+    if coverage in ("partial", "seed-backed", "unknown"):
         report.add_warning(
-            "sourceRegistry",
-            f"{dataset_name} source/licence verification is pending or coverage is partial",
+            "sourceRegistry.coverage",
+            f"{dataset_name} coverage is {coverage}; see data/sources.json for the scope",
         )
-    if isinstance(licence_status, str) and "pending" in licence_status.lower():
-        report.add_warning("sourceRegistry.licenceStatus", f"{dataset_name} licenceStatus is pending")
-    if isinstance(redistribution_status, str) and "pending" in redistribution_status.lower():
-        report.add_warning("sourceRegistry.redistributionStatus", f"{dataset_name} redistributionStatus is pending")
-    if risk_level in {"high", "pending"}:
-        report.add_warning("sourceRegistry.riskLevel", f"{dataset_name} riskLevel is {risk_level}")
 
 
 def validate_sources_registry(path: Path = DEFAULT_SOURCES_PATH) -> ValidationReport:
@@ -1033,6 +1016,38 @@ def validate_psc_dataset(path: Path = DEFAULT_PSC_PATH) -> ValidationReport:
     regions_by_code = _load_regions_lookup(data_dir, report)
     districts_by_code = _load_districts_lookup(data_dir, report)
     municipalities_by_code = _load_index(report, data_dir / "municipalities.json", "municipalities", "code")
+
+    metadata = payload.get("metadata")
+    occurrence_profile = "register-adries-psc-occurrences-v1"
+    if path.resolve() == DEFAULT_PSC_PATH.resolve() or (isinstance(metadata, dict) and metadata.get("profile") == occurrence_profile):
+        _validate_dataset_metadata(report, payload)
+        if (set(payload) != {"metadata", "psc"} or not isinstance(metadata, dict)
+                or metadata.get("profile") != occurrence_profile or metadata.get("coverage") != "partial"
+                or metadata.get("dataAsOf", "missing") is not None or metadata.get("complete") is not False
+                or metadata.get("license") != "CC0-1.0" or metadata.get("source") != "Ministerstvo vnútra SR — Register adries"):
+            report.add_error("metadata", "invalid production PSC occurrence profile or provenance")
+        records = payload.get("psc")
+        if not isinstance(records, list) or not records:
+            report.add_error("psc", "nonempty PSC occurrence array required")
+            return report
+        previous = None
+        for i, row in enumerate(records):
+            key = f"psc[{i}]"
+            if not isinstance(row, dict) or set(row) != {"psc", "municipalityCode", "districtCode", "regionCode"} or not all(isinstance(v, str) for v in row.values()):
+                report.add_error(key, "invalid occurrence fields")
+                continue
+            pair = (row["psc"], row["municipalityCode"])
+            if not _PSC_CODE_RE.fullmatch(pair[0]) or pair[0] == "00000" or previous is not None and pair <= previous:
+                report.add_error(key, "invalid, duplicate or unsorted occurrence")
+            previous = pair
+            municipality = municipalities_by_code.get(pair[1], {})
+            district = districts_by_code.get(row["districtCode"], {})
+            if (not municipality or not district or row["regionCode"] not in regions_by_code
+                    or municipality.get("districtCode") != row["districtCode"]
+                    or municipality.get("regionCode") != row["regionCode"] or district.get("regionCode") != row["regionCode"]):
+                report.add_error(key, "invalid occurrence geography")
+        report.record_count = len(records)
+        return report
 
     if isinstance(payload.get("metadata"), dict):
         metadata = payload["metadata"]

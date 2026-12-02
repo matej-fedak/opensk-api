@@ -235,6 +235,8 @@ def durable_write(path, raw):
 
 def recover_production():
     """Explicit offline recovery; validate all backups before restoring any path."""
+    require(PRODUCTION_DIR.resolve() != (ROOT / "data").resolve(),
+            "Historical PortalVS recovery cannot restore files into production geography")
     journal = PRODUCTION_DIR / TRANSACTION
     state_path = journal / "state.json"
     require(state_path.is_file(), "no prepared transaction; inspect any incomplete staging directory manually")
@@ -287,6 +289,8 @@ def replace_pair(payloads, baseline):
 
 
 def run_import(manifest_path, capture_dir, *, write=False):
+    require(not write or PRODUCTION_DIR.resolve() != (ROOT / "data").resolve(),
+            "Historical PortalVS importer cannot overwrite approved production geography")
     require(not (PRODUCTION_DIR / TRANSACTION).exists(), "pending transaction: stop readers and use --recover-production")
     baseline = {p.name: p.read_bytes() for p in PRODUCTION_DIR.glob("*.json")}
     manifest, sources = load_sources(manifest_path, capture_dir)
@@ -312,7 +316,7 @@ def run_import(manifest_path, capture_dir, *, write=False):
         errors = all_reference_errors(stage)
         require(not errors, "cross-dataset geography references failed: " + "; ".join(errors))
     psc = json.loads(baseline["psc.json"])
-    report["pscStoredMatchLinks"] = sum(len(v["matches"]) for k, v in psc.items() if k != "metadata")
+    report["pscStoredMatchLinks"] = len(psc["psc"]) if "psc" in psc else sum(len(v["matches"]) for k, v in psc.items() if k != "metadata")
     report["pscSha256Unchanged"] = hashlib.sha256(baseline["psc.json"]).hexdigest()
     report["dryRun"] = not write
     if write:

@@ -4,8 +4,9 @@ Since **0.23.17**, `/v1/sources/districts` and `/v1/sources/municipalities`
 identify the independently generated ŠÚ SR LSUJ1/LSUJ2 snapshots, with verified
 CC BY 4.0 reuse for the [reviewed projections](research/susr-geography-production-rights.md).
 `lastUpdated: 2026-11-27` is the documented manual acquisition day, not the
-publication date. `/v1/sources/psc` retains historical **legacy classifier 42**,
-its own freshness and pending licence. PSC remains `NO_GO_SUCCESSOR_PSC`.
+publication date. From **0.23.19**, `/v1/sources/psc` identifies the CC0 Register
+adries occurrence source, separately credits CC BY 4.0 linked geography, and
+reports acquisition day 2026-12-01 and partial coverage. See the [migration decision](research/register-adries-psc-production-migration.md).
 
 Since 0.23.8, `banks` is aligned with NBS v226 / effective 2026-10-08 / downloaded
 2026-10-15T16:23:00Z. Rights remain NBS Terms of Use + the 2026-10-14 clarification,
@@ -41,16 +42,16 @@ Each entry has the typed shape (`schemas/sources.py`):
   "status": "production",
   "coverage": "partial",
   "source": { "name": "TED Search API Slovak-buyer procurement notice snapshot", "url": "https://..." },
-  "licence": { "status": "identified", "name": "TED / Publications Office reuse terms", "termsUrl": "https://ted.europa.eu/en/legal-notice" },
-  "attribution": "Source: TED (Tenders Electronic Daily), EU Open Data Portal; ...",
+  "licence": { "status": "verified", "name": "TED notice reuse (Commission Decision 2011/833/EU)", "termsUrl": "https://ted.europa.eu/en/legal-notice" },
+  "attribution": "Source: TED (Tenders Electronic Daily), Supplement to the Official Journal of the European Union, Publications Office of the European Union. OpenSK normalized an incomplete Slovak-buyer snapshot; not the authentic notices or the national ÚVO register.",
   "lastUpdated": "2026-09-29",
-  "lastChecked": "2026-09-29",
+  "lastChecked": "2026-12-02",
   "updateCadence": "manual",
   "limitations": ["Includes only Slovak-buyer notices in the current 100-record TED snapshot.", "Not the national UVO procurement register."]
 }
 ```
 
-All keys are always present; unavailable values are explicit `null`, never omitted.
+All keys are always present; unavailable values are explicit `null`, never omitted. Entry `lastUpdated` describes the snapshot (e.g. acquisition, rule verification or latest publication date as documented), `lastChecked` describes evidence review, and envelope `metadata.lastUpdated` plus `Last-Modified` identify the catalogue revision. A rights-only edit does not refresh the data. Update `SOURCES_LAST_UPDATED` with public registry/projection edits. The example shows two of the entry's limitations for brevity.
 
 ## Public vs Internal Field Boundary
 
@@ -88,7 +89,7 @@ All keys are always present; unavailable values are explicit `null`, never omitt
 
 Per-id curated values (public names, limitations, update cadences, licence names) live in `services/sources_service.py`.
 
-0.23.2 added an eighteenth domain, `elections`, initially `research`, coverage `null`, licence `pending`. **0.23.14 promotes it to `production`, coverage `partial`, licence `verified`** after the 2026-10-30 ŠÚ SR reply and manual file acquisition/full reconciliation on 2026-10-31. Only selected NRSR2023 native-unit summaries/national party results are served; CC BY 4.0 attribution/modification/non-endorsement notices and manual-only acquisition remain. No municipality-party/precinct/person records or anonymity claim. [Scope and refresh](elections.md).
+0.23.2 added an eighteenth domain, `elections`, initially `research`, coverage `null`, licence `pending`. **0.23.14 promotes it to `production`, coverage `complete` for selected tables, licence `verified`** after the 2026-10-30 ŠÚ SR reply and manual file acquisition/full reconciliation on 2026-10-31. Only selected NRSR2023 native-unit summaries/national party results are served; CC BY 4.0 attribution/modification/non-endorsement notices and manual-only acquisition remain. No municipality-party/precinct/person records or anonymity claim. [Scope and refresh](elections.md).
 
 0.23.3 added a nineteenth domain, `exchangeRates`, as `research` with licence `verified`. 0.23.4 promotes it to `production` with coverage `complete` (complete relative to the imported ECB full-history eurofxref feed — not all world currencies, not live FX, not every calendar date): `data/exchange_rates.json` is a checked-in runtime dataset served by `/v1/exchange-rates`, its `lastUpdated` tracks `EXCHANGE_RATES_LAST_UPDATED`, and its limitations state the informational-only/ECB-publication-date semantics plus the manual offline refresh lag.
 

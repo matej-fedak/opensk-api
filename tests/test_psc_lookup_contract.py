@@ -8,7 +8,6 @@ import pytest
 
 from main import app
 from services.psc_service import (
-    _primary_match_sort_key,
     index_psc_data,
     load_psc_records,
     lookup_psc,
@@ -25,9 +24,10 @@ def test_real_grouped_lookup_parity_and_primary(include):
     listed = client.get("/v1/psc?psc=01001").json()["data"]["items"]
     searched = client.get("/v1/psc/search?q=01001").json()["data"]["items"]
     assert lookup["matchCount"] == len(lookup["matches"]) == 2
-    assert {r["municipalityCode"] for r in lookup["matches"]} == {"517402", "517801"}
     flat = [{k: v for k, v in match.items() if k != "geography"} for match in lookup["matches"]]
-    assert flat == sorted(listed, key=_primary_match_sort_key)
+    assert flat == listed == sorted(flat, key=lambda row: row["municipalityCode"])
+    assert len({r["municipalityCode"] for r in flat}) == 2
+    assert all(not ({"city", "deliveryPost", "validFrom", "validTo"} & r.keys()) for r in flat)
     assert sorted(flat, key=lambda r: r["municipalityCode"]) == sorted(searched, key=lambda r: r["municipalityCode"])
     assert all("matches" not in m and "matchCount" not in m for m in flat)
     assert {k: v for k, v in lookup.items() if k not in {"matches", "matchCount"}} == lookup["matches"][0]
@@ -40,7 +40,7 @@ def test_real_grouped_lookup_parity_and_primary(include):
 
 
 def test_all_indexed_matches_flat_and_single_match_preserved():
-    assert sum(map(len, index_psc_data().values())) == len(load_psc_records()) == 3101
+    assert sum(map(len, index_psc_data().values())) == len(load_psc_records()) == 3258
     for code, records in index_psc_data().items():
         assert all("matches" not in record for record in records)
         if len(records) == 1:
@@ -49,20 +49,11 @@ def test_all_indexed_matches_flat_and_single_match_preserved():
             assert result["matches"] == records
 
 
-def test_reviewed_primary_preferences_preserved(monkeypatch):
-    import services.psc_service as service
-    local = {"psc": "01001", "municipalityCode": "517402", "validTo": None, "deliveryPost": "B"}
-    expired = dict(local, validTo="2020-01-01", deliveryPost="A")
-    unknown = dict(local, municipalityCode="000000", deliveryPost="A")
-    preferred = dict(local, deliveryPost="A")
-    monkeypatch.setattr(service, "index_psc_data", lambda: {"01001": [unknown, expired, local, preferred]})
-    result = service.lookup_psc("01001", include_geography=True)
-    assert [m["municipalityCode"] for m in result["matches"]] == ["517402", "517402", "517402", "000000"]
-    assert result["matches"][0]["deliveryPost"] == "A"
-    assert result["matches"][1]["deliveryPost"] == "B"
-    assert result["matches"][2]["validTo"] == "2020-01-01"
-    assert "geography" not in result["matches"][-1]
-    assert result["geography"]["municipality"]["code"] == "517402"
+def test_multiple_postal_codes_and_special_geography():
+    records = load_psc_records()
+    assert len({r["psc"] for r in records if r["municipalityCode"] == "528595"}) > 1
+    assert {"500267", "518581", "518638"} <= {r["municipalityCode"] for r in records}
+    assert "04454" not in index_psc_data()
 
 
 @pytest.mark.parametrize("url,status,code", [
@@ -76,16 +67,27 @@ def test_lookup_errors_unchanged(url, status, code):
     assert response.json()["error"]["code"] == code
 
 
-def test_frozen_psc_and_corrected_body_cache():
+def test_reviewed_occurrence_snapshot_and_body_cache():
     # Canonical Git bytes make this strict check independent of CRLF checkout.
     canonical = Path("data/psc.json").read_bytes().replace(b"\r\n", b"\n")
-    assert hashlib.sha256(canonical).hexdigest() == "db9cd5c2d833cec0d199f4a7199f9c13f77346572bbd1507503ce01774b0dc24"
+    assert hashlib.sha256(canonical).hexdigest() == "41e265efcafbb2b248484a82edbd3b04d3d2d74ac96ff465a9b3297a263264ab"
     client = TestClient(app)
     response = client.get("/v1/psc/01001")
     etag = '"' + hashlib.sha256(response.content).hexdigest()[:32] + '"'
     assert response.headers["etag"] == etag
-    assert response.headers["last-modified"] == "Tue, 02 Jun 2026 00:00:00 GMT"
+    assert response.headers["last-modified"] == "Tue, 01 Dec 2026 00:00:00 GMT"
     assert response.headers["cache-control"] == "public, max-age=86400"
     conditional = client.get("/v1/psc/01001", headers={"If-None-Match": etag})
     assert conditional.status_code == 304
     assert conditional.content == b""
+
+
+@pytest.mark.parametrize("url, last_modified", [
+    ("/v1/psc/01001", "Tue, 01 Dec 2026 00:00:00 GMT"),
+    ("/v1/sources", "Wed, 02 Dec 2026 00:00:00 GMT"),
+    ("/v1/sources/psc", "Wed, 02 Dec 2026 00:00:00 GMT"),
+])
+def test_migration_invalidates_old_last_modified(url, last_modified):
+    response = TestClient(app).get(url, headers={"If-Modified-Since": "Fri, 27 Nov 2026 00:00:00 GMT"})
+    assert response.status_code == 200
+    assert response.headers["last-modified"] == last_modified

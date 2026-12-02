@@ -173,7 +173,7 @@ def test_default_dry_run_stages_all_validates_and_never_uses_network(prepared, m
     before = content(data)
     monkeypatch.setattr(socket, "create_connection", lambda *a, **kw: pytest.fail("network attempted"))
     report = importer.run_import(raw / "manifest.json", raw)
-    assert report["dryRun"] and report["pscStoredMatchLinks"] == 3101
+    assert report["dryRun"] and report["pscStoredMatchLinks"] == len(json.loads(before["psc.json"])["psc"])
     assert report["districts"]["oldCount"] == report["districts"]["newCount"] == 79
     assert report["municipalities"]["newCount"] == 2927
     assert {v["code"] for v in report["municipalities"]["recordChanges"]} == {"504173", "504742"}
@@ -188,7 +188,6 @@ def test_success_replaces_both_only_and_is_repeatable(prepared):
     after = content(data)
     assert {k for k in before if before[k] != after[k]} == {"districts.json", "municipalities.json"}
     assert after["psc.json"] == before["psc.json"]
-    assert hashlib.sha256(after["psc.json"]).hexdigest() in {PSC_SHA, PSC_GIT_SHA}
     for kind in importer.KINDS:
         metadata = json.loads(after[kind + ".json"])["metadata"]
         assert metadata["lastUpdated"] == "2020-01-02" and metadata["downloadedAt"] == STAMP
@@ -288,6 +287,16 @@ def test_interrupted_committed_cleanup_does_not_require_deleted_backups(prepared
     assert content(data) == before and not journal.exists()
 
 
+def test_historical_recovery_refuses_active_data_directory(prepared, monkeypatch):
+    data, _, _, _ = prepared
+    monkeypatch.setattr(importer, "ROOT", data.parent)
+    assert data == importer.ROOT / "data"
+    before = content(data)
+    with pytest.raises(ValueError, match="Historical PortalVS recovery cannot restore"):
+        importer.recover_production()
+    assert content(data) == before
+
+
 @pytest.mark.parametrize("fault", ["url", "hash", "count", "schema", "psc", "path"])
 def test_manifest_and_source_verification(prepared, fault):
     data, raw, source, save = prepared
@@ -324,26 +333,12 @@ def test_geography_acquisition_never_requests_psc(tmp_path):
     assert set(manifest["sources"]) == set(importer.KINDS)
 
 
-def test_current_production_snapshot_and_psc_freeze():
+def test_current_production_geography_and_psc_have_independent_sources():
     sources = json.loads((ROOT / "data/sources.json").read_bytes())
-    assert hashlib.sha256((ROOT / "data/psc.json").read_bytes()).hexdigest() in {PSC_SHA, PSC_GIT_SHA}
     psc = json.loads((ROOT / "data/psc.json").read_bytes())
-    assert {"83006", "83155", "91931", "93539", "97651"} <= set(psc)
-    assert sources["psc"]["sourceUrl"] == "https://ciselniky.portalvs.sk/classifier/show/42/"
-    assert sources["psc"]["sourceName"] == "PortalVS classifier 42 (PSČ obcí SR a ČR)"
-    # 0.23.15 changes only PSC registry evidence/routing metadata. Production
-    # bytes, source identity, freshness and partial/frozen decisions stay fixed.
-    assert sources["psc"]["riskLevel"] == "high"
-    assert "NO_GO_SUCCESSOR_PSC" in sources["psc"]["nextAction"]
-    assert "SENT_AWAITING_REPLY" in sources["psc"]["nextAction"]
-    assert "maintainer manually sent" in sources["psc"]["nextAction"]
-    assert "on 2026-11-05" in sources["psc"]["nextAction"]
-    assert "reply pending and no permission inferred" in sources["psc"]["nextAction"]
-    assert "The agent did not send correspondence" in sources["psc"]["nextAction"]
-    assert hashlib.sha256(json.dumps(sources["psc"], ensure_ascii=False, sort_keys=True,
-                                    separators=(",", ":")).encode()).hexdigest() == "bd7c33c52f11608214202f542fe63ff1ddaee4ab18bcc394c680f92d0b0424e5"
-    from schemas.common import PSC_LAST_UPDATED
-    assert PSC_LAST_UPDATED == "2026-06-02"
+    assert psc["metadata"]["profile"] == "register-adries-psc-occurrences-v1"
+    assert sources["psc"]["sourceUrl"] == psc["metadata"]["sourceUrl"]
+    assert sources["psc"]["riskLevel"] == "low"
     assert len(json.loads((ROOT / "data/districts.json").read_bytes())["districts"]) == 79
     assert len(json.loads((ROOT / "data/municipalities.json").read_bytes())["municipalities"]) == 2927
 
@@ -377,21 +372,18 @@ def test_public_source_catalogue_is_intentionally_mixed():
         assert entry["lastUpdated"] == "2026-11-27"
         assert entry["licence"] == {"name": "CC-BY-4.0", "status": "verified", "termsUrl": "https://creativecommons.org/licenses/by/4.0/"}
     psc = client.get("/v1/sources/psc").json()["data"]
-    assert psc["source"]["url"] == "https://ciselniky.portalvs.sk/classifier/show/42/"
-    assert psc["lastUpdated"] == "2026-06-02" and psc["licence"]["status"] == "pending"
+    assert "Register adries" in psc["source"]["name"]
+    assert psc["lastUpdated"] == "2026-12-01" and psc["licence"]["status"] == "verified"
 
 
-def test_psc_caching_and_body_remain_historical():
+def test_psc_caching_tracks_official_acquisition():
     from main import app
-    from services.psc_service import load_psc_records
     client = TestClient(app)
     for url in ("/v1/psc/01001", "/v1/psc?psc=01001", "/v1/psc/stats"):
         response = client.get(url)
-        assert response.status_code == 200 and response.json()["metadata"]["lastUpdated"] == "2026-06-02"
-        assert response.headers["last-modified"] == "Tue, 02 Jun 2026 00:00:00 GMT"
+        assert response.status_code == 200 and response.json()["metadata"]["lastUpdated"] == "2026-12-01"
+        assert response.headers["last-modified"] == "Tue, 01 Dec 2026 00:00:00 GMT"
         assert client.get(url, headers={"If-None-Match": response.headers["etag"]}).status_code == 304
-    # Historical embedded labels are intentionally not rewritten.
-    assert any(r["municipality"] == "Vozokany (okres (Galanta)" for r in load_psc_records())
 
 
 def test_preserve_external_changes_detected_before_commit(prepared, monkeypatch):

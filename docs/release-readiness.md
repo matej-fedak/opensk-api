@@ -4,30 +4,22 @@
 
 OpenSK API is pre-1.0. The authoritative project version is in [`version.py`](../version.py) and `GET /`; `/v1` and response `metadata.version: "v1"` remain independent namespace identifiers. Runtime requests use local normalized datasets only. OpenAPI exposes 42 GET operations. The candidate stable scope is defined in [1-0-scope.md](1-0-scope.md).
 
-The published legacy `v1.0.0` tag points to an application reporting `1.0.0-rc.6`. Before any stable release, choose and document an unused version/tag under the [versioning policy](versioning.md); never move or overwrite the existing tag silently. “1.0 readiness” below names a stability milestone, not permission to reuse that tag.
+The legacy local annotated `v1.0.0` tag points to an application reporting `1.0.0-rc.6`. Preserve it regardless of current remote visibility; see the [versioning policy](versioning.md).
 
-OpenSK API should not be released as `1.0.0` today because source/licence redistribution evidence (notably PortalVS) is still unresolved — and sending clarification outreach is not permission. Operational guardrails (application rate limiting, daily scheduled public smoke monitoring) are in place since 0.23.5; public promotion remains gated by source compliance, not by operations.
+**`READY_FOR_DEVELOPER_PILOT`** on a maintainer-approved local/reviewed candidate, **`NO_GO_STABLE_RELEASE`** for the current host. The repository candidate passed `PORTALVS_PRODUCTION_DEPENDENCY_EXIT_VERIFIED`; the public host was still serving legacy PSC at audit time. See the [0.23.20 audit](research/stable-release-readiness-02320.md) for reproduction and platform evidence.
 
-## Must-Fix Before 1.0
+## Readiness matrix
 
-| Blocker | Reason | Affected endpoint/dataset | Severity | Proposed resolution | Work type |
-| --- | --- | --- | --- | --- | --- |
-| Resolve PortalVS redistribution uncertainty for PSC, or exclude it from the stable contract | PSC remains restricted. The 0.23.17 [ŠÚ SR geography migration](research/susr-geography-production-rights.md) removed this blocker for districts and municipalities only. | `/v1/psc*` | high | Obtain rights for caching, transformation, redistribution and commercial use or exclude PSC from 1.0. | legal/source, documentation, possible code |
-| Keep company dataset explicitly seed-backed | Current company lookup remains seed-backed; 0.14.0 did not approve RPO production import. | `/v1/companies/{ico}`, `/v1/ico/{ico}`; `data/companies.json` | medium | Include as `INCLUDE_AS_SEED_BACKED`; no national RPO completeness implication. | product, documentation |
-| Decide whether explicit TED_PARTIAL procurement remains in 1.0 | 0.19.0 adds a small TED-backed Slovak-buyer snapshot, not national ÚVO coverage. It is only appropriate for 1.0 if partial scope and attribution are explicit. | `/v1/procurement-notices*`; `data/procurement_notices.json` | medium | Keep with explicit partial coverage and exact TED attribution wording, or defer from 1.0 until ÚVO national coverage/licensing is resolved. | product, legal/source, documentation |
-| Retain exact source/licence evidence for all datasets included in 1.0 | Several sources still need evidence; bank reuse is resolved by the 2026-10-14 NBS clarification (refresh/mapping maintenance separate). | Regions, holidays, phone areas, vehicle registration codes, school facility counts, procurement notices | high | Store exact evidence quotes/links and update `data/sources.json`, `docs/source-compliance.md`, and evidence docs without removing warnings unless evidence supports it. | legal/source, documentation |
-| Keep CI required for PRs | 1.0 needs automated validation so dataset/API breakage does not merge unnoticed. | Repository-wide | high | Require the CI workflow added in 0.13.0 as a branch protection check before final 1.0. | operational, CI |
-| Complete final deployment verification from clean `main` | Public Render deployment must match the release commit and pass smoke tests. | `https://opensk-api.onrender.com/` | high | Deploy from clean `main`, verify root version, OpenAPI, representative endpoints, and public smoke test. | deployment, operational |
-
-## Should-Fix Before 1.0
-
-| Item | Reason | Affected endpoint/dataset | Severity | Proposed resolution | Work type |
-| --- | --- | --- | --- | --- | --- |
-| Decide whether direct-array list responses should remain | Some small list endpoints return arrays directly while larger collections return paginated wrappers. This is documented but inconsistent. | Regions, districts, municipalities, banks, holidays | medium | Either preserve intentionally in `docs/api-contract-v1.md` or change before 1.0 if a uniform wrapper is desired. | API contract, documentation or code |
-| Document `/v1/ico/{ico}` alias as permanent if companies remain in 1.0 | 0.14.0 retained the alias for compatibility. | Companies/IČO | low | Keep documented in API contract and smoke tests. | API contract, documentation |
-| Clarify PSC completeness roadmap | Partial coverage can be stable if explicit, but users need clear expectations. | PSC | medium | Add user-facing coverage notes and refresh policy if PSC stays in 1.0. | documentation, data |
-| Retain exact Creative Commons BY licence version for school aggregate source | Source lists CC BY, but exact version/attribution wording is not retained. | School facility counts | medium | Store exact licence version or source wording. | legal/source, documentation |
-| Document operational ownership for Render deploys | 1.0 should have an explicit deployment/redeploy check. | Render deployment | medium | Add release checklist and require public smoke after deploy. | operational, documentation |
+| Classification | Evidence / affected scope | Severity | Blocks stable? | Resolution / owner |
+| --- | --- | --- | --- | --- |
+| Stable release blocker: public deployment still on restricted PSC | Live root `0.23.17`; `/v1/sources/psc` identified PortalVS classifier 42 | High | Yes | Maintainer: prioritize replacing that deployment with the reviewed migration, or arrange temporary withdrawal if delayed. Verify root/OpenAPI, PSC source and fields after authorized deployment. No rollback to legacy PSC. |
+| Pre-release operational action: candidate not committed or Linux-verified | GitHub `verify` passed for `main`, not this candidate; no migration PR or remote branch was found | High | Yes, release gate | Maintainer: review/stage the migration and consolidation, obtain required `verify` for the exact candidate and review diffs before merge. |
+| Pre-release operational action: hosting settings and release identity | Render Blueprint exists; deployed SHA, dashboard settings and edge/proxy log retention unverified | High | Yes, release gate | Maintainer/hosting provider: compare actual settings, review sensitive URL log handling, verify exact deployed SHA and smoke from final `main`. |
+| Pre-release action: PSC consumer transition | [Intentional contract revision](research/register-adries-psc-production-migration.md#api-changes-and-migration-guidance) | Medium | Yes, before a stable promise; not before legacy exit | Maintainer: publish migration guidance to existing consumers and use the pilot to test representative clients. Fix actual blockers, not cosmetic differences. |
+| Maintainer decision: scope and stable label | [42-operation candidate scope](1-0-scope.md); legacy annotated tag | Medium | Sign-off required | Maintainer: accept limited scope, including non-authoritative company seed fields, and choose an unambiguous SemVer/tag without moving old refs. |
+| Accepted limitation: evidence precision | School version, company field-level citations, MIRRI version, residual ECB database-right precision | Low | No for documented projections | Maintainer/source owner: retain exact existing basis and conservative wording; targeted question only if needed. No RPO import. |
+| Accepted limitation: incomplete or historical domains | PSC occurrences, bounded calendar, TED_PARTIAL, aggregate schools, selected elections, reviewed ITMS21+, old plate districts and phone-area unmatched rows | Low | No | Maintain scope, privacy boundaries, snapshot age and manual refresh notes. |
+| Post-release improvement: refresh cadence/automation, SDKs and broader coverage | Snapshot-latest ECB, dated school/TED sources, no user-backed SDK need yet | Low | No | Maintainer: refresh or extend only in response to demonstrated need and new reviewed source evidence. |
 
 ## Accepted Limitations
 
@@ -51,7 +43,7 @@ OpenSK API should not be released as `1.0.0` today because source/licence redist
 - Build command is `python -m pip install --require-hashes -r requirements.txt`; CI installs the separate development lock, constrained to the same runtime versions.
 - Python is declared in `.python-version`; CI reads that file and Render's native Python runtime uses it. Update the interpreter patch and dependency locks deliberately and test in a fresh environment.
 - Start command is `uvicorn main:app --host 0.0.0.0 --port $PORT --no-access-log`. Account-bearing paths are not logged by Uvicorn; proxy/CDN logging still needs a hosting-side review.
-- The Blueprint declares `autoDeployTrigger: checksPass`. Apply/sync the Blueprint and verify this setting in Render; require the `verify` CI job through GitHub branch rules. These external settings are not established merely by editing the repository.
+- The Blueprint declares `autoDeployTrigger: checksPass`. Authenticated GitHub evidence confirms strict, required `verify` on `main` (administrator enforcement disabled); the Render dashboard setting was not verifiable. Check the Blueprint bindings and deploy settings before using the protected branch for release.
 - No application-specific environment variables are required beyond Render-provided `PORT` and `RENDER`; the rate limiter is auto-enabled under `RENDER=true` and can be overridden with `OPENSK_RATE_LIMIT_ENABLED` (`auto|true|false`).
 - The application rate limiter (100 requests/60 s/client-IP, fixed window, in-memory process-local) protects the single-instance deployment; policy and evidence in `docs/rate-limiting-contract.md`. It is not a globally exact quota across multiple instances; revisit shared-state limiting on that documented trigger.
 - The `Public Smoke` GitHub Actions workflow runs `scripts/smoke_test.py --expect-rate-limit` daily (06:17 UTC, `workflow_dispatch` available) against the public deployment with a bounded `/v1/health` warm-up for free-tier cold starts. It is a best-effort daily external check — not an uptime SLA, incident management, or latency monitoring. Its own Actions failure status is the alerting channel; no external monitoring service is used. Caveat: GitHub auto-disables scheduled workflows after 60 days of repository inactivity — re-enable via any commit or the Actions UI.
@@ -62,7 +54,7 @@ OpenSK API should not be released as `1.0.0` today because source/licence redist
 ## Post-1.0 Backlog
 
 - Broader company/RPO import after acquisition, licence, provenance, rate-limit, and privacy clearance.
-- National PSC completeness work after source rights are clear.
+- Any broader postal directory or validation capability requires a distinct authority and product review; not a current PSC promise.
 - Automated scheduled dataset refreshes.
 - Future `/v2` cleanup if a uniform response shape is desired.
 - Additional endpoint domains only after source/licence and privacy review.
@@ -90,7 +82,7 @@ OpenSK API should not be released as `1.0.0` today because source/licence redist
 
 ## Proposed 1.0 Release Procedure
 
-1. Resolve or explicitly exclude source/privacy blockers for every included route group; freeze the intended stable contract.
+1. Review the migration and 0.23.20 consolidation, obtain candidate Linux CI, then coordinate authorized replacement of legacy PSC on the host. Run the developer pilot and address any material findings. Confirm [scope](1-0-scope.md) without extending it.
 2. Resolve legacy tag ambiguity and select an unused release version/tag. Update `version.py`, changelog, lockfiles if needed and release documentation in the final release PR.
 3. Review and merge that PR through required CI. Record the exact resulting commit SHA; start from clean `main`.
 4. Install hash-locked development dependencies in a fresh environment and run all required verification above, including a local smoke test against that exact versioned commit.
@@ -100,10 +92,53 @@ OpenSK API should not be released as `1.0.0` today because source/licence redist
 
 This checklist documents a future explicit release operation; it is not an instruction to publish a stable release while blockers remain.
 
-## Proposed Follow-Up Issues
+Direct-array responses and `/v1/ico/{ico}` are intentionally retained. This checklist does not authorize deployment, promotion or publication by itself.
 
-- Resolve 1.0 source and redistribution evidence for included datasets, especially PortalVS-backed PSC.
-- Keep PSC/districts/municipalities as `INCLUDE_AFTER_COMPLIANCE_FIX` or exclude before the final 1.0 PR.
-- Keep company/IČO as `INCLUDE_AS_SEED_BACKED`; alias permanence is currently resolved in favor of retaining `/v1/ico/{ico}`.
-- Freeze candidate v1 API contract and resolve response-shape decisions.
-- Complete production deployment and smoke-test release checklist.
+## 0.23.20 PSC deployment gate
+
+1. Before approving the merge, confirm the required Linux `verify` result for the PR head, notify affected PSC consumers, and confirm whether merging to `main` triggers a Render deployment. Merge only with maintainer approval; do not bypass the required check.
+2. Verify Render's branch, build/start commands, health check, checks-passed trigger and proxy access-log handling against the configuration above. Confirm the deployment event's commit SHA matches the reviewed merged `main` commit; a version response proves the version, not the commit SHA. Wait for healthy service and then run the checks below from the merged `0.23.20` checkout (Bash, Python and curl):
+
+   ```bash
+   export BASE_URL=https://opensk-api.onrender.com
+   curl -fsS --retry 5 --max-time 25 "$BASE_URL/v1/health"
+   python scripts/smoke_test.py --base-url "$BASE_URL" --expect-rate-limit
+   python - <<'PY'
+   import json
+   import os
+   from urllib.error import HTTPError
+   from urllib.request import urlopen
+
+   def get(path):
+       try:
+           with urlopen(os.environ["BASE_URL"] + path, timeout=20) as response:
+               return response.status, json.load(response)
+       except HTTPError as error:
+           return error.code, json.load(error)
+
+   status, spec = get("/openapi.json")
+   assert status == 200 and spec["info"]["version"] == "0.23.20"
+   assert sum("get" in item for item in spec["paths"].values()) == 42
+   status, body = get("/v1/sources/psc")
+   source = body["data"]
+   assert status == 200 and "Register adries" in source["source"]["name"]
+   assert "CC0-1.0" in source["licence"]["name"] and "CC BY 4.0" in source["attribution"]
+   status, body = get("/v1/psc/01001?include=geography")
+   item = body["data"]
+   assert status == 200 and body["metadata"]["version"] == "v1"
+   assert item["matchCount"] == len(item["matches"]) == 2
+   for match in [item, *item["matches"]]:
+       assert match["municipalityCode"] and match["geography"]
+       assert not {"city", "deliveryPost", "validFrom", "validTo"} & match.keys()
+   status, body = get("/v1/psc?deliveryPost=Zilina")
+   assert status == 400 and body["error"]["code"] == "INVALID_FORMAT"
+   status, body = get("/v1/psc/99999")
+   assert status == 404 and body["error"]["code"] == "NOT_FOUND"
+   status, body = get("/v1/psc/stats")
+   assert status == 200 and body["data"]["coverage"] == "partial"
+   assert (body["data"]["uniquePscCount"], body["data"]["recordCount"]) == (1414, 3258)
+   print("Verified Register adries PSC source and 0.23.20 contract")
+   PY
+   ```
+
+3. If verification fails, stop promotion and investigate or temporarily withdraw the affected PSC service with maintainer authorization. Do not roll back to the restricted PortalVS snapshot. This deployment check is separate from stable-release or tag approval.

@@ -8,6 +8,22 @@
 - Added hash-locked runtime/development dependency sets, patched dependency resolution, synchronized Python declarations, focused linting and dependency auditing in CI, immutable action references, committed-range whitespace checking and checks-passed Render deployment configuration.
 - Reworked onboarding/contribution/security guidance, reconciled current developer documentation, indexed historical research, restored missing milestone notes and documented the legacy stable-looking tag without modifying it. Source rights/privacy gates remain unchanged.
 
+## 0.23.20
+
+- Audited the Register adries and ŠÚ SR replacements from retained exact-source captures; no PortalVS or postal-operator fallback in the candidate. Hosted 0.23.17 had not yet migrated. All 42 GET operations and all 14 domain snapshots remain unchanged from the local 0.23.19 candidate.
+- Consolidated Eurostat, statutory factual, TED and school rights evidence; reconciled catalogue, examples and source-specific limitations, and separated catalogue freshness from source snapshot dates. Validation distinguishes expected limited coverage from source-risk warnings.
+- Fixed platform markers in the hash-locked Windows/Linux dependency sets, froze the [candidate stable scope](docs/1-0-scope.md) and prepared the [developer pilot](docs/developer-adoption.md). See the [audit](docs/research/stable-release-readiness-02320.md) and [release gates](docs/release-readiness.md).
+
+## 0.23.19
+
+- **Breaking pre-1.0 PSC revision:** independently generated Register adries occurrences replace the restricted PortalVS snapshot. `city`, `deliveryPost`, `validFrom` and `validTo` are removed; the retired `deliveryPost` filter returns 400. `municipality` now means the administrative unit. The four PSC paths and operation IDs, all 42 GET operations, `/v1`, and envelope `metadata.version` are unchanged. [Consumer migration and evidence](docs/research/register-adries-psc-production-migration.md).
+- **`REGISTER_ADRIES_PSC_PRODUCTION` / `JSON_CONTINUE`:** 3,258 pairs, 1,414 observed PSCs, 2,927 units. Eight hash-pinned regional downloads under CC0 1.0, with separately attributed CC BY 4.0 geography. No address fields, delivery validation, or restricted fallback. This removes the remaining PortalVS production dependency; no grant for prior data and no 1.0 readiness claim.
+
+## 0.23.18
+
+- Register adries PSC feasibility spike: verified the official distribution CC0 declarations, acquired eight regional CSVs and a separate nationwide CSV, and reconciled a diagnostic occurrence projection against the reviewed ŠÚ SR geography and frozen PSC baseline. **`NO_GO_REGISTER_ADRIES_PSC` for production replacement**: uneven source vintages/coverage, low-support pairs and no delivery-post semantics. New 2026-12-01 reply recommends Register adries but does not approve public redistribution of the postal operator's database. [Report and offline workflow](docs/research/register-adries-psc-feasibility.md).
+- Research only: no production JSON, registry, freshness or operation changes. PortalVS PSC remains frozen, Red and `NO_GO_SUCCESSOR_PSC`; 42 GET operations, `/v1` and metadata `v1` unchanged.
+
 ## 0.23.17
 
 - Rebuilt the 79 districts and 2,927 municipalities from the exact manually acquired ŠÚ SR LSUJ1/0024 and LSUJ2/0025 exports. The paired offline importer verifies original hashes, full records and ordering, and cross-dataset references before staging. No changes to public records, identifiers, ordering or routes; source and snapshot freshness metadata now reflect the ŠÚ SR acquisition.

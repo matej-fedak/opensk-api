@@ -80,7 +80,6 @@ def document_parameters(schema):
         "municipalityName": ("Municipality-name substring; case- and diacritic-insensitive.", "Bratislava"),
         "districtName": ("District-name substring; case- and diacritic-insensitive.", "Bratislava"),
         "regionName": ("Region-name substring; case- and diacritic-insensitive.", "Bratislavsky"),
-        "deliveryPost": ("Delivery-post substring; case- and diacritic-insensitive.", "Zilina"),
         "currency": ("Optional three-letter ISO 4217 code, trimmed and case-insensitive. EUR is the base, not a quoted currency; unsupported codes return 400.", "USD"),
         "include": ("Optional expansion; only the exact case-sensitive value geography is accepted.", "geography"),
         "hasGeography": ("Presence of any geography code. Trimmed, case-insensitive true/1/yes/on or false/0/no/off.", "true"),
@@ -178,7 +177,7 @@ def document_parameters(schema):
                     info = ("Required nonempty substring of ID, title, buyer name or city; case- and diacritic-insensitive.", "Bratislava")
                     parameter["required"] = True
                 elif "/psc" in path:
-                    info = ("Required query, at least two characters; numeric input is a 2–5 digit PSC prefix (spaces removed); text is a case- and diacritic-insensitive municipality/delivery-post substring.", "01001")
+                    info = ("Required query, at least two characters; numeric input is a 2–5 digit PSC prefix (spaces removed); text matches administrative municipality names, case- and diacritic-insensitively.", "01001")
                     parameter["required"] = True
                 else:
                     info = ("Required query, at least two characters; case- and diacritic-insensitive substring of " + ("area code, name, municipality name or municipality code." if "/phone" in path else "abbreviation, district name, district code or region code."), "Bratislava" if "/phone" in path else "Trencin")

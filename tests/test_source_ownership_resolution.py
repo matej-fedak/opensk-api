@@ -87,20 +87,15 @@ def test_only_independently_rebuilt_geography_gets_reuse_upgrade() -> None:
         assert "not operated or endorsed" in " ".join(public["limitations"])
 
     psc = registry["psc"]
-    assert psc["licenceStatus"] == "pending verification"
-    assert psc["riskLevel"] == "high"
+    assert psc["licenceStatus"].startswith("verified")
+    assert psc["riskLevel"] == "low"
     assert psc["coverage"] == "partial"
-    assert "NO_GO_SUCCESSOR_PSC" in psc["nextAction"]
-    assert "PSC_RIGHTS_PENDING" in psc["nextAction"]
-    assert "SENT_AWAITING_REPLY" in psc["nextAction"]
-    assert "maintainer manually sent" in psc["nextAction"]
-    assert "on 2026-11-05" in psc["nextAction"]
-    assert "reply pending and no permission inferred" in psc["nextAction"]
-    assert "The agent did not send correspondence" in psc["nextAction"]
+    assert "PortalVS" not in json.dumps(psc)
+    assert "Register adries" in psc["sourceName"]
     public_psc = client.get("/v1/sources/psc").json()["data"]
-    assert public_psc["licence"]["status"] == "pending"
-    assert public_psc["lastUpdated"] == PSC_LAST_UPDATED == "2026-06-02"
-    assert "NO_GO_SUCCESSOR_PSC" in public_psc["limitations"][-1]
+    assert public_psc["licence"]["status"] == "verified"
+    assert public_psc["lastUpdated"] == PSC_LAST_UPDATED == "2026-12-01"
+    assert "CC BY 4.0" in public_psc["attribution"]
 
 
 def test_geography_verdict_is_single_and_acquisition_gate_is_explicit() -> None:
@@ -122,7 +117,7 @@ def test_geography_verdict_is_single_and_acquisition_gate_is_explicit() -> None:
     assert "No `PORTALVS_REUSE_APPROVED` claim is made" in " ".join(text.split())
 
 
-def test_psc_source_owner_request_is_maintainer_sent_awaiting_reply() -> None:
+def test_psc_source_owner_request_preserves_historical_dispatch() -> None:
     text = (RESEARCH / "slovenska-posta-psc-outreach.md").read_text(encoding="utf-8")
     normalized = " ".join(text.split())
     assert "SENT_AWAITING_REPLY (2026-11-05)" in text
@@ -141,13 +136,11 @@ def test_psc_source_owner_request_is_maintainer_sent_awaiting_reply() -> None:
     assert "13,700-row" in text
 
 
-def test_both_source_owner_dispatches_are_consistent_across_current_docs() -> None:
+def test_historical_source_owner_dispatches_are_preserved() -> None:
     paths = (
         RESEARCH / "source-licence-outreach.md",
         RESEARCH / "source-ownership-resolution.md",
         RESEARCH / "source-verification-evidence.md",
-        ROOT / "docs/source-compliance.md",
-        ROOT / "docs/roadmap.md",
     )
     for path in paths:
         text = " ".join(path.read_text(encoding="utf-8").split())
@@ -155,15 +148,22 @@ def test_both_source_owner_dispatches_are_consistent_across_current_docs() -> No
         assert "2026-11-05" in text, path
         assert "Slovenská pošta" in text, path
         assert "ŠÚ SR" in text, path
-        if path.parent == RESEARCH:  # retained pre-capture checkpoints
-            assert "NO_GO_SUSR_GEOGRAPHY_REPLACEMENT" in text, path
-            assert "MANUAL_SOURCE_FILES_REQUIRED" in text, path
-        else:
-            assert "0.23.17" in text and "susr-geography-production-rights.md" in text, path
+        assert "NO_GO_SUSR_GEOGRAPHY_REPLACEMENT" in text, path
+        assert "MANUAL_SOURCE_FILES_REQUIRED" in text, path
         assert "NO_GO_SUCCESSOR_PSC" in text, path
-        if path.parent == RESEARCH:
-            assert "maintainer" in text.lower() and "manually sent" in text.lower(), path
-            assert "permission is inferred" in text or "permission inferred" in text, path
+        assert "maintainer" in text.lower() and "manually sent" in text.lower(), path
+        assert "permission is inferred" in text or "permission inferred" in text, path
+
+
+def test_current_docs_distinguish_postal_reply_from_permission_and_geography_migration() -> None:
+    for path in (ROOT / "docs/source-compliance.md", ROOT / "docs/roadmap.md"):
+        text = path.read_text(encoding="utf-8")
+        assert "2026-12-01" in text and "Register adries" in text, path
+        assert "REGISTER_ADRIES_PSC_PRODUCTION" in text and "NO_GO_SUCCESSOR_PSC" in text, path
+        assert "susr-geography-production-rights.md" in text and "0.23.17" in text, path
+    outreach = (RESEARCH / "source-licence-outreach.md").read_text(encoding="utf-8")
+    assert "REPLY_RECEIVED_ALTERNATIVE_SOURCE_RECOMMENDED" in outreach
+    assert "not approval for the OpenSK public API" in outreach
 
 
 def test_geography_outbound_scope_does_not_reopen_research_or_add_a_gate() -> None:

@@ -231,17 +231,13 @@
       "items": [
         {
           "psc": "01001",
-          "city": "Žilina 1",
-          "deliveryPost": "Žilina 1",
-          "municipality": "Mojš",
-          "municipalityCode": "517801",
-          "district": null,
+          "municipality": "Žilina",
+          "municipalityCode": "517402",
+          "district": "Žilina",
           "districtCode": "SK03111",
           "region": "Žilinský kraj",
           "regionCode": "SK031",
-          "country": "Slovakia",
-          "validFrom": "2010-01-01",
-          "validTo": null
+          "country": "Slovakia"
         }
       ],
       "count": 1,
@@ -250,8 +246,8 @@
       "offset": 0
     },
     "metadata": {
-      "source": "OpenSK API static PSC dataset",
-      "lastUpdated": "2026-06-02",
+      "source": "Ministerstvo vnútra SR — Register adries (CC0-1.0); OpenSK occurrence projection with ŠÚ SR geography (CC BY 4.0)",
+      "lastUpdated": "2026-12-01",
       "version": "v1"
     },
     "error": null
@@ -261,17 +257,13 @@
       "items": [
         {
           "psc": "01001",
-          "city": "Žilina 1",
-          "deliveryPost": "Žilina 1",
-          "municipality": "Mojš",
-          "municipalityCode": "517801",
-          "district": null,
+          "municipality": "Žilina",
+          "municipalityCode": "517402",
+          "district": "Žilina",
           "districtCode": "SK03111",
           "region": "Žilinský kraj",
           "regionCode": "SK031",
-          "country": "Slovakia",
-          "validFrom": "2010-01-01",
-          "validTo": null
+          "country": "Slovakia"
         }
       ],
       "count": 1,
@@ -280,39 +272,40 @@
       "offset": 0
     },
     "metadata": {
-      "source": "OpenSK API static PSC dataset",
-      "lastUpdated": "2026-06-02",
+      "source": "Ministerstvo vnútra SR — Register adries (CC0-1.0); OpenSK occurrence projection with ŠÚ SR geography (CC BY 4.0)",
+      "lastUpdated": "2026-12-01",
       "version": "v1"
     },
     "error": null
   },
   "get_psc_stats": {
     "data": {
-      "recordCount": 3101,
-      "uniquePscCount": 1420,
-      "multiMatchPscCount": 759,
+      "recordCount": 3258,
+      "uniquePscCount": 1414,
+      "multiMatchPscCount": 827,
       "geographyCoverage": {
         "municipalityCode": {
-          "count": 3101,
+          "count": 3258,
           "percentage": 100.0
         },
         "regionCode": {
-          "count": 3101,
+          "count": 3258,
           "percentage": 100.0
         },
         "districtCode": {
-          "count": 3101,
+          "count": 3258,
           "percentage": 100.0
         }
       },
+      "coverage": "partial",
       "source": {
-        "name": "PortalVS Číselníky classifier 42",
-        "licenceStatus": "Source/licence verification pending."
+        "name": "Ministerstvo vnútra SR — Register adries",
+        "licenceStatus": "Verified CC0-1.0 occurrence source; geography separately attributed."
       }
     },
     "metadata": {
-      "source": "OpenSK API static PSC dataset",
-      "lastUpdated": "2026-06-02",
+      "source": "Ministerstvo vnútra SR — Register adries (CC0-1.0); OpenSK occurrence projection with ŠÚ SR geography (CC BY 4.0)",
+      "lastUpdated": "2026-12-01",
       "version": "v1"
     },
     "error": null
@@ -320,52 +313,40 @@
   "get_psc": {
     "data": {
       "psc": "01001",
-      "city": "Žilina 1",
-      "deliveryPost": "Žilina 1",
-      "municipality": "Mojš",
-      "municipalityCode": "517801",
-      "district": null,
+      "municipality": "Žilina",
+      "municipalityCode": "517402",
+      "district": "Žilina",
       "districtCode": "SK03111",
       "region": "Žilinský kraj",
       "regionCode": "SK031",
       "country": "Slovakia",
-      "validFrom": "2010-01-01",
-      "validTo": null,
       "matchCount": 2,
       "matches": [
         {
           "psc": "01001",
-          "city": "Žilina 1",
-          "deliveryPost": "Žilina 1",
-          "municipality": "Mojš",
-          "municipalityCode": "517801",
-          "district": null,
+          "municipality": "Žilina",
+          "municipalityCode": "517402",
+          "district": "Žilina",
           "districtCode": "SK03111",
           "region": "Žilinský kraj",
           "regionCode": "SK031",
-          "country": "Slovakia",
-          "validFrom": "2010-01-01",
-          "validTo": null
+          "country": "Slovakia"
         },
         {
           "psc": "01001",
-          "city": "Žilina 1",
-          "deliveryPost": "Žilina 1",
-          "municipality": "Žilina",
-          "municipalityCode": "517402",
-          "district": null,
+          "municipality": "Mojš",
+          "municipalityCode": "517801",
+          "district": "Žilina",
           "districtCode": "SK03111",
           "region": "Žilinský kraj",
           "regionCode": "SK031",
-          "country": "Slovakia",
-          "validFrom": "2010-01-01",
-          "validTo": null
+          "country": "Slovakia"
         }
       ]
     },
     "metadata": {
-      "source": "OpenSK API static PSC dataset",
-      "lastUpdated": "2026-06-02",
+      "source": "Ministerstvo vnútra SR — Register adries (CC0-1.0); OpenSK occurrence projection with ŠÚ SR geography (CC BY 4.0)",
+      "lastUpdated": "2026-12-01",
       "version": "v1"
     },
     "error": null
@@ -989,13 +970,13 @@
           "url": "https://static.slov-lex.sk/static/SK/ZZ/2009/9/20191201.html"
         },
         "licence": {
-          "status": "pending",
-          "name": null,
-          "termsUrl": null
+          "status": "verified",
+          "name": "Statutory legal-text exclusion (Act 185/2015 § 5(b))",
+          "termsUrl": "https://static.slov-lex.sk/static/SK/ZZ/2015/185/20260901.html#paragraf-5"
         },
-        "attribution": "Attribute Slov-Lex and Vyhláška Ministerstva vnútra SR č. 9/2009 Z. z. if reuse is approved; exact required wording is pending.",
+        "attribution": "Vyhláška MV SR č. 9/2009 Z. z., § 36 ods. 2, Slov-Lex version effective 2019-12-01; OpenSK split grouped abbreviations and supplied geography links and reference metadata.",
         "lastUpdated": "2026-09-15",
-        "lastChecked": "2026-09-15",
+        "lastChecked": "2026-12-02",
         "updateCadence": "static (historical)",
         "limitations": [
           "Historical legacy district codes only; not a current plate lookup.",
@@ -1005,7 +986,7 @@
     ],
     "metadata": {
       "source": "OpenSK API curated source catalogue",
-      "lastUpdated": "2026-11-27",
+      "lastUpdated": "2026-12-02",
       "version": "v1"
     },
     "error": null
@@ -1017,27 +998,27 @@
       "status": "production",
       "coverage": "partial",
       "source": {
-        "name": "PortalVS classifier 42 (PSČ obcí SR a ČR)",
-        "url": "https://ciselniky.portalvs.sk/classifier/show/42/"
+        "name": "Ministerstvo vnútra SR — Register adries",
+        "url": "https://data.slovensko.sk/datasety/b27f57f1-7e76-45e0-8968-631f9176b2e9"
       },
       "licence": {
-        "status": "pending",
-        "name": null,
-        "termsUrl": null
+        "status": "verified",
+        "name": "CC0-1.0 (Register adries); administrative geography CC BY 4.0",
+        "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "attribution": "Attribute PortalVS classifier 42 (PSČ obcí SR a ČR) if reuse is approved; exact required wording is pending.",
-      "lastUpdated": "2026-06-02",
-      "lastChecked": "2026-11-05",
-      "updateCadence": "unknown",
+      "attribution": "Ministerstvo vnútra SR — Register adries, CC0 1.0; aggregated by OpenSK. Administrative geography: Štatistický úrad SR, LSUJ1 / 0024 and LSUJ2 / 0025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), normalized and adapted by OpenSK; no endorsement implied.",
+      "lastUpdated": "2026-12-01",
+      "lastChecked": "2026-12-01",
+      "updateCadence": "quarterly catalogue cadence; manually verified offline snapshot",
       "limitations": [
-        "Not national coverage.",
-        "PortalVS identified Slovenská pošta as source owner on 2026-11-02, but neither that redirect nor the existing PortalVS copy grants reuse/redistribution rights.",
-        "NO_GO_SUCCESSOR_PSC: reuse, street/admin mapping, temporal semantics and any successor migration remain unresolved."
+        "Territorial postal-code occurrences at registered addresses, not a delivery directory, live feed or address validation service.",
+        "Eight regional exports, filename month tags April/August 2026; no certified assignment date. Absence is not postal invalidity.",
+        "Aggregated by OpenSK; no address fields, delivery posts or assignment validity dates. ŠÚ SR administrative geography is CC BY 4.0, separately from the CC0 source."
       ]
     },
     "metadata": {
       "source": "OpenSK API curated source catalogue",
-      "lastUpdated": "2026-11-27",
+      "lastUpdated": "2026-12-02",
       "version": "v1"
     },
     "error": null
@@ -1361,8 +1342,8 @@
         },
         "error": {
           "code": "NOT_FOUND",
-          "message": "No PSC data available for 99999",
-          "messageSk": "Pre PSČ 99999 nie sú dostupné údaje"
+          "message": "PSC 99999 was not observed in the published snapshot",
+          "messageSk": "PSČ 99999 sa v zverejnenom dátovom snímku nenachádza"
         }
       }
     },
@@ -1998,17 +1979,13 @@
   "__psc_geography__": {
     "data": {
       "psc": "01001",
-      "city": "Žilina 1",
-      "deliveryPost": "Žilina 1",
-      "municipality": "Mojš",
-      "municipalityCode": "517801",
-      "district": null,
+      "municipality": "Žilina",
+      "municipalityCode": "517402",
+      "district": "Žilina",
       "districtCode": "SK03111",
       "region": "Žilinský kraj",
       "regionCode": "SK031",
       "country": "Slovakia",
-      "validFrom": "2010-01-01",
-      "validTo": null,
       "geography": {
         "region": {
           "code": "SK031",
@@ -2023,8 +2000,8 @@
           "country": "SK"
         },
         "municipality": {
-          "code": "517801",
-          "name": "Mojš",
+          "code": "517402",
+          "name": "Žilina",
           "regionCode": "SK031",
           "districtCode": "SK03111",
           "country": "SK"
@@ -2034,52 +2011,13 @@
       "matches": [
         {
           "psc": "01001",
-          "city": "Žilina 1",
-          "deliveryPost": "Žilina 1",
-          "municipality": "Mojš",
-          "municipalityCode": "517801",
-          "district": null,
-          "districtCode": "SK03111",
-          "region": "Žilinský kraj",
-          "regionCode": "SK031",
-          "country": "Slovakia",
-          "validFrom": "2010-01-01",
-          "validTo": null,
-          "geography": {
-            "region": {
-              "code": "SK031",
-              "name": "Žilinský kraj",
-              "nameEn": "Žilina Region",
-              "country": "SK"
-            },
-            "district": {
-              "code": "SK03111",
-              "name": "Žilina",
-              "regionCode": "SK031",
-              "country": "SK"
-            },
-            "municipality": {
-              "code": "517801",
-              "name": "Mojš",
-              "regionCode": "SK031",
-              "districtCode": "SK03111",
-              "country": "SK"
-            }
-          }
-        },
-        {
-          "psc": "01001",
-          "city": "Žilina 1",
-          "deliveryPost": "Žilina 1",
           "municipality": "Žilina",
           "municipalityCode": "517402",
-          "district": null,
+          "district": "Žilina",
           "districtCode": "SK03111",
           "region": "Žilinský kraj",
           "regionCode": "SK031",
           "country": "Slovakia",
-          "validFrom": "2010-01-01",
-          "validTo": null,
           "geography": {
             "region": {
               "code": "SK031",
@@ -2101,12 +2039,43 @@
               "country": "SK"
             }
           }
+        },
+        {
+          "psc": "01001",
+          "municipality": "Mojš",
+          "municipalityCode": "517801",
+          "district": "Žilina",
+          "districtCode": "SK03111",
+          "region": "Žilinský kraj",
+          "regionCode": "SK031",
+          "country": "Slovakia",
+          "geography": {
+            "region": {
+              "code": "SK031",
+              "name": "Žilinský kraj",
+              "nameEn": "Žilina Region",
+              "country": "SK"
+            },
+            "district": {
+              "code": "SK03111",
+              "name": "Žilina",
+              "regionCode": "SK031",
+              "country": "SK"
+            },
+            "municipality": {
+              "code": "517801",
+              "name": "Mojš",
+              "regionCode": "SK031",
+              "districtCode": "SK03111",
+              "country": "SK"
+            }
+          }
         }
       ]
     },
     "metadata": {
-      "source": "OpenSK API static PSC dataset + static geography seed datasets",
-      "lastUpdated": "2026-06-02",
+      "source": "Ministerstvo vnútra SR — Register adries (CC0-1.0); OpenSK occurrence projection with ŠÚ SR geography (CC BY 4.0)",
+      "lastUpdated": "2026-12-01",
       "version": "v1"
     },
     "error": null

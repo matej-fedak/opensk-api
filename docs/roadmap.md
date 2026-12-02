@@ -2,16 +2,18 @@
 
 Living strategic roadmap for OpenSK API. This file is the source of truth for direction; update it as milestones complete. Detailed rationale lives in `docs/research/opensk-research-roadmap-2026-q4.md` and `docs/research/roadmap-council-notes.md`; compliance state lives in `docs/source-compliance.md`; candidate stable scope lives in `docs/1-0-scope.md`.
 
-Principles (council consensus): local materialized JSON only, no upstream calls at runtime; compliance evidence before promotion; no personal-data endpoints; no scraping; honest coverage/attribution wording as a feature; no public promotion while current PortalVS-derived production redistribution is unresolved.
+Principles (council consensus): local materialized JSON only, no upstream calls at runtime; compliance evidence before promotion; no personal-data endpoints; no scraping; honest coverage and attribution. Public promotion still requires release verification and review of included sources.
 
 ## Now (0.23.x cycle)
 
+- **0.23.20 — stable release readiness:** [production dependency exit verified for the local candidate](research/stable-release-readiness-02320.md), exact reuse evidence consolidated, and public scope frozen at 42 GETs. Public 0.23.17 still serves legacy PSC; prioritize reviewed migration, exact-commit Linux CI and authorized deployment verification. No acquisition expansion is queued.
+
 Data:
 
-- Milestone 1 "Ask & Evidence": NBS banks, ŠÚ SR elections and telecom reuse scopes resolved by their separate replies. PortalVS's 2026-11-02 redirect grants no redistribution. ŠÚ SR confirmed the geography source on 2026-11-20 and directed the maintainer to published terms on 2026-11-27, not an individual grant. The 2026-11-05 Slovenská pošta PSC request remains `SENT_AWAITING_REPLY`.
+- Milestone 1 "Ask & Evidence": NBS banks, ŠÚ SR elections and telecom reuse scopes resolved by their separate replies. PortalVS's 2026-11-02 redirect grants no redistribution. ŠÚ SR confirmed the geography source on 2026-11-20 and directed the maintainer to published terms on 2026-11-27, not an individual grant. The maintainer-reported **2026-12-01** postal reply recommends Register adries, not public redistribution of the postal operator's own database.
+- **0.23.19 — `REGISTER_ADRIES_PSC_PRODUCTION`:** the revised occurrence contract replaces the last restricted PortalVS production snapshot. CC0 Register adries; CC BY 4.0 administrative geography; partial coverage, no delivery-post fields or address validation. [Migration and consumer guidance](research/register-adries-psc-production-migration.md). The [0.23.18 no-go](research/register-adries-psc-feasibility.md) remains historical for exact legacy compatibility.
 - Banks refreshed in **0.23.8** to v226 / effective 2026-10-08, downloaded 2026-10-15T16:23:00Z. All 30 domestic rows/columns reconciled; direct bank/IBAN provenance and attribution delivered. Monitor future versions manually, not another licence outreach. SIPS-derived fields remain distinct from HTML `Akt. úč.`; `docs/research/nbs-bank-reuse-clarification.md`.
-- Geography exited PortalVS in **0.23.17**: 79 districts and 2,927 municipalities are now built independently from official LSUJ1/LSUJ2 under the reviewed CC BY 4.0 terms. PSC is still PortalVS-derived and frozen (`NO_GO_SUCCESSOR_PSC`).
-- **0.23.11 PSC Administrative Mapping Evidence Spike** confirms `MAPPING_PARTIAL`, `CONTRACT_CLARIFICATION_REQUIRED`, `NO_SOURCE_READY`, overall **NO_GO_SUCCESSOR_PSC**. REGPJ reconciles all 2,927 administrative IDs but has no certified as-of/validity or street hierarchy; 127 ZSJ codes have multiple administrative parents. Of 42 target rows: one snapshot-qualified parent, one ambiguous, 40 unmatched; none of 63 incomplete street-only PSCs becomes complete. Postal-part/REGPJ paths conflict for Orechová Potôň-Lúky. **All production JSON remains unchanged. Park PSC**, no promised 0.23.12 migration. `docs/research/psc-administrative-mapping.md`.
+- Geography exited PortalVS in **0.23.17**: 79 districts and 2,927 municipalities are built independently from official LSUJ1/LSUJ2 under the [reviewed CC BY 4.0 terms](research/susr-geography-production-rights.md). `NO_GO_SUCCESSOR_PSC` remains the historical decision for the rejected PortalVS successor, not for current PSC.
 - The [0.23.17 rights decision](research/susr-geography-production-rights.md) supersedes the pending state in the historical 0.23.16 comparison. Preserve geography IDs and review newly acquired exports before any refresh. Developer pilot can continue independently.
 - **0.23.14 — Slovak Elections Production Surface delivered:** **NRSR2023_PRODUCTION**, 2,927 native units (2,926 domestic + Cudzina), national controls and 25 political-subject results/150 mandates. Direct ŠÚ SR reply received 2026-10-30 confirms CC BY 4.0 storage/transformation/API/commercial reuse with attribution, change disclosure and non-endorsement. **MANUAL_OFFICIAL_DOWNLOAD_ONLY**: five files freshly manually supplied 2026-10-31, approximate-minute acquisition time explicitly recorded; no automated website downloads. No municipality-party cells, candidates, precinct results or PortalVS dependency; small-area inference caveat retained. **JSON_CONTINUE** measured: 1.99 MB JSON, ~77 ms validated cold load. Exactly three new GET operations, 39 → 42; old IDs, `/v1`, metadata `v1` unchanged. Evidence/refresh: `docs/elections.md`; reply: `docs/research/elections-reuse-clarification.md`.
 
@@ -32,7 +34,7 @@ Delivered in 0.23.1: curated `/v1/sources` public provenance catalogue, Slovak b
 Data:
 
 - **0.23.14 is delivered; no automatic second-election milestone.** Choose a second election only intentionally, with its own family-specific source/schema profile and manual acquisition. The maintainer-run 5–10 external-developer pilot remains next.
-- **PSC remains parked after 0.23.15**, not queued for another automatic evidence loop or production migration. PortalVS identifies Slovenská pošta as source owner; the maintainer manually sent the new clarification on 2026-11-05, `SENT_AWAITING_REPLY`, no permission inferred. Reopen only on an actual source-owner reply, specific authoritative distinguishing crosswalk or dated street/admin hierarchy; exact mappings, temporal scope, truthful occurrence semantics and reuse must all be established. Preserve the current historical snapshot. No unrelated dataset is automatically next.
+- **PSC maintenance:** review official regional exports, manifest, scope exclusions and pair deltas before any manual refresh. Communicate the pre-1.0 occurrence contract change to pilot users. No legacy fallback, automatic refresh or unrelated dataset is queued.
 
 Trust & provenance:
 
@@ -41,7 +43,7 @@ Trust & provenance:
 
 Developer adoption:
 
-- **Real external-developer feedback is next**, not another automatic dataset milestone: a maintainer-run, appropriately scoped **5–10 developer pilot**, starting with quickstart/Swagger, one lookup, filtered collection, utility and `/v1/sources`. Collect concrete integration friction and prioritize observed failures. No outreach has happened as part of 0.23.12; public-promotion/source-compliance gates remain. `docs/developer-adoption.md`.
+- **Real external-developer feedback is next**, not another automatic dataset milestone: run the [5–10 developer pilot](developer-adoption.md) against the reviewed candidate, not the current legacy host. Prioritize observed failures before promising stability. The [release checklist](release-readiness.md) is finite; do not launch another research cycle for limited scopes.
 - Do not generate/publish an SDK until outside developers have tested the OpenAPI and identified a concrete need. Continue source-owner reply monitoring separately; **no 1.0 promise**, no automatic PSC evidence loop or successor migration.
 
 ## Watch (sources identified, gates unresolved — no scheduled work)
@@ -69,7 +71,7 @@ Architecture:
 
 ## Rejected (council record)
 
-- VAT/DPH build-first; CRZ as procurement drop-in; procurement automation before TED wording retention; personal-data endpoints; scraping any human-facing portal. Details: `docs/research/roadmap-council-notes.md`.
+- VAT/DPH build-first; CRZ as procurement drop-in; full-history TED expansion without a source-based privacy gate; personal-data endpoints; scraping any human-facing portal. Details: `docs/research/roadmap-council-notes.md` and `docs/research/procurement-buyer-privacy.md`.
 
 ## Completed (recent milestones)
 

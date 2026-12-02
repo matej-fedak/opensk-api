@@ -133,12 +133,18 @@ def test_sources_registry_has_compliance_fields_for_each_dataset() -> None:
         assert entry["riskLevel"] in ALLOWED_RISK_LEVELS
 
 
-def test_source_registry_compliance_warnings_do_not_fail_validation() -> None:
-    report = validate_sources_registry()
+def test_source_registry_compliance_warnings_do_not_fail_validation(tmp_path: Path) -> None:
+    payload = json.loads((DATA_DIR / "sources.json").read_bytes())
+    payload["regions"]["licenceStatus"] = "pending review"
+    payload["regions"]["redistributionStatus"] = "pending review"
+    path = tmp_path / "sources.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    report = validate_sources_registry(path)
 
     assert report.ok
     assert report.warnings
     assert any("licenceStatus is pending" in issue.message for issue in report.warnings)
+    assert any("redistributionStatus is pending" in issue.message for issue in report.warnings)
     assert any("riskLevel is high" in issue.message or "riskLevel is pending" in issue.message for issue in report.warnings)
 
 
@@ -208,7 +214,7 @@ def test_vehicle_registration_codes_dataset_is_valid() -> None:
 
     assert report.ok
     assert report.record_count == 93
-    assert report.warnings
+    assert not report.warnings
 
 
 def test_vehicle_registration_code_references_are_valid() -> None:
@@ -234,7 +240,7 @@ def test_school_facility_counts_dataset_is_valid() -> None:
 
     assert report.ok
     assert report.record_count == 1227
-    assert report.warnings
+    assert not report.warnings
 
 
 def test_school_facility_counts_references_are_valid() -> None:
@@ -331,19 +337,10 @@ def test_municipalities_have_complete_district_mappings() -> None:
 
 def test_psc_district_code_coverage_is_complete() -> None:
     psc_payload = json.loads((DATA_DIR / "psc.json").read_text(encoding="utf-8"))
-    records = []
-    for key, record in psc_payload.items():
-        if key == "metadata":
-            continue
-        matches = record.get("matches") if isinstance(record, dict) else None
-        if isinstance(matches, list) and matches:
-            records.extend(match for match in matches if isinstance(match, dict))
-        elif isinstance(record, dict):
-            records.append(record)
-
+    records = psc_payload["psc"]
     assert records
     assert sum(1 for record in records if record.get("districtCode")) == len(records)
-    assert len(records) == 3101
+    assert len(records) == 3258
 
 
 def test_psc_records_have_unique_codes_and_valid_geography_references() -> None:

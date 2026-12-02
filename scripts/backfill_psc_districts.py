@@ -207,16 +207,19 @@ def main(argv: list[str] | None = None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Validate and report only; do not write files")
     mode.add_argument("--write", action="store_true", help="Write the generated PSC JSON")
-    mode.add_argument("--promote", action="store_true", help="Atomically promote a validated candidate to data/psc.json")
+    mode.add_argument("--promote", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
 
-    output_path = ROOT / "data" / "psc.json" if args.promote else args.output
+    output_path = args.output
+    if args.promote or args.write and output_path.resolve() == (ROOT / "data" / "psc.json").resolve():
+        print("Historical PSC backfill cannot promote to production", file=sys.stderr)
+        return 1
     try:
         payload, stats = backfill_psc_districts(args.input, DEFAULT_DATA_DIR)
     except (OSError, ValueError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)
         return 1
-    dry_run = not args.write and not args.promote
+    dry_run = not args.write
 
     if not stats.ok:
         _print_stats(stats, dry_run=True, output_path=output_path)
@@ -225,8 +228,6 @@ def main(argv: list[str] | None = None) -> int:
     try:
         _validate_candidate(payload, DEFAULT_DATA_DIR)
         if not dry_run:
-            if not args.promote and output_path.resolve() == (ROOT / "data" / "psc.json").resolve():
-                raise ValueError("production output requires --promote")
             _write_json(output_path, payload)
     except (OSError, ValueError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)

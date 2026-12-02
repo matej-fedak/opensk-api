@@ -152,6 +152,11 @@ def run_import(
     input_path = input_path.resolve()
     output_path = output_path.resolve()
     output_root = _resolve_output_root(output_path, dataset)
+    if write:
+        targets = [output_root / f"{kind}.json" for kind in ("regions", "districts", "municipalities")] if dataset == "all" else [_resolve_single_output_path(output_path, dataset)]
+        protected = {(DEFAULT_CONTEXT_DIR / f"{kind}.json").resolve() for kind in ("regions", "districts", "municipalities")}
+        if any(path.resolve() in protected for path in targets):
+            raise ValueError("Generic geography importer cannot replace reviewed production snapshots")
 
     payloads = _build_payloads(dataset, input_path, source)
 

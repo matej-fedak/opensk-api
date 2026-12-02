@@ -368,7 +368,7 @@ These are historical outreach states, not the current backlog: elections and
 telecom replies are now received/resolved, while PortalVS redirected without
 permission. Current replies and the separate pending 2026-11-05 geography/PSC
 requests are tracked in [source compliance](source-compliance.md).
-The public-promotion gate remains unresolved PortalVS compliance.
+That was the historical promotion gate. The [0.23.20 candidate audit](research/stable-release-readiness-02320.md) distinguishes independent repository snapshots from the older hosted PSC deployment; this did not change ITMS21+ rights or scope.
 
 ## Milestone validation
 

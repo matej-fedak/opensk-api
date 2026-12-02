@@ -6,9 +6,9 @@ The `/v1` route prefix and response `metadata.version: "v1"` identify the API na
 
 ## Legacy release labels
 
-Earlier `v1.x` changelog labels were internal development milestones. There is also an existing annotated Git tag **`v1.0.0`**, created on 2026-06-03, pointing to commit `e64ea38`; that commit reports **`1.0.0-rc.6`** in the application. This is a legacy release-label/version mismatch, not evidence that today's datasets or API have stable-release approval.
+Earlier `v1.x` changelog labels were internal development milestones. The local annotated Git tag **`v1.0.0`**, created on 2026-06-03, dereferences to `e64ea38`; `main.py` at that commit reports **`1.0.0-rc.6`**. On 2026-12-02 `git ls-remote --tags origin` returned no tags and GitHub's exact ref and release lookup did not expose it. That does not establish that historical copies do not exist; keep the local historical label immutable.
 
-Do not delete, move or silently overwrite the published tag. Before a future stable release, explicitly choose and document an unused version/tag and a migration notice addressing this history. The stable milestone is called “1.0 readiness” in planning documents; that name does not reserve an already-used Git tag or authorize retagging it.
+Do not delete, move or overwrite the tag. Prefer keeping matching app SemVer and `v<SemVer>` while choosing an unused version (e.g. `1.0.1` with an explicit note about why `1.0.0` is skipped; `1.1.0` if justified by product policy). A true `1.0.0` with an explicitly distinct tag namespace is possible only if the maintainer accepts and documents the tooling/discovery trade-off. Another `0.x` or an unused RC can precede stability; neither is a stable version. Verify local and remote refs/releases again before choosing; none is selected here. The `/v1` namespace is unchanged.
 
 ## Release policy
 

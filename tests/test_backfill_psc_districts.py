@@ -116,25 +116,13 @@ def test_candidate_validation_precedes_write(tmp_path, monkeypatch):
     assert target.read_bytes() == b"existing"
 
 
-def test_validated_promotion_is_atomic_and_only_touches_temp_production(tmp_path, monkeypatch):
-    from scripts import import_utils
+def test_historical_tool_rejects_production_even_for_valid_input(tmp_path, monkeypatch):
     data, source = _cli_fixture(tmp_path, monkeypatch)
     production = data / "psc.json"
     production.write_bytes(b"existing")
-    replacements = []
-    original = import_utils.os.replace
-
-    def replace(src, dst):
-        if Path(dst) == production:
-            assert production.read_bytes() == b"existing"
-            assert json.loads(Path(src).read_text(encoding="utf-8"))["81101"]["districtCode"] == "SK0101"
-        replacements.append(Path(dst))
-        return original(src, dst)
-
-    monkeypatch.setattr(import_utils.os, "replace", replace)
-    assert importer.main(["--input", str(source), "--promote"]) == 0
-    assert replacements.count(production) == 1
-    assert json.loads(production.read_text(encoding="utf-8"))["81101"]["districtCode"] == "SK0101"
+    assert importer.main(["--input", str(source), "--promote"]) == 1
+    assert importer.main(["--input", str(source), "--output", str(production), "--write"]) == 1
+    assert production.read_bytes() == b"existing"
 
 
 def test_dry_run_preserves_existing_target(tmp_path, monkeypatch):
